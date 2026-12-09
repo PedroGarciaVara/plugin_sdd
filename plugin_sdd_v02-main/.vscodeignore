@@ -1,0 +1,16 @@
+.git/**
+.github/**
+.playwright-mcp/**
+.vscode/**
+.gitignore
+src/**
+tests/**
+test-results/**
+scripts/**
+tsconfig.json
+playwright.config.ts
+package-lock.json
+dist/**/*.map
+dist/plugin-sdd-v02-agent-plugin.zip
+dist/agent-plugin-staging/**
+*.vsix

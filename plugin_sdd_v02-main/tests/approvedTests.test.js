@@ -1,0 +1,39 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { generateApprovedTests } = require('../dist/runtime/approvedTests');
+const { AgentActivityStore } = require('../dist/runtime/agentActivity');
+const { toolsForSddRole } = require('../dist/runtime/sddSessionConfig');
+
+test('agent-test has catalog writing authority and no product editing or shell', () => {
+  const tools = toolsForSddRole('agent-test');
+  assert.ok(tools.includes('mcp-sdd-propose_task_test'));
+  assert.ok(tools.includes('mcp-sdd-list_task_tests'));
+  for (const denied of ['edit','create','apply_patch','bash','task','mcp-sdd-update_task_status']) assert.ok(!tools.includes(denied));
+  assert.ok(!toolsForSddRole('execute-agent').includes('mcp-sdd-propose_task_test'));
+});
+test('catalog completion requires agent delegation and persisted host coverage', async () => {
+  for (const mode of ['ok','no-delegate','missing','stale']) {
+    const activity = new AgentActivityStore(); let key;
+    const runtime = { activity, enable: async()=>{}, send: async(prompt, value)=>{
+      key=value; assert.match(prompt,/propose_task_test/);
+      if(mode!=='no-delegate') for(const type of ['subagent.started','subagent.completed']) activity.sdkEvent(key,{type,data:{agentName:'agent-test',toolCallId:'test'}});
+    }};
+    const run = () => generateApprovedTests(runtime,{project_name:'p',change_id:'c'},'s',async()=>{
+      if(mode==='stale') throw new Error('obsolete');
+      return {catalog_status:'verified',test_count:mode==='missing'?0:2,tasks:[{task_id:'t',tests:[{}]}]};
+    });
+    if(mode==='ok') {await run();assert.equal(activity.get(key).status,'completed');}
+    else {await assert.rejects(run());assert.equal(activity.get(key).status,'blocked');}
+  }
+});
+
+test('unfinished tasks cannot start using catalog coverage as executable test readiness', async () => {
+  const { requirePreparedTaskTests } = require('../dist/runtime/executionTestGate');
+  let calls = 0;
+  const verify = async () => { calls++; return {catalog_status:'verified',execution_readiness:'not_prepared'}; };
+  await requirePreparedTaskTests([{status:'done'},{status:'rejected'}],verify);
+  assert.equal(calls,0);
+  await assert.rejects(requirePreparedTaskTests([{status:'ready'}],verify),/TEST_ARTIFACTS_NOT_PREPARED/);
+  await assert.rejects(requirePreparedTaskTests([{status:'test_failed'}],verify),/TEST_ARTIFACTS_NOT_PREPARED/);
+  await assert.rejects(requirePreparedTaskTests([{status:'ready'}],async()=>{throw new Error('TEST_CATALOG_MISSING');}),/TEST_CATALOG_MISSING/);
+});

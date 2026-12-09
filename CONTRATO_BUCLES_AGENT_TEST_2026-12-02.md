@@ -1,0 +1,269 @@
+# Contrato de validación iterativa en GUI
+
+Fecha: 2 de diciembre de 2026.
+
+Cada ciclo abre una sesión nueva, expresa el mismo requisito funcional (hola mundo
+y suma de dos enteros, una spec y exactamente dos tareas independientes) y realiza
+las validaciones humanas previstas. Los agentes persisten requisito, spec, plan,
+tareas y tests; el observador no introduce esos artefactos por SQL ni herramientas
+MCP para suplir un fallo del agente. Se permite lectura de BD/logs para contrastar
+lo visible, sin presentar razonamiento interno de agentes como evidencia.
+
+El cambio y sus rutas se identifican por ciclo para no reutilizar resultados de
+una sesión anterior. Las capturas, IDs, estados, versiones y eventos de delegación
+real acreditan el recorrido. Repetir una acción sobre el mismo cambio debe
+conservar IDs y no duplicar tareas/tests.
+
+## Condiciones del catálogo
+
+- Plan vigente verificado contra la spec actual y número exacto de tareas solicitado.
+- `agent-test` observado en ejecución real, distinto del ejecutor de implementación.
+- Cada tarea tiene tests registrados en MCP, con ID, revisión, descripción,
+  resultado esperado y cobertura literal de sus criterios de aceptación.
+- Cobertura obligatoria completa y digests vigentes comprobados por el host.
+- Scripts son la modalidad preferida. Una revisión por agente exige justificar
+  por qué no es viable automatizar y definir pasos y evidencias.
+- Un catálogo verificado no acredita archivos de prueba, preparación del runner,
+  ejecuciones satisfactorias ni validación de implementación.
+
+## Registro de problemas y bucles
+
+| ID | Hallazgo | Corrección y comprobación |
+| --- | --- | --- |
+| BASE-01 | Las migraciones desde cero duplicaban snapshot_paths porque 0019 importaba el ORM actual | DDL histórico fijado; instalación desde cero validada en PostgreSQL desechable |
+| BASE-02 | El catálogo existía solo como servicio MCP y no se solicitaba tras planificar | Añadidos agente independiente y paso del host posterior al plan, con verificación de persistencia/cobertura |
+
+## Ciclo 1
+
+Versión de extensión 0.0.46; Agent Plugin 0.0.30; esquema 0023. Ventana nueva
+SDD-TEST-CATALOG-20261202; harness activado con cinco agentes y 70 tools MCP.
+Requisito introducido por GUI para GUI-TESTS-20261202-001. Resultado: una spec aprobada, un plan aprobado, dos tareas independientes y
+ocho tests persistidos (3 + 5), con delegación observada en agent-test. El host
+verificó cobertura. La ejecución se bloqueó por faltar checks para las nuevas
+claves de tarea. Se detectó el problema semántico GUI-01; este ciclo no acredita
+un catálogo correcto para ejecución por tarea. No se acredita todavía el flujo completo de generación de archivos
+ni ejecución de tests; esas fases continúan pendientes de implementación.
+
+## Hallazgos del ciclo 1 y corrección para el ciclo 2
+
+| ID | Hallazgo | Regla y comprobación requerida |
+| --- | --- | --- |
+| GUI-01 | Tests obligatorios de la primera tarea exigen que exista también el archivo de la segunda, pese a ser tareas independientes | Distinguir `execution_stage: task` de `final`. Los tests conjuntos declaran las tareas relacionadas y solo se exigen tras finalizar ambas. Ningún test de una tarea independiente exige que ya exista la salida de su hermana. |
+| GUI-02 | La verificación de cobertura literal no detecta por sí sola el problema anterior | El contrato debe incluir etapa y relaciones; validar estructura en MCP y revisar casos reales en cada bucle. La suficiencia semántica no se afirma por contar tests. |
+| GUI-03 | Tras crear el catálogo, el flujo intenta ejecutar aunque sus archivos siguen pendientes; la falta de checks lo detuvo en esta prueba | El intento de implementación debe detenerse explícitamente por preparación de tests pendiente, antes de consultar checks heredados. No atribuir el bloqueo a haber fallado un test. |
+
+No se ejecutaron scripts ni se crearon archivos de producto en el ciclo 1. Los
+catálogos y las capturas se conservan como evidencia del hallazgo, sin alterar
+sus revisiones históricas.
+
+## Preparación del ciclo 2
+
+Versión 0.0.47 / Agent Plugin 0.0.31. Añadida etapa task/final, relaciones
+obligatorias para tests finales, requisito de tests propios por tarea y barrera
+explícita de preparación en el controlador (incluye el relanzamiento manual).
+Regresión: 184 pruebas del plugin y 266 del backend superadas. La barrera de
+reservas del backend y la generación de archivos siguen pendientes; este bucle
+valida catálogo y planificación, no acredita implementación final de ese flujo.
+
+## Hallazgos del ciclo 2 y corrección para el ciclo 3
+
+Ciclo 2 detenido desde la GUI al comprobar cuatro tareas (dos catálogos y dos
+implementaciones), en vez de las dos solicitadas. Sin tests ni runs de ejecución.
+
+| ID | Hallazgo | Regla y comprobación requerida |
+| --- | --- | --- |
+| GUI-04 | El planificador convirtió la preparación por agent-test en dos tareas de producto adicionales y añadió dependencias | Solo los entregables de implementación generan tareas. La preparación de pruebas es una fase separada del harness; no agrega tareas ni dependencias entre entregables independientes. |
+| GUI-05 | La cardinalidad pedida en el chat se diluyó en el requisito/spec | Conservarla expresamente y fijar `metadata_json.execution_contract.expected_task_count` en la spec. El verificador rechaza cantidades distintas cuando existe ese contrato estructurado. |
+| GUI-06 | Salidas de tareas solo descriptivas sin `path` pasaban la verificación del plan | Cada salida de implementación necesita ruta relativa concreta, normalizada y dentro del workspace; se rechaza el plan antes de generar tests o reservar implementación. |
+
+Se conservan los cuatro registros del ciclo fallido; no se borran ni se presentan
+como un plan válido. Ciclo 3: versión 0.0.48 / Agent Plugin 0.0.32, requisito nuevo
+y sesión nueva con las reglas corregidas.
+
+Ciclo 3: backend actualizado a 0.1.5; regresión con 268 pruebas superadas,
+184 del plugin y comprobaciones de rutas Windows/POSIX. La repetición de claves
+idempotentes de revisiones anteriores a execution_stage conserva el registro
+histórico. Esquema operativo 0023 sin migraciones adicionales para estos campos
+JSON. Manifiestos de fuente, VSIX instalado y Agent Plugin nativo coincidentes.
+
+Durante la revisión humana del requisito del ciclo 3 se solicitó explicitar
+«una única spec», manteniendo exactamente dos tareas y los mismos IDs. El agente
+actualizó el requisito a v2 y el diálogo del host aprobó esa versión después de
+la relectura. Esta corrección no se sustituyó por SQL ni por una aprobación de
+agente. La decisión demuestra el control de revisión/versiones previo a generar
+la spec; el recuento final de specs se comprueba también contra la BD.
+
+## Hallazgo del ciclo 3 y corrección para el ciclo 4
+
+El ciclo 3 produjo una única spec con expected_task_count 2, exactamente dos
+implementaciones con rutas correctas y sin dependencias, y cuatro tests task.
+La barrera TEST_ARTIFACTS_NOT_PREPARED se observó en la GUI antes de reservar
+implementación. No se crearon runs ni archivos de producto.
+
+GUI-07: el catálogo de suma solo contemplaba 2+3 como caso válido. No detectaría
+una implementación constante que devolviese 5 para cualquier par válido. Tampoco
+comprobaba un no entero en la primera posición. La cobertura literal de los
+criterios del plan era completa, pero los criterios habían perdido las clases
+de entrada y fronteras solicitadas. Se exige concretarlas desde la spec y
+conservarlas en tarea/catálogo: varios positivos, cero, negativos/signos mixtos,
+magnitudes de más de 64 bits, aridad 0/1/3 y errores en ambos operandos.
+
+Para el saludo sin entradas, no se inventa una obligación de rechazar argumentos:
+las fronteras pertenecen al oráculo de salida exacta. La revisión de suficiencia
+semántica sigue siendo necesaria; ni un conteo de tests ni una etiqueta de
+cobertura acreditan por sí mismos la calidad de las pruebas.
+
+Ciclo 4: versión 0.0.49 / Agent Plugin 0.0.33; misma funcionalidad en otra sesión.
+
+## Hallazgo del ciclo 4 y corrección para el ciclo 5
+
+La cuarta spec sí contiene clases de entrada concretas y contrato de dos tareas.
+GUI-08: el coordinador copió incorrectamente un carácter del UUID del proyecto
+(`...8099d9...` frente al UUID canónico `...8099d2...`) y lo transmitió al delegado.
+Las llamadas por nombre permitieron al coordinador confirmar la spec, pero el
+agente recibió nombre + UUID contradictorios y se detuvo con PROJECT_NOT_FOUND.
+También usó el alias spec_id en vez de specification_id. No creó plan ni tareas.
+
+La corrección se aplica en el host, no confiando solo en instrucciones al modelo:
+las sesiones de fase usan el project_name seleccionado por el host y eliminan
+UUID/ruta/Git redundantes en las llamadas MCP. Se conserva el scope de cambio/spec,
+se rechazan cambios de proyecto/cambio/spec y no se permiten register_project ni
+create_change en una fase que continúa un cambio existente. El alias de spec se
+normaliza cuando no contradice el scope. Las políticas anteriores de denegación
+se mantienen. Las sesiones de fase se crean nuevas, sin consumir la conversación
+inicial no acotada. Los hooks se aplican también a las llamadas de delegados.
+
+Ciclo 5: VSIX 0.0.50 / Agent Plugin 0.0.34. Regresión del plugin: 188 pruebas
+superadas y tres omitidas, incluidas las reproducciones del UUID equivocado y
+las denegaciones de scope. Backend sin cambios posteriores a las 268 pruebas.
+
+## Continuación del 3 de diciembre: ciclo 5 y corrección para ciclo 6
+
+GUI-09: el quinto ciclo se detuvo con runtime_schema_mismatch antes de crear la
+spec. El esquema sí estaba en 0023. Se observaron 96 conexiones MCP frente al
+límite de 100; el servidor creaba un motor/pool por herramienta sin cerrar sus
+conexiones ociosas. El probe creaba otro motor y clasificaba cualquier error SQL
+de la consulta de versión como discrepancia de esquema.
+
+Corrección: los adaptadores stdio usan NullPool, cerrando físicamente la conexión
+al finalizar cada llamada. Health libera motores propios; el probe comparte un
+motor y lo cierra en finally. Solo la tabla de versión ausente o versiones
+realmente distintas se presentan como discrepancia de esquema. Los otros errores
+SQL se presentan como problema de salud de BD.
+
+Regresión real: 30 llamadas sucesivas por el adaptador MCP dejan cero conexiones
+con su identificador de prueba. Backend 0.1.6: 271 pruebas superadas en un clúster
+PostgreSQL desechable nuevo. Las ventanas anteriores ya no estaban abiertas al
+reanudar; se comprobó cero conexiones MCP y se preservó la ventana original.
+Ciclo 6 usa una nueva sesión, requisito y rutas del 3 de diciembre.
+
+## Validación de repetición del 8 de diciembre
+
+En una ventana y sesión nuevas se volvió a validar desde Canvas la spec del
+ciclo 6. Nuevas delegaciones reales sdd-task-plan y agent-test conservaron
+exactamente requisito, spec, plan, tareas, definiciones/revisiones y digests;
+comparación completa de snapshots sin diferencias. Se conservan una spec, un
+plan, dos tareas independientes y cuatro tests parametrizados. El catálogo
+incluye nueve pares válidos de enteros, tres aridades inválidas y un no entero
+en cada posición. Las nueve expectativas numéricas se comprobaron por cálculo.
+
+El botón Relanzar tareas pendientes se probó también: bloqueó explícitamente por
+TEST_ARTIFACTS_NOT_PREPARED, sin crear runs ni modificar versiones/artefactos.
+No se han creado todavía archivos de prueba ni se acredita implementación final.
+
+GUI-10: al terminar una operación, Canvas mantenía el banner «Planificación o
+ejecución en curso» pese a cero sesiones activas. La versión 0.0.52 limpia ese
+banner al recibir planning.active=false y conserva los resultados posteriores
+explícitos. Se añadió regresión sobre el HTML real con Playwright.
+
+Regresión nueva del 8 de diciembre: backend 271 pruebas en PostgreSQL desechable
+nuevo; plugin 189 pruebas superadas y tres omitidas. Evidencias y comparaciones
+en test-results/agent-test-gui-20261208 del plugin.
+
+
+Cierre de GUI-10 en la instalación 0.0.52: cero sesiones activas y banner
+transitorio eliminado, comprobado en Canvas. El host confirma catálogo válido
+y mantiene TEST_ARTIFACTS_NOT_PREPARED. La última delegación añadió una revisión
+del test de sumas válidas con un décimo par (dos negativos de más de 64 bits);
+no fue una repetición idéntica de contenido. Se conservaron los cuatro IDs y
+todas las revisiones anteriores, sin runs ni conexiones MCP ociosas. Evidencia:
+final-comparison.json y 03-final-canvas.png del directorio del 8 de diciembre.
+
+## Preparación ejecutable del 8 de diciembre
+
+Incremento 0.0.53 / Agent Plugin 0.0.37 / backend 0.1.7 / esquema 0024:
+reservas independientes, autoría limitada por revisión, runner Python unittest
+con Bubblewrap, ejecución inicial y posterior y comprobación del conjunto final.
+La validación GUI crea GUI-PREP-20261208-007 desde una sesión nueva; solo se
+introduce el requisito y se realizan las validaciones humanas previstas.
+
+REV-11 (revisión técnica): unittest puede registrar varios fallos de subTest
+con testsRun=1. No se debe tratar failures>testsRun como fallo de infraestructura.
+Corregido en 0.0.54 con regresión real de cinco subTests fallidos. Se fija también
+el digest del runner en la configuración y el relanzamiento manual reconcilia
+preparación caducada usando la autoridad del reloj del backend; nunca adopta una
+reserva viva. Estos hallazgos de revisión no se presentan como fallos observados
+en GUI. La ejecución instalada 0.0.53 conserva sus resultados separados.
+
+GUI-12, ciclo GUI-PREP-20261208-007 con 0.0.53: se crearon una spec, un plan,
+dos tareas y cinco tests; dos eran agent_review para alcance/imports. El motivo
+«aún no existe implementación/diff» no acredita imposibilidad de automatizar.
+El harness bloqueó TEST_RUNNER_MODE_NOT_AVAILABLE, sin reservas ni implementación.
+Se corrigen instrucciones de planner y agent-test: ausencia del producto admite
+test rojo; biblioteca estándar se comprueba por AST; la restricción de escritura
+va en el scope de tarea y se aplica por el host, sin inventar una revisión de Git.
+Se conserva este catálogo sin editarlo manualmente. El próximo ciclo crea un
+requisito nuevo y vuelve a realizar solo las validaciones humanas previstas.
+
+GUI-13, ciclo GUI-PREP-20261208-008 con 0.0.54: el plan corrigió alcance e
+imports y se registraron dos casos script/task. El coordinador añadió después
+un tercer caso script/final para AC-TEST-01 (cantidad/independencia de suites),
+reutilizando un criterio de saludo ajeno para superar la asociación de scope.
+Se interrumpió el harness al detectar este caso persistido; cero reservas,
+implementaciones y recibos. No se editaron manualmente spec, tareas o catálogo.
+
+Corrección 0.0.55 / backend 0.1.8: spec declara task_tests_only=true cuando el
+requisito excluye integración. El backend rechaza final/cross-task bajo ese
+contrato y verifica también esa política al releer el catálogo. Las condiciones
+de preparación/autoría del harness se separan de los criterios de producto.
+El certificado de preparación fija además author_session_id observado por el
+host tras verificar capacidades de la sesión real; no procede del JSON del
+modelo. Se inicia el siguiente bucle desde otro requisito, conservando el 008.
+
+GUI-14, ciclo GUI-PREP-20261208-009: spec con expected_task_count=2 y
+ task_tests_only=true, plan de dos tareas y cinco casos script/task correctos.
+La primera reserva de preparación se bloqueó antes de escribir archivos porque
+el RPC mcp.listTools devuelve catálogo de descubrimiento completo, mientras el
+preflight de autoría esperaba solo tools de lectura. La metadata de herramientas
+activas sí pasó la restricción de lectura + entrega de contenido.
+Corrección 0.0.56: comparar descubrimiento con el catálogo auditado del runtime;
+seguir verificando exactamente las herramientas activas de autoría y denegando
+escrituras MCP, edición y shell. Regresión comprueba descubrimiento amplio con
+permisos activos estrechos y rechazo de una escritura MCP activa inesperada.
+El siguiente ciclo se inicia el 9 de diciembre desde un nuevo requisito.
+
+Ciclo GUI-PREP-20261209-010 con 0.0.56: recorrido completo observado. Nueve
+archivos creados por dos sesiones reales agent-test, nueve resultados iniciales
+rojos funcionales, dos workers de implementación y dos tareas done. Nueve
+comprobaciones posteriores y nueve de pasada final verdes: 18 recibos canónicos.
+El botón Relanzar conserva tareas, preparación, evidencias e intentos (=2);
+solo añade otra pasada final de nueve recibos. Los hashes siguen coincidiendo.
+
+REV-15: se reprodujo en integración que un recibo conserva scopes sin ordenar,
+mientras el backend los normaliza; una combinación de scopes de usuario y de
+pruebas podía bloquear un cierre válido. 0.0.57 normaliza scopes al crear el
+broker; la regresión real usa ['z.py','a.py'] y exige ['a.py','z.py'] en el recibo.
+También se permite reconciliar una reserva caducada que status presenta como
+obsolete, conservando el rechazo del backend a una reserva aún viva.
+Se repite el requisito en sesión nueva con la versión final, sin modificar los
+artefactos del ciclo 010.
+
+
+Cierre de la repetición final GUI-PREP-20261209-011 con 0.0.57: una spec, un plan,
+dos tareas done y ocho archivos creados por dos sesiones reales agent-test antes
+de ambos workers. Ocho resultados iniciales rojos funcionales; ocho recibos
+posteriores y ocho finales verdes. Relanzamiento conserva tareas, versiones,
+certificados, hashes e intentos (=2); solo añade ocho comprobaciones finales.
+Runtime instalado sano, 70 tools y cero conexiones MCP ociosas. No se realiza
+aceptación humana final ni se acredita Playwright/agent_review. Evidencia y
+límites en VALIDACION_PREPARACION_TESTS_2026-12-09.md.

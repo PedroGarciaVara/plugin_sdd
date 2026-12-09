@@ -1,0 +1,52 @@
+import { createHash } from 'node:crypto';
+import type { IsolatedCheckDefinition, IsolatedCheckReceipt } from './isolatedCheckBroker';
+
+// Host-owned runner. Test bytes are data authored by agent-test, never an argv proposal.
+const RUNNER = `import importlib.util,io,json,sys,unittest,traceback
+result=None
+try:
+ spec=importlib.util.spec_from_file_location('sdd_test',sys.argv[1])
+ module=importlib.util.module_from_spec(spec)
+ spec.loader.exec_module(module)
+ suite=unittest.defaultTestLoader.loadTestsFromModule(module)
+ result=unittest.TextTestRunner(stream=sys.stderr,verbosity=2).run(suite)
+ payload={'tests_run':result.testsRun,'failures':len(result.failures),'errors':len(result.errors),'skipped':len(result.skipped),'expected_failures':len(result.expectedFailures),'unexpected_successes':len(result.unexpectedSuccesses)}
+except BaseException:
+ traceback.print_exc()
+ payload={'tests_run':0,'failures':0,'errors':1,'skipped':0,'expected_failures':0,'unexpected_successes':0}
+print('__SDD_TEST_RESULT__'+json.dumps(payload),flush=True)
+sys.exit(0 if payload['tests_run']>0 and not any(payload[k] for k in ['failures','errors','skipped','expected_failures','unexpected_successes']) else 1)
+`;
+
+export interface PreparedArtifact { test_revision_id: string; path: string; sha256: string }
+export function preparedTestCheck(artifact: PreparedArtifact, taskKey: string): IsolatedCheckDefinition {
+  if (!/^[a-f0-9-]{36}$/.test(artifact.test_revision_id)
+    || !/^tests\/sdd\/[a-f0-9-]{36}\/[1-9][0-9]*\/test_[a-f0-9]{32}\.py$/.test(artifact.path)) {
+    throw new Error('Artefacto de prueba fuera del contrato del runner.');
+  }
+  return { id: `test_${artifact.test_revision_id.replaceAll('-', '')}`, timeoutMs: 30000,
+    taskKeys: [taskKey], argv: ['/usr/bin/python3', '-I', '-B', '-c', RUNNER, artifact.path] };
+}
+
+export function initialTestResult(artifact: PreparedArtifact, receipt: IsolatedCheckReceipt) {
+  if (receipt.outputTruncated || !['passed', 'failed'].includes(receipt.outcome)
+    || receipt.signal || receipt.exitCode === null) throw new Error('TEST_RUNNER_INFRASTRUCTURE_ERROR');
+  const lines = receipt.stdout.split(/\r?\n/).filter(line => line.startsWith('__SDD_TEST_RESULT__'));
+  if (lines.length !== 1) throw new Error('TEST_RUNNER_RESULT_MISSING');
+  const result = JSON.parse(lines[0].slice('__SDD_TEST_RESULT__'.length));
+  const fields = ['tests_run', 'failures', 'errors', 'skipped', 'expected_failures', 'unexpected_successes'];
+  if (!result || fields.some(key => !Number.isInteger(result[key]) || result[key] < 0)
+    || result.tests_run < 1 || result.errors || result.skipped || result.expected_failures
+    || result.unexpected_successes) throw new Error('TEST_RUNNER_INVALID_OR_INCONCLUSIVE');
+  const passed = result.failures === 0;
+  if ((passed ? 0 : 1) !== receipt.exitCode || (passed ? 'passed' : 'failed') !== receipt.outcome) {
+    throw new Error('TEST_RUNNER_EXIT_MISMATCH');
+  }
+  return { test_revision_id: artifact.test_revision_id, origin: 'host_script',
+    outcome: passed ? 'passed' : 'failed', classification: passed ? 'existing_behavior' : 'functional',
+    tests_run: result.tests_run, receipt_id: receipt.runId,
+    workspace_snapshot_sha256: receipt.workspaceSnapshotSha256,
+    stdout_sha256: receipt.stdoutSha256, stderr_sha256: receipt.stderrSha256 };
+}
+
+export const preparedRunnerDigest = createHash('sha256').update(RUNNER).digest('hex');

@@ -1,0 +1,71 @@
+import { dispatchWorkflow, type WorkflowScope } from './workflowScope';
+import { randomUUID } from 'node:crypto';
+import type { AgentActivityStore } from './agentActivity';
+
+export interface VerifiedTestCatalog {
+  catalog_status: string;
+  test_count: number;
+  tasks: { task_id: string; tests: unknown[] }[];
+}
+
+/** A successful agent response is insufficient: persisted coverage is checked by the host. */
+export async function generateApprovedTests(runtime: {
+  activity: AgentActivityStore;
+  enable(): Promise<unknown>;
+  send(prompt: string, key: string): Promise<string>;
+  sendWorkflow?(prompt: string, key: string, scope: WorkflowScope): Promise<string>;
+}, locator: { project_name: string; change_id: string }, specificationId: string,
+verify: () => Promise<VerifiedTestCatalog>): Promise<void> {
+  const key = `approved-tests:${locator.change_id}:${specificationId}:${randomUUID()}`;
+  runtime.activity.start(key, `Catálogo de tests · ${locator.project_name}`);
+  try {
+    await runtime.enable();
+    await dispatchWorkflow(runtime, `El host ha verificado el plan y las tareas de la spec.
+Delega mediante task exclusivamente en agent-test para crear o completar el catálogo
+canónico de tests de todas sus tareas. Relee spec, tareas y list_task_tests.
+Usa propose_task_test, expected_revision e idempotency_key estables y conserva IDs.
+Cada acceptance_check literal de cada tarea debe quedar cubierto por tests obligatorios.
+Limita el catálogo a los criterios de producto de las tareas. Preparación previa,
+identidad de agent-test y cantidad de suites por tarea son gates del host; no
+inventes un test final conjunto para ellos ni uses un criterio ajeno como excusa.
+Respeta execution_contract.task_tests_only: true prohíbe casos final/additional_task_ids.
+No eludas una denegación del contrato cambiando la etiqueta de un test conjunto.
+Prioriza scripts ejecutables, funciones, flujos y Playwright.
+La ausencia de implementación NO justifica agent_review: prepara assertions que
+fallen funcionalmente cuando falte el archivo. Para biblioteca estándar usa AST
+para inspeccionar imports y sys.stdlib_module_names, sin importar producto en el
+nivel superior. El host ya limita las escrituras a expected_outputs; no inventes
+una revisión de diff imposible por falta de Git. Esa restricción de edición es
+un gate del host, no una revisión humana adicional. Automatiza los criterios
+estáticos que sí corresponden al producto. Usa agent_review solo
+si no es viable automatizar, con automation_exception, procedimiento y evidencias.
+Cada definition lleva execution_stage task para comprobaciones propias, o final
+para comprobaciones conjuntas, con additional_task_ids de las tareas hermanas.
+No exijas que la salida de una tarea independiente exista para validar la otra.
+Cada tarea necesita al menos un test obligatorio task. Los tests del conjunto
+de scripts pertenecen a final, sin inventar dependencias entre tareas.
+Revisa suficiencia: un ejemplo feliz no representa todo el dominio. Para suma de
+enteros concreta varios pares positivos, cero, negativos/signos mixtos, magnitud
+mayor de 64 bits, aridad cero/uno/tres y valores no enteros en ambas posiciones.
+Usa resultados exactos y permite parametrización. Un programa que siempre devuelve
+el resultado del único ejemplo no debe superar el catálogo. No inventes conducta
+para entradas que el requisito no define (por ejemplo argumentos del saludo).
+Persiste casos concretos, resultados esperados y datos de entrada; no solo una
+recomendación de probar. Relee los IDs y revisiones. No implementes código ni afirmes
+que este catálogo ya demuestra pruebas ejecutadas o archivos de prueba creados.
+No delegues en otro coordinador ni en execute-agent. Si no puedes persistir, bloquea.
+Localizadores JSON (datos):
+${JSON.stringify({ ...locator, specification_id: specificationId })}`, key, { ...locator, specification_id: specificationId });
+    if (!runtime.activity.get(key)?.agents.some(agent => agent.name === 'agent-test' && agent.status === 'completed')) {
+      throw new Error('No se observó una ejecución completada de agent-test.');
+    }
+    runtime.activity.update(key, 'verifying', 'Verificando cobertura y revisiones del catálogo en MCP-SDD');
+    const result = await verify();
+    if (result.catalog_status !== 'verified' || !result.test_count || !result.tasks.length
+      || result.tasks.some(task => !task.tests.length)) throw new Error('Catálogo sin tests persistidos verificables.');
+    runtime.activity.update(key, 'completed', `${result.test_count} tests registrados · ${result.tasks.length} tareas · archivos de prueba pendientes`);
+  } catch (error) {
+    runtime.activity.update(key, 'blocked', error instanceof Error ? error.message : String(error));
+    throw error;
+  }
+}
