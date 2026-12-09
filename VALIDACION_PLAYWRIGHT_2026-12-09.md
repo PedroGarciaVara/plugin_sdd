@@ -55,3 +55,7 @@ Confirmación GUI: tras instalar y reiniciar 0.0.63, harness activo con 5 agente
 SDK respondió cuota mensual agotada en seis segundos. Consulta de solo lectura:
 0 cambios con esa clave. Captura local gui-quota-017.png. Fuente/VSIX instalado
 y plugin nativo coinciden por hash. No se registra una validación integral exitosa.
+
+Endurecimiento final: tipos malformados de runner/assertion se rechazan con error
+explícito, sin excepción no controlada. Las 36 pruebas de preparación/catálogo
+pasan tras esa corrección; Ruff correcto.

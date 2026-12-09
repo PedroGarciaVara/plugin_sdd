@@ -169,7 +169,7 @@ texto contenido en body, visibilidad CSS o conteo CSS. No admite JavaScript de
 test arbitrario ni servidores, red exterior o recursos externos. Python conserva
 runner=python_unittest o runner omitido.
 
-Configure pluginSddV02.harness.playwrightHtml únicamente en ajustes de usuario: 
+Configure pluginSddV02.harness.playwrightHtml únicamente en ajustes de usuario:
 Node 22, paquetes playwright/playwright-core de la misma versión y Chromium con
 sus recursos, fijados por rutas, versiones y hashes. chromiumSha256 es el hash
 del árbol del directorio del binario chrome. El runtime debe estar fuera del
