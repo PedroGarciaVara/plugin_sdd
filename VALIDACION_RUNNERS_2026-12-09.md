@@ -89,3 +89,20 @@ independientes. El proceso salió con `You have exceeded your monthly quota`;
 no se integran los cambios incompletos. Respaldados fuera de Git y descritos en
 `PLAN_PLAYWRIGHT_COPILOT_2026-12-09.md`. La última corrección mínima se completó
 con Codex ante ese bloqueo. Pendiente comprobar la GUI con requisito nuevo.
+
+
+Ciclo 016: nueva solicitud humana enviada desde la GUI con la versión 0.0.62.
+El harness devolvió `You have exceeded your monthly quota` en seis segundos;
+no se llegó a persistir cambio ni requisito. Este resultado confirma que el
+bloqueo externo afecta también al SDK de la GUI, además de Copilot CLI.
+La validación integral del runner final queda PENDIENTE: no se declara éxito ni
+se crean artefactos sintéticos para sustituir al agente. Instalación 0.0.62 y
+hashes de fuente/paquete/instalado comprobados. Regresión completa: 207 pasan,
+3 omitidas; tras endurecer límites UTF-8, 21 tests de runner/scheduler pasan.
+Backend: 290 pasan, 1 omitida; 15 tests de catálogo pasan tras ampliar el caso
+que rechaza integración opcional. Repositorios actualizados en main.
+
+Pendientes: repetir ciclo completo nuevo cuando Copilot tenga capacidad; revisar,
+completar y probar el prototipo Playwright antes de integrarlo; después runner de
+revisión por agente y computer-use. Las pruebas Python 010/011 previas no se
+reutilizan como prueba de los nuevos runners.
