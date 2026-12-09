@@ -21,3 +21,16 @@ Copilot cuando su cuenta vuelva a tener capacidad.
 
 **Aceptación negativa:** rechazar mode tercero, runner desconocido o runner no compatible con `script`; rechazar `agent_review` en preparación; traversal, symlinks, salida fuera de alcance, manifiesto vacío/malformado y artefacto alterado; impedir accesos HTTP/HTTPS —incluido localhost—, recursos externos y arranque de servidor; rechazar recibos con revisión/hash/snapshot/configuración/fence ausentes, discrepantes o reutilizados. No ejecuté comandos ni usé MCP/DB.
 
+
+## Actualización: incremento integrado en 0.0.63
+
+Copilot siguió bloqueado por cuota mensual al reintentar. Codex completó y revisó
+el prototipo: corrigió la prueba de capacidad de Bubblewrap, regex y extensiones,
+montaje de recursos de Chromium, scope del manifest, ubicación del ajuste y sellado
+backend. Implementados manifiestos de HTML estático, hashes del árbol del runtime
+comprobados antes/después, rechazo de runtime dentro del workspace y compatibilidad
+con revisiones antiguas sin runner. Pruebas reales de Chromium para DOM verde/rojo,
+HTML ausente, symlinks y un servidor HTTP local que no recibe solicitudes.
+Flujo de desarrollo prepara/seal antes de implementar y repite checks al cierre y
+al final. No equivale a validación GUI con agentes; esa prueba sigue bloqueada por
+la cuota. Servidores web, agent_review y computer-use siguen pendientes.

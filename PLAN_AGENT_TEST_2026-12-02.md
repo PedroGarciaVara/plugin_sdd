@@ -161,3 +161,9 @@ interpretación de una regla condicional como política y pérdida del criterio
 conjunto al planificar. Se registran en el contrato y el informe de runners;
 ninguno se presenta como ejecución integral aprobada. Se añade verificación
 backend del conteo y política canónica booleana transmitida por el host.
+
+Incremento HTML estático entregado: runner playwright_html, manifest declarativo,
+Node/Playwright/Chromium fijados por el host, aislamiento y certificados por revisión.
+Validación de desarrollo con browser real y regresión; informe
+VALIDACION_PLAYWRIGHT_2026-12-09.md. Pendientes: GUI integral con agentes (cuota),
+servidores web y runner de revisión por agente/computer-use.

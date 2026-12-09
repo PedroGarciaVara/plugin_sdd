@@ -27,3 +27,8 @@ agente requieren runners específicos y todavía se bloquean explícitamente.
 
 Repositorios: [plugin_sdd](https://github.com/PedroGarciaVara/plugin_sdd) y
 [mcp_sdd](https://github.com/PedroGarciaVara/mcp_sdd).
+
+Desde 0.0.63, `mode=script` distingue `python_unittest` y `playwright_html`.
+Playwright admite HTML estático local con manifiestos declarativos, Chromium
+real aislado en Bubblewrap y runtime fijado por el host. No admite servidores
+web ni recursos externos. El runner de revisión por agente sigue pendiente.

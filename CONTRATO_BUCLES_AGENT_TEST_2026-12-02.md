@@ -353,3 +353,16 @@ sin integrar. Ante ese bloqueo, Codex corrigió únicamente el reporte acotado d
 runner Python. La regresión usa cincuenta subtests con mensajes Unicode y límites
 en bytes UTF-8; conserva todos los contadores y el rechazo de outputTruncated.
 Debe intentarse una nueva sesión GUI para distinguir cuota CLI de capacidad SDK.
+
+Incremento Playwright 0.0.63: catálogo conserva mode script|agent_review; runner
+opcional python_unittest/playwright_html (omisión compatible con histórico).
+Manifest JSON versionado, assertions acotadas y target HTML dentro de las salidas
+canónicas; sin código arbitrario ni comandos del agente. Runtime Node 22,
+Playwright/Core y árbol de Chromium fuera del workspace, fijados por hash/versión
+y revalidados antes/después de cada check. Bubblewrap sin red, sin credenciales ni
+HOME real, workspace/runtime RO. Falta de configuración bloquea antes de reservar
+autoría. HTML ausente/assertions rojas permiten preparación; carga/infraestructura,
+cero assertions, target ajeno o artefactos alterados bloquean. Certificado incluye
+runner por revisión y conserva digests de catálogo/configuración y sesión autora.
+Validación de desarrollo con browser real; no sustituye el nuevo ciclo GUI que
+continúa pendiente por cuota de Copilot. No se habilita agent_review.

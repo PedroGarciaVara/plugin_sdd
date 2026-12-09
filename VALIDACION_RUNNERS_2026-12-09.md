@@ -106,3 +106,8 @@ Pendientes: repetir ciclo completo nuevo cuando Copilot tenga capacidad; revisar
 completar y probar el prototipo Playwright antes de integrarlo; después runner de
 revisión por agente y computer-use. Las pruebas Python 010/011 previas no se
 reutilizan como prueba de los nuevos runners.
+
+Actualización posterior: runner Playwright HTML estático integrado en 0.0.63,
+Agent Plugin 0.0.47 y MCP-SDD 0.1.11, con Chromium real y runtime persistente
+comprobados. Ver VALIDACION_PLAYWRIGHT_2026-12-09.md para alcance y resultados.
+El intento GUI nuevo 017 sigue bloqueado por cuota antes de crear el requisito.

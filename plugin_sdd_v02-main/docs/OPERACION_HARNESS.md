@@ -156,6 +156,28 @@ Los tests Python de integración final se preparan antes de implementar y se
 verifican obligatoriamente tras completar todas las tareas. No participan en
 el cierre individual. Las revisiones por agente se bloquean con
 TEST_RUNNER_MODE_NOT_AVAILABLE hasta disponer de su runner específico.
-El catálogo script no tipa aún el framework: este incremento solo valida Python
-unittest, y no acredita preparación ni ejecución de Playwright. Antes de habilitar
-runners web se requiere selección explícita de capacidad y dependencias.
+El catálogo script distingue python_unittest y playwright_html. Playwright se
+limita al HTML estático local descrito abajo, con capacidad y dependencias
+fijadas por el host. No acredita servidores web ni computer-use.
+
+
+## Runner de HTML estático (0.0.63)
+
+El catálogo script admite runner=playwright_html; el host reserva un manifest JSON
+por revisión, con version=1, target HTML relativo y assertions de título exacto,
+texto contenido en body, visibilidad CSS o conteo CSS. No admite JavaScript de
+test arbitrario ni servidores, red exterior o recursos externos. Python conserva
+runner=python_unittest o runner omitido.
+
+Configure pluginSddV02.harness.playwrightHtml únicamente en ajustes de usuario: 
+Node 22, paquetes playwright/playwright-core de la misma versión y Chromium con
+sus recursos, fijados por rutas, versiones y hashes. chromiumSha256 es el hash
+del árbol del directorio del binario chrome. El runtime debe estar fuera del
+workspace de producto; se comprueba antes y después de cada check. Ningún agente
+puede elegir binarios, mounts o red. Bubblewrap expone solo esos recursos y las
+salidas autorizadas en lectura, sin HOME del usuario ni credenciales.
+
+La preparación ejecuta los casos antes de implementar. HTML ausente o assertions
+incumplidas son rojo funcional; manifest inválido, capacidad ausente o error de
+infraestructura bloquean. Los tests se repiten al cerrar tareas y al final, con
+las mismas revisiones, hashes y snapshot. agent_review sigue bloqueado.
