@@ -3,13 +3,21 @@ import type { IsolatedCheckDefinition, IsolatedCheckReceipt } from './isolatedCh
 
 // Host-owned runner. Test bytes are data authored by agent-test, never an argv proposal.
 const RUNNER = `import importlib.util,io,json,sys,unittest,traceback
+class BoundedResult(unittest.TextTestResult):
+ def printErrors(self):
+  diagnostics=self.failures+self.errors
+  for test,detail in diagnostics[:12]:
+   self.stream.writeln(str(test).encode('utf-8')[:160].decode('utf-8','ignore'))
+   self.stream.writeln(detail.encode('utf-8')[-600:].decode('utf-8','ignore'))
+  if len(diagnostics)>12:
+   self.stream.writeln('Additional diagnostics omitted: '+str(len(diagnostics)-12))
 result=None
 try:
  spec=importlib.util.spec_from_file_location('sdd_test',sys.argv[1])
  module=importlib.util.module_from_spec(spec)
  spec.loader.exec_module(module)
  suite=unittest.defaultTestLoader.loadTestsFromModule(module)
- result=unittest.TextTestRunner(stream=sys.stderr,verbosity=2).run(suite)
+ result=unittest.TextTestRunner(stream=sys.stderr,verbosity=0,resultclass=BoundedResult).run(suite)
  payload={'tests_run':result.testsRun,'failures':len(result.failures),'errors':len(result.errors),'skipped':len(result.skipped),'expected_failures':len(result.expectedFailures),'unexpected_successes':len(result.unexpectedSuccesses)}
 except BaseException:
  traceback.print_exc()

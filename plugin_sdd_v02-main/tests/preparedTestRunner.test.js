@@ -56,3 +56,20 @@ test('timeouts and forged/missing runner summaries never establish preparation',
  assert.throws(()=>initialTestResult(artifact,{outcome:'passed',exitCode:0,stdout:'',signal:null}),/MISSING/);
  assert.throws(()=>preparedTestCheck({...artifact,path:'../test.py'},'task'));
 });
+
+test('many missing-product subtests remain functional red within the real broker receipt limit',async t=>{
+ const {IsolatedCheckBroker}=require('../dist/runtime/isolatedCheckBroker');
+ const workspace=await sandbox(t);const receipts=await mkdtemp(join(tmpdir(),'sdd-bounded-receipts-'));
+ t.after(()=>rm(receipts,{recursive:true,force:true}));
+ const author=new TestArtifactAuthor(workspace,taskId,1,[revision]);
+ const content=`import pathlib,unittest\nclass Missing(unittest.TestCase):\n def test_parameters(self):\n  for n in range(50):\n   with self.subTest(n=n):\n    self.assertTrue(pathlib.Path('product/missing.py').is_file(), 'missing implementation '+ '😀'*1500)\n`;
+ const artifact=await author.write(revision,content);const check=preparedTestCheck(artifact,'task');
+ const receipt=await new IsolatedCheckBroker(workspace,receipts,[check],[`tests/sdd/${taskId}/1`,'product/missing.py']).run(check.id,taskId);
+ assert.equal(receipt.outputTruncated,false);assert.equal(receipt.outcome,'failed');
+ assert.ok(Buffer.byteLength(receipt.stderr)<16*1024);
+ assert.match(receipt.stderr,/Additional diagnostics omitted: 38/);
+ const summary=JSON.parse(receipt.stdout.trim().replace('__SDD_TEST_RESULT__',''));
+ assert.equal(summary.failures,50);assert.equal(summary.errors,0);
+ assert.equal(initialTestResult(artifact,receipt).classification,'functional');
+ assert.throws(()=>initialTestResult(artifact,{...receipt,outputTruncated:true}),/INFRASTRUCTURE/);
+});

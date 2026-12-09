@@ -336,3 +336,20 @@ Preferencia operativa del usuario: delegar en GitHub Copilot todo lo posible,
 incluidas implementación y correcciones. Codex actúa como super-supervisor:
 fija/revisa contratos, realiza las acciones humanas de la GUI y comprueba evidencias.
 No sustituye la autoría de artefactos canónicos de los agentes ni fabrica resultados.
+
+Ciclo 015: spec con conteo final 1, dos tareas independientes y criterio conjunto
+conservado. Catálogo de tres revisiones (casos parametrizados), incluido el final.
+La autoría independiente produjo un unittest de suma con tres métodos y quince
+fallos funcionales por producto ausente. El resumen indicó errors=0, pero stderr
+repetido superó 16 KiB y el recibo quedó outputTruncated=true; la preparación se
+bloqueó como infraestructura y no hubo implementación. Corrección encargada a
+GitHub Copilot: diagnósticos unittest acotados por host, sin relajar el rechazo de
+recibos truncados, con regresión real del broker para muchos subtests fallidos.
+Tras empaquetar debe repetirse con requisito nuevo y trazabilidad completa.
+
+Copilot CLI interrumpió el prototipo Playwright con «You have exceeded your monthly
+quota». Los cambios parciales permanecen en worktrees separados y respaldo privado,
+sin integrar. Ante ese bloqueo, Codex corrigió únicamente el reporte acotado del
+runner Python. La regresión usa cincuenta subtests con mensajes Unicode y límites
+en bytes UTF-8; conserva todos los contadores y el rechazo de outputTruncated.
+Debe intentarse una nueva sesión GUI para distinguir cuota CLI de capacidad SDK.

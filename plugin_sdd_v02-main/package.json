@@ -2,7 +2,7 @@
   "name": "plugin-sdd-v02",
   "displayName": "Plugin SDD v02",
   "description": "Harness SDD con sesiones del Copilot SDK, agentes especializados y MCP-SDD.",
-  "version": "0.0.61",
+  "version": "0.0.62",
   "publisher": "local",
   "icon": "logo.png",
   "engines": {

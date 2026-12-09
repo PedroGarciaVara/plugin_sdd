@@ -8,7 +8,7 @@ plugin conserva el proyecto registrado en MCP-SDD; su extensión está en
 
 ## Implementación
 
-La extensión 0.0.61, Agent Plugin 0.0.45 y MCP-SDD 0.1.10 incorporan el runner
+La extensión 0.0.62, Agent Plugin 0.0.46 y MCP-SDD 0.1.10 incorporan el runner
 Python de integración final. Los archivos `unittest` se crean y comprueban antes
 de implementar, con hashes y sesión de autoría fijados por el host. Las salidas
 relacionadas se incluyen en el snapshot. Las pruebas finales quedan fuera del
@@ -21,7 +21,7 @@ Esta entrega no presenta la validación Python como evidencia de esos runners.
 
 ## Regresión y despliegue
 
-- Plugin: 206 pruebas aprobadas, 3 omitidas (fixtures externas/entorno Windows).
+- Plugin: 207 pruebas aprobadas, 3 omitidas (fixtures externas/entorno Windows).
 - MCP-SDD: 290 aprobadas, 1 omitida; PostgreSQL desechable
   `mcp_sdd_test_runners_20261209`, migrado a head.
 - Casos nuevos: integración preparada antes de implementar; asociación y snapshot
@@ -74,3 +74,18 @@ conservan el criterio funcional conjunto bajo su propietaria y explicitan 0+n=n.
 
 El ciclo 015 repetirá requisito, aprobación GUI y ejecución automática con conteo
 final fijado a 1. La regresión automatizada cubre los nuevos rechazos del contrato.
+
+
+Ciclo 015: se preservó el criterio final y se registraron tres revisiones de tests
+parametrizados, una final. La preparación quedó bloqueada por stderr truncado:
+unittest emitió quince diagnósticos de producto ausente y superó 16 KiB. No hubo
+implementación ni evidencia preparada sellada. La 0.0.62 acota a doce diagnósticos
+con límites en bytes UTF-8 y conserva el resumen completo. Regresión del broker:
+50 subtests fallidos con mensajes Unicode, recibo sin truncar y clasificación
+funcional roja. Se mantiene el rechazo de recibos truncados.
+
+Delegación adicional a Copilot: diseño Playwright corregido y prototipo en copias
+independientes. El proceso salió con `You have exceeded your monthly quota`;
+no se integran los cambios incompletos. Respaldados fuera de Git y descritos en
+`PLAN_PLAYWRIGHT_COPILOT_2026-12-09.md`. La última corrección mínima se completó
+con Codex ante ese bloqueo. Pendiente comprobar la GUI con requisito nuevo.
