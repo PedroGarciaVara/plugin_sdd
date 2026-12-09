@@ -479,6 +479,65 @@
               }
             }
           }
+        },
+        "pluginSddV02.harness.playwrightHtml": {
+          "type": "object",
+          "scope": "application",
+          "description": "Runtime Playwright HTML local fijado por el host. Configure solo en ajustes de usuario rutas absolutas y SHA256/versiones verificadas para Node 22, Playwright, Playwright Core y Chromium. No acepta comandos, mounts ni rutas aportados por agentes. chromiumSha256 fija el directorio completo del navegador (binario chrome y recursos), no solo el binario.",
+          "required": [
+            "nodePath",
+            "nodeSha256",
+            "nodeVersion",
+            "playwrightPath",
+            "playwrightSha256",
+            "playwrightCorePath",
+            "playwrightCoreSha256",
+            "playwrightVersion",
+            "chromiumPath",
+            "chromiumSha256",
+            "chromiumVersion"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "nodePath": {
+              "type": "string"
+            },
+            "nodeSha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "nodeVersion": {
+              "type": "string",
+              "pattern": "^22\\."
+            },
+            "playwrightPath": {
+              "type": "string"
+            },
+            "playwrightSha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "playwrightCorePath": {
+              "type": "string"
+            },
+            "playwrightCoreSha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "playwrightVersion": {
+              "type": "string"
+            },
+            "chromiumPath": {
+              "type": "string"
+            },
+            "chromiumSha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "chromiumVersion": {
+              "type": "string"
+            }
+          }
         }
       }
     },

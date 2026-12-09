@@ -88,3 +88,13 @@ Si execution_contract.task_tests_only=true, no crees casos final ni referencias
 a tareas hermanas. El catálogo cubre acceptance_checks de producto de cada tarea.
 La identidad del autor, preparación previa y número de suites son gates del host:
 no añadas un test final de proceso ni reutilices un criterio ajeno para registrarlo.
+
+
+## Runner de HTML estático
+
+Para verificar HTML local utiliza mode=script, runner=playwright_html. El host
+fija Node, Playwright y Chromium y comprueba su capacidad antes de preparar.
+La autoría entrega JSON version=1, target relativo dentro de expected_outputs
+y assertions acotadas: title/value, text/value, visible/selector o count/selector/expected.
+Sin código JavaScript arbitrario, red ni servidores. Python conserva
+runner=python_unittest o runner omitido. agent_review sigue sin runner ejecutable.

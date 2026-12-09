@@ -1,5 +1,7 @@
 import { createHash } from 'node:crypto';
 import type { IsolatedCheckDefinition, IsolatedCheckReceipt } from './isolatedCheckBroker';
+import { playwrightHtmlRunnerArgs, playwrightHtmlRunnerDigest, type VerifiedPlaywrightHtmlRuntime } from './playwrightHtmlRunner';
+import type { TestRunnerKind } from './testArtifactAuthor';
 
 // Host-owned runner. Test bytes are data authored by agent-test, never an argv proposal.
 const RUNNER = `import importlib.util,io,json,sys,unittest,traceback
@@ -26,23 +28,40 @@ print('__SDD_TEST_RESULT__'+json.dumps(payload),flush=True)
 sys.exit(0 if payload['tests_run']>0 and not any(payload[k] for k in ['failures','errors','skipped','expected_failures','unexpected_successes']) else 1)
 `;
 
-export interface PreparedArtifact { test_revision_id: string; path: string; sha256: string }
-export function preparedTestCheck(artifact: PreparedArtifact, taskKey: string, executionStage: 'task' | 'final' = 'task'): IsolatedCheckDefinition {
-  if (!/^[a-f0-9-]{36}$/.test(artifact.test_revision_id)
-    || !/^tests\/sdd\/[a-f0-9-]{36}\/[1-9][0-9]*\/test_[a-f0-9]{32}\.py$/.test(artifact.path)) {
+export interface PreparedArtifact { test_revision_id: string; path: string; sha256: string; runner?: TestRunnerKind; authorizedOutputs?: string[] }
+export function preparedTestCheck(
+  artifact: PreparedArtifact, taskKey: string, executionStage: 'task' | 'final' = 'task',
+  playwrightRuntime?: VerifiedPlaywrightHtmlRuntime,
+): IsolatedCheckDefinition {
+  const runner = artifact.runner ?? 'python_unittest';
+  const extension = runner === 'playwright_html' ? 'json' : 'py';
+  if (!['python_unittest', 'playwright_html'].includes(runner)
+    || !/^[a-f0-9-]{36}$/.test(artifact.test_revision_id)
+    || !new RegExp(`^tests/sdd/[a-f0-9-]{36}/[1-9][0-9]*/test_[a-f0-9]{32}\\.${extension}$`).test(artifact.path)) {
     throw new Error('Artefacto de prueba fuera del contrato del runner.');
   }
+  if (runner === 'playwright_html') {
+    if (!playwrightRuntime || !artifact.authorizedOutputs?.length) throw new Error('Runtime Playwright HTML o scope de salida no configurado.');
+    return { id: `test_${artifact.test_revision_id.replaceAll('-', '')}`, timeoutMs: 60000,
+      taskKeys: [taskKey], ...(executionStage === 'final' ? { executionStage } : {}),
+      runner, argv: playwrightHtmlRunnerArgs(artifact.path, artifact.authorizedOutputs) };
+  }
   return { id: `test_${artifact.test_revision_id.replaceAll('-', '')}`, timeoutMs: 30000,
-    taskKeys: [taskKey], ...(executionStage === 'final' ? { executionStage } : {}), argv: ['/usr/bin/python3', '-I', '-B', '-c', RUNNER, artifact.path] };
+    taskKeys: [taskKey], ...(executionStage === 'final' ? { executionStage } : {}),
+    argv: ['/usr/bin/python3', '-I', '-B', '-c', RUNNER, artifact.path] };
 }
 
 export function initialTestResult(artifact: PreparedArtifact, receipt: IsolatedCheckReceipt) {
   if (receipt.outputTruncated || !['passed', 'failed'].includes(receipt.outcome)
     || receipt.signal || receipt.exitCode === null) throw new Error('TEST_RUNNER_INFRASTRUCTURE_ERROR');
-  const lines = receipt.stdout.split(/\r?\n/).filter(line => line.startsWith('__SDD_TEST_RESULT__'));
+  const marker = (artifact.runner ?? 'python_unittest') === 'playwright_html'
+    ? '__SDD_PLAYWRIGHT_HTML_RESULT__' : '__SDD_TEST_RESULT__';
+  const lines = receipt.stdout.split(/\r?\n/).filter(line => line.startsWith(marker));
   if (lines.length !== 1) throw new Error('TEST_RUNNER_RESULT_MISSING');
-  const result = JSON.parse(lines[0].slice('__SDD_TEST_RESULT__'.length));
-  const fields = ['tests_run', 'failures', 'errors', 'skipped', 'expected_failures', 'unexpected_successes'];
+  const result = JSON.parse(lines[0].slice(marker.length));
+  const fields = (artifact.runner ?? 'python_unittest') === 'playwright_html'
+    ? ['tests_run', 'failures', 'errors']
+    : ['tests_run', 'failures', 'errors', 'skipped', 'expected_failures', 'unexpected_successes'];
   if (!result || fields.some(key => !Number.isInteger(result[key]) || result[key] < 0)
     || result.tests_run < 1 || result.errors || result.skipped || result.expected_failures
     || result.unexpected_successes) throw new Error('TEST_RUNNER_INVALID_OR_INCONCLUSIVE');
@@ -57,4 +76,5 @@ export function initialTestResult(artifact: PreparedArtifact, receipt: IsolatedC
     stdout_sha256: receipt.stdoutSha256, stderr_sha256: receipt.stderrSha256 };
 }
 
-export const preparedRunnerDigest = createHash('sha256').update(RUNNER).digest('hex');
+export const preparedRunnerDigest = createHash('sha256')
+  .update(RUNNER).update(playwrightHtmlRunnerDigest).digest('hex');

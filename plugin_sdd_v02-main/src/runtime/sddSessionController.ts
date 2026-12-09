@@ -3,6 +3,7 @@ import { prepareTaskTests, type PreparedTask, type CatalogTest } from './testPre
 import { testAuthorSession } from './testAuthorSession';
 import type { TestArtifactAuthor } from './testArtifactAuthor';
 import { initialTestResult, preparedRunnerDigest } from './preparedTestRunner';
+import { parsePlaywrightHtmlRuntimeConfiguration, type PlaywrightHtmlRuntimeConfiguration } from './playwrightHtmlRunner';
 import * as vscode from 'vscode';
 import { createHash, randomUUID } from 'node:crypto';
 import { CopilotClient, defineTool, type CopilotSession, type PermissionRequest, type PermissionRequestResult, type SessionConfig } from '@github/copilot-sdk';
@@ -89,6 +90,7 @@ export class SddSessionController {
   private readonly chatSessions = new Map<string, CopilotSession>();
   private readonly creating = new Map<string, Promise<CopilotSession>>();
   private readonly busy = new Set<string>();
+  private playwrightHtmlConfig?: PlaywrightHtmlRuntimeConfiguration;
   private scheduling = false;
   private schedulerAbort?: AbortController;
   private eventWrites: Promise<void> = Promise.resolve();
@@ -145,6 +147,14 @@ export class SddSessionController {
       throw new Error('Los checks aislados solo se admiten en la configuración de usuario de VS Code.');
     }
     const checks = validateCheckDefinitions(checkSettings?.globalValue ?? []);
+    const playwrightSettings = settings.inspect<unknown>('harness.playwrightHtml');
+    if (playwrightSettings?.workspaceValue !== undefined || playwrightSettings?.workspaceFolderValue !== undefined) {
+      throw new Error('El runtime Playwright HTML solo se admite en ajustes de usuario.');
+    }
+    const playwrightHtmlConfig: PlaywrightHtmlRuntimeConfiguration | undefined =
+      playwrightSettings?.globalValue === undefined
+        ? undefined : parsePlaywrightHtmlRuntimeConfiguration(playwrightSettings.globalValue);
+    this.playwrightHtmlConfig = playwrightHtmlConfig;
     const projectSettings = settings.inspect<unknown>('harness.executionProjects');
     if (projectSettings?.workspaceValue !== undefined || projectSettings?.workspaceFolderValue !== undefined) throw new Error('La ejecución por proyecto solo se configura en ajustes de usuario.');
     const executionProjects = validateExecutionProjects(projectSettings?.globalValue ?? []);
@@ -242,6 +252,7 @@ export class SddSessionController {
       registrySkills: registry.skills,
       checks,
       executionProjects,
+      playwrightHtmlConfig,
     })).digest('hex');
     config.onPermissionRequest = (request) => this.requestPermission(request);
     const client = new CopilotClient({ connection: bundledCopilotConnection(this.context.extensionPath), mode: 'copilot-cli', workingDirectory: paths.workingDirectory,
@@ -421,6 +432,7 @@ export class SddSessionController {
         bridge: (action, data) => callHost(action as HostAction, projectName, { change_id: changeId, ...data }),
         workspace: this.audit.workspace, configurationDigest: this.audit.configurationSha256,
         receiptDirectory: vscode.Uri.joinPath(this.context.globalStorageUri, 'test-preparation-receipts').fsPath,
+        playwrightHtmlConfig: this.playwrightHtmlConfig,
         tasks: preflight.tasks as unknown as PreparedTask[], catalog: testCatalog, signal: cancellation.signal,
         reconcileExpired: retryPending,
         author: (task, tests, writer, signal) => this.authorTaskTests(task, tests, writer, projectName, changeId, signal),
@@ -439,6 +451,7 @@ export class SddSessionController {
         workspace: this.audit.workspace, configurationDigest: this.audit.configurationSha256,
         receiptDirectory: vscode.Uri.joinPath(this.context.globalStorageUri, 'scheduler-receipts').fsPath,
         checks, snapshotPaths, retryPending, signal: cancellation.signal,
+        playwrightHtmlRuntime: prepared.playwrightHtmlRuntime,
         finalTasks: preflight.tasks,
         validateReceipt: receipt => {
           const artifact = prepared.artifacts.find(row => `test_${row.test_revision_id.replaceAll('-', '')}` === receipt.checkId);
@@ -496,17 +509,20 @@ export class SddSessionController {
       await session.sendAndWait({ agentMode: 'interactive', prompt: `Eres agent-test, autor independiente de pruebas antes de implementar.
 Tarea fijada por el host: ${JSON.stringify(task)}
 Revisiones canónicas: ${JSON.stringify(tests)}
-Crea UN archivo unittest por test_revision_id mediante sdd_write_test_artifact.
+Crea UN artefacto por test_revision_id mediante sdd_write_test_artifact. No escribas otros archivos.
 Los casos execution_stage=final comprueban la integración de las tareas relacionadas;
 se preparan ahora, pero su resultado obligatorio se verifica al terminar todas las tareas.
-Implementa todos los datos/casos concretos del catálogo en assertions reales y subTest.
-Usa solo biblioteca estándar Python. No ejecutes comandos ni implementes producto.
-No uses un assert True, skips, expectedFailure ni fallos incondicionales como test.
-Los módulos importados deben ser biblioteca estándar. Para scripts CLI usa subprocess
-con sys.executable, capture_output y timeout; comprueba el contrato observable.
-Ante producto ausente, usa self.assertTrue(path.is_file(), mensaje) dentro del test
-para un fallo funcional inicial: no importes producto inexistente en el nivel superior.
-Usa Path.cwd() como raíz del workspace. Relee contexto si lo necesitas.
+Para runner=python_unittest (o runner omitido), entrega código unittest con assertions observables,
+solo biblioteca estándar; usa Path.cwd() como raíz y no importes producto ausente en nivel superior.
+Para runner=playwright_html, entrega JSON declarativo versionado:
+{"version":1,"target":"ruta/relativa/exacta/a/expected_outputs.html","assertions":[
+ {"type":"title","value":"Título visible"}, {"type":"text","value":"Texto esperado"},
+ {"type":"visible","selector":"#id"}, {"type":"count","selector":"li.item","expected":2}
+]}.
+Incluye al menos una assertion y solo tipos text, title, visible o count. El target debe ser
+uno de los expected_outputs disponibles de esta tarea o, para final, una salida relacionada.
+No incluyas JavaScript, comandos, URLs ni recursos externos. No uses assertions triviales,
+skips, expectedFailure ni fallos incondicionales.
 No cambies catálogo, estados, runner o expectativas. El host ejecuta y registra resultados.
 La respuesta final no sustituye los archivos entregados.` }, 600000);
       if (signal.aborted) throw new Error('Autoría cancelada.');

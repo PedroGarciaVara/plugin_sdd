@@ -11,7 +11,7 @@ export function testAuthorSession(base: SessionConfig, scope: WorkflowScope, wor
   const reads = toolsForSddRole('agent-test').filter(tool => tool !== 'mcp-sdd-propose_task_test');
   const allowed = [...reads, TEST_AUTHOR_TOOL];
   const tool = defineTool<{ test_revision_id: string; content: string }>(TEST_AUTHOR_TOOL, {
-    description: 'Entrega un archivo Python unittest para una revisión reservada. El host fija la ruta; no permite escribir producto, cambiar catálogo ni declarar resultados.',
+    description: 'Entrega código Python unittest o un manifest JSON declarativo Playwright HTML según el runner fijado en la revisión. El host elige extensión/ruta; no permite comandos, escribir producto, cambiar catálogo ni declarar resultados.',
     parameters: { type: 'object', additionalProperties: false, required: ['test_revision_id', 'content'],
       properties: { test_revision_id: { type: 'string', format: 'uuid' }, content: { type: 'string', minLength: 1, maxLength: 512000 } } },
     skipPermission: true, defer: 'never',
@@ -22,10 +22,10 @@ export function testAuthorSession(base: SessionConfig, scope: WorkflowScope, wor
     },
   });
   return bindWorkflowScope({ ...base, agent: 'agent-test', availableTools: allowed,
-    systemMessage: { mode: 'append', content: 'Sesión de autoría de pruebas del host: eres agent-test. Escribe tests mediante sdd_write_test_artifact. No eres coordinador ni implementador. El catálogo ya está fijado; no lo cambies.' },
+    systemMessage: { mode: 'append', content: 'Sesión de autoría de pruebas del host: eres agent-test. Entrega solo el contenido mediante sdd_write_test_artifact. El runner lo fija el catálogo y el host elige la extensión y ruta. No propongas comandos, JavaScript ejecutable, mounts ni resultados. No eres coordinador ni implementador. El catálogo ya está fijado; no lo cambies.' },
     customAgents: base.customAgents?.map(agent => ({ ...agent,
       tools: agent.name === 'agent-test' ? allowed : reads,
-      ...(agent.name === 'agent-test' ? { prompt: `${agent.prompt}\nEn esta sesión el catálogo ya está fijado. Tienes exclusivamente lectura y sdd_write_test_artifact para autoría. El host decide las rutas y comprueba ejecución; no modifiques el catálogo.` } : {}),
+      ...(agent.name === 'agent-test' ? { prompt: `${agent.prompt}\nEn esta sesión el catálogo ya está fijado. Tienes exclusivamente lectura y sdd_write_test_artifact para autoría. El host decide rutas, runner y ejecución; no modifiques el catálogo ni declares resultados.` } : {}),
     })), tools: [tool],
     mcpServers: Object.fromEntries(Object.entries(base.mcpServers ?? {}).map(([name, server]) => [name,
       { ...server, tools: reads.filter(tool => tool.startsWith(`${name}-`)).map(tool => tool.slice(name.length + 1)) }])),

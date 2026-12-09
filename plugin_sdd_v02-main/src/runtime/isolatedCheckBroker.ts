@@ -1,10 +1,11 @@
 import { createHash, randomUUID } from 'node:crypto';
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { readFile, writeFile } from 'node:fs/promises';
 import { existsSync, mkdirSync, realpathSync, statSync } from 'node:fs';
-import { basename, isAbsolute, join, relative } from 'node:path';
+import { basename, dirname, isAbsolute, join, relative } from 'node:path';
 import { defineTool } from '@github/copilot-sdk';
 import { freezeWorkspace, workspaceManifest, normalizeSnapshotPaths } from './workspaceSnapshot';
+import { verifyPlaywrightHtmlRuntime, playwrightHtmlRunnerArgs, type VerifiedPlaywrightHtmlRuntime } from './playwrightHtmlRunner';
 
 export interface IsolatedCheckDefinition {
   id: string;
@@ -12,6 +13,7 @@ export interface IsolatedCheckDefinition {
   timeoutMs: number;
   taskKeys?: string[];
   executionStage?: 'task' | 'final';
+  runner?: 'playwright_html';
 }
 
 export interface IsolatedCheckReceipt {
@@ -46,7 +48,9 @@ function sha256(value: string): string {
   return createHash('sha256').update(value).digest('hex');
 }
 
-export function validateCheckDefinitions(input: unknown): IsolatedCheckDefinition[] {
+export function validateCheckDefinitions(
+  input: unknown, playwrightRuntime?: VerifiedPlaywrightHtmlRuntime,
+): IsolatedCheckDefinition[] {
   if (!Array.isArray(input) || input.length > 20) throw new Error('Configura hasta 20 checks aislados.');
   const seen = new Set<string>();
   return input.map((value) => {
@@ -56,9 +60,18 @@ export function validateCheckDefinitions(input: unknown): IsolatedCheckDefinitio
       throw new Error('ID de check inválido o duplicado.');
     }
     if (!Array.isArray(check.argv) || check.argv.length < 1 || check.argv.length > 32
-      || check.argv.some((arg) => typeof arg !== 'string' || arg.length > 4096 || arg.includes('\0'))
-      || !/^\/(?:usr\/bin|bin)\/[A-Za-z0-9._+-]+$/.test(check.argv[0])) {
+      || check.argv.some((arg) => typeof arg !== 'string' || arg.length > (check.runner === 'playwright_html' ? 16384 : 4096) || arg.includes('\0'))) {
       throw new Error(`Argumentos de check inválidos: ${check.id}`);
+    }
+    if (check.runner === undefined) {
+      if (!/^\/(?:usr\/bin|bin)\/[A-Za-z0-9._+-]+$/.test(check.argv[0])) {
+        throw new Error(`Argumentos de check inválidos: ${check.id}`);
+      }
+    } else if (check.runner !== 'playwright_html' || !playwrightRuntime
+      || JSON.stringify(check.argv) !== JSON.stringify(playwrightHtmlRunnerArgs(
+        check.argv[3], JSON.parse(check.argv[4] ?? 'null'),
+      ))) {
+      throw new Error(`Runner aislado desconocido o no fijado por el host: ${check.id}`);
     }
     if (!Number.isInteger(check.timeoutMs) || check.timeoutMs! < 1 || check.timeoutMs! > MAX_TIMEOUT_MS) {
       throw new Error(`Timeout de check inválido: ${check.id}`);
@@ -73,11 +86,42 @@ export function validateCheckDefinitions(input: unknown): IsolatedCheckDefinitio
     }
     return { id: check.id, argv: [...check.argv], timeoutMs: check.timeoutMs!,
       ...(check.taskKeys ? { taskKeys: [...new Set(check.taskKeys)] } : {}),
-      ...(check.executionStage ? { executionStage: check.executionStage } : {}) };
+      ...(check.executionStage ? { executionStage: check.executionStage } : {}),
+      ...(check.runner ? { runner: check.runner } : {}) };
   });
 }
 
-function sandboxArgs(workspace: string, argv: string[]): string[] {
+function sandboxArgs(
+  workspace: string, check: IsolatedCheckDefinition, playwrightRuntime?: VerifiedPlaywrightHtmlRuntime,
+): string[] {
+  if (check.runner === 'playwright_html') {
+    if (!playwrightRuntime) throw new Error('Runtime Playwright HTML no configurado.');
+    const systemPaths = ['/lib', '/lib64', '/usr/lib', '/usr/share/fonts', '/etc/fonts']
+      .filter(existsSync);
+    const args = [
+      '--unshare-all', '--unshare-user', '--disable-userns', '--cap-drop', 'ALL',
+      '--new-session', '--die-with-parent', '--clearenv',
+      '--setenv', 'PATH', '/runtime:/usr/bin:/bin',
+      '--setenv', 'NODE_PATH', '/runtime/node_modules',
+      '--setenv', 'HOME', '/home/sdd', '--setenv', 'TMPDIR', '/tmp',
+      '--setenv', 'LANG', 'C.UTF-8', '--setenv', 'PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD', '1',
+      ...systemPaths.flatMap(path => ['--ro-bind', path, path]),
+      ...(existsSync('/etc/ld.so.cache') ? ['--ro-bind', '/etc/ld.so.cache', '/etc/ld.so.cache'] : []),
+      '--proc', '/proc', '--dev', '/dev', '--size', '67108864', '--tmpfs', '/tmp',
+      '--dir', '/home', '--dir', '/home/sdd', '--dir', '/runtime',
+      '--dir', '/runtime/node_modules',
+      '--dir', '/runtime/node_modules/playwright',
+      '--dir', '/runtime/node_modules/playwright-core',
+      '--ro-bind', playwrightRuntime.nodePath, '/runtime/node',
+      '--ro-bind', playwrightRuntime.playwrightPath, '/runtime/node_modules/playwright',
+      '--ro-bind', playwrightRuntime.playwrightCorePath, '/runtime/node_modules/playwright-core',
+      '--ro-bind', dirname(playwrightRuntime.chromiumPath), '/runtime/browser',
+      '--dir', '/workspace', '--ro-bind', workspace, '/workspace',
+      '--chdir', '/workspace', ...check.argv,
+    ];
+    return args;
+  }
+  if (check.runner !== undefined) throw new Error('Runner aislado desconocido.');
   const paths = ['/usr', '/bin', '/lib', '/lib64'].filter(existsSync);
   return [
     '--unshare-all', '--unshare-user', '--disable-userns', '--cap-drop', 'ALL',
@@ -87,8 +131,18 @@ function sandboxArgs(workspace: string, argv: string[]): string[] {
     ...paths.flatMap((path) => ['--ro-bind', path, path]),
     '--proc', '/proc', '--dev', '/dev', '--size', '67108864', '--tmpfs', '/tmp',
     '--dir', '/workspace', '--ro-bind', workspace, '/workspace',
-    '--chdir', '/workspace', ...argv,
+    '--chdir', '/workspace', ...check.argv,
   ];
+}
+
+function assertBubblewrapCapability(): void {
+  if (process.platform !== 'linux' || !existsSync(BWRAP)) throw new Error('Bubblewrap no está disponible en este host.');
+  const probe = spawnSync(BWRAP, [
+    '--unshare-all', '--unshare-user', '--disable-userns', '--cap-drop', 'ALL',
+    '--new-session', '--die-with-parent', '--clearenv',
+    ...['/usr', '/bin', '/lib', '/lib64'].filter(existsSync).flatMap(path => ['--ro-bind', path, path]), '/usr/bin/true',
+  ], { env: {}, stdio: 'ignore', timeout: 5000 });
+  if (probe.error || probe.status !== 0) throw new Error('Bubblewrap no puede crear el perfil aislado requerido por el host.');
 }
 
 /** The model selects only a host-configured check ID; no command or mount comes from tool input. */
@@ -101,8 +155,9 @@ export class IsolatedCheckBroker {
     private readonly receiptDirectory: string,
     checks: readonly IsolatedCheckDefinition[],
     private readonly snapshotPaths: readonly string[] = [],
+    private readonly playwrightRuntime?: VerifiedPlaywrightHtmlRuntime,
   ) {
-    if (process.platform !== 'linux' || !existsSync(BWRAP)) throw new Error('Bubblewrap no está disponible en este host.');
+    assertBubblewrapCapability();
     if (!existsSync(workspace) || !statSync(workspace).isDirectory()) throw new Error('Workspace inexistente.');
     this.workspace = realpathSync(workspace);
     this.snapshotPaths = normalizeSnapshotPaths([...snapshotPaths]);
@@ -111,7 +166,7 @@ export class IsolatedCheckBroker {
     if (!receiptRelative.startsWith('..') && !isAbsolute(receiptRelative)) {
       throw new Error('Los recibos de checks deben guardarse fuera del workspace.');
     }
-    this.checks = validateCheckDefinitions(checks);
+    this.checks = validateCheckDefinitions(checks, playwrightRuntime);
   }
 
   public async run(checkId: string, taskId: string, signal?: AbortSignal): Promise<IsolatedCheckReceipt> {
@@ -135,8 +190,9 @@ export class IsolatedCheckBroker {
     let exitSignal: NodeJS.Signals | null = null;
     let snapshot: Awaited<ReturnType<typeof freezeWorkspace>> | undefined;
     try {
+      if (check.runner === 'playwright_html') await verifyPlaywrightHtmlRuntime(this.playwrightRuntime);
       snapshot = await freezeWorkspace(this.workspace, this.receiptDirectory, this.snapshotPaths);
-      const child = spawn(BWRAP, sandboxArgs(snapshot.path, check.argv), {
+      const child = spawn(BWRAP, sandboxArgs(snapshot.path, check, this.playwrightRuntime), {
         cwd: this.workspace,
         detached: true,
         stdio: ['ignore', 'pipe', 'pipe'],
@@ -174,7 +230,7 @@ export class IsolatedCheckBroker {
         finishedAt: new Date().toISOString(),
         workspaceSnapshotSha256: snapshot.digest,
         ...(this.snapshotPaths.length ? { snapshotPaths: [...this.snapshotPaths] } : {}),
-        outcome: (await workspaceManifest(this.workspace, undefined, this.snapshotPaths)).digest !== snapshot.digest ? 'broker_error' : cancelled ? 'cancelled' : timedOut ? 'timeout' : brokerError ? 'broker_error'
+        outcome: (check.runner === 'playwright_html' && !(await verifyPlaywrightHtmlRuntime(this.playwrightRuntime).then(() => true, () => false))) ? 'broker_error' : (await workspaceManifest(this.workspace, undefined, this.snapshotPaths)).digest !== snapshot.digest ? 'broker_error' : cancelled ? 'cancelled' : timedOut ? 'timeout' : brokerError ? 'broker_error'
           : exitCode === 0 ? 'passed' : 'failed',
         exitCode, signal: exitSignal,
         stdout: stdout.toString('utf8'),

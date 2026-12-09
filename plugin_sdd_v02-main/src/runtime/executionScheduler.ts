@@ -3,6 +3,7 @@ import { workspaceManifest } from './workspaceSnapshot';
 import { IsolatedCheckBroker, type IsolatedCheckDefinition } from './isolatedCheckBroker';
 import type { IsolatedCheckReceipt } from './isolatedCheckBroker';
 import { checksForTask } from './executionConfiguration';
+import type { VerifiedPlaywrightHtmlRuntime } from './playwrightHtmlRunner';
 
 export interface ExecutionState {
   run_id: string;
@@ -21,6 +22,7 @@ export async function runExecutionScheduler(options: {
   configurationDigest: string;
   receiptDirectory: string;
   checks: IsolatedCheckDefinition[];
+  playwrightHtmlRuntime?: VerifiedPlaywrightHtmlRuntime;
   snapshotPaths?: string[];
   retryPending?: boolean;
   finalTasks?: Record<string, unknown>[];
@@ -31,7 +33,8 @@ export async function runExecutionScheduler(options: {
 }): Promise<ExecutionState> {
   if (!options.checks.length) throw new Error('El scheduler requiere checks configurados por el host.');
   const owner = randomUUID();
-  const broker = new IsolatedCheckBroker(options.workspace, options.receiptDirectory, options.checks, options.snapshotPaths);
+  const broker = new IsolatedCheckBroker(options.workspace, options.receiptDirectory, options.checks,
+    options.snapshotPaths, options.playwrightHtmlRuntime);
   if (options.retryPending) await options.bridge('execution_retry_pending', {
     workspace: options.workspace, configuration_digest: options.configurationDigest,
     snapshot_paths: options.snapshotPaths ?? [],

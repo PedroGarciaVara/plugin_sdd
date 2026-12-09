@@ -46,7 +46,11 @@ registra los casos final que el requisito y la spec pidan explícitamente. Solo
 si el valor canónico es true están prohibidos final y additional_task_ids.
 Ausencia de esa clave en la spec equivale a false; nunca inventes una prohibición.
 No eludas una denegación del contrato cambiando la etiqueta de un test conjunto.
-Prioriza scripts ejecutables, funciones, flujos y Playwright.
+Prioriza scripts ejecutables, funciones y flujos. Para HTML estático local usa
+mode=script y runner=playwright_html; el host comprobará runtime y permisos.
+Ese runner admite manifests JSON declarativos de título, texto, visibilidad y
+conteo de elementos, sin servidores ni recursos externos. Python unittest usa
+runner=python_unittest (o campo omitido). No inventes un tercer mode.
 La ausencia de implementación NO justifica agent_review: prepara assertions que
 fallen funcionalmente cuando falte el archivo. Para biblioteca estándar usa AST
 para inspeccionar imports y sys.stdlib_module_names, sin importar producto en el
