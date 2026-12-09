@@ -144,3 +144,13 @@ Estado actual, evidencias y límites en
 [VALIDACION_PREPARACION_TESTS_2026-12-09.md](VALIDACION_PREPARACION_TESTS_2026-12-09.md).
 Esta actualización sustituye las notas anteriores que dejaban archivos y runner
 Python pendientes; otros runners y la UI detallada siguen como trabajo posterior.
+
+## Incremento de runner de integración · 9 de diciembre de 2026
+
+Añadido soporte para pruebas Python `execution_stage=final`, preparadas y selladas
+antes de implementar, con salidas de tareas relacionadas dentro del snapshot.
+El cierre individual exige únicamente sus pruebas de tarea; la comprobación final
+exige también todas las de integración. Pruebas automatizadas cubren fallo final,
+relanzamiento sin reimplementar y rechazo de recibos finales incompletos.
+Playwright y revisión por agente permanecen pendientes; este incremento no los
+acredita. Evidencia y validación GUI en `VALIDACION_RUNNERS_2026-12-09.md`.

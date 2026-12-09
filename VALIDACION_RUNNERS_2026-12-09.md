@@ -1,0 +1,65 @@
+# Runners de integración final · 9 de diciembre de 2026
+
+Se han creado repositorios privados en la cuenta `PedroGarciaVara`:
+[plugin_sdd](https://github.com/PedroGarciaVara/plugin_sdd) y
+[mcp_sdd](https://github.com/PedroGarciaVara/mcp_sdd). La raíz del repositorio del
+plugin conserva el proyecto registrado en MCP-SDD; su extensión está en
+`plugin_sdd_v02-main/`. Ambos tienen rama `main` y remoto `origin`.
+
+## Implementación
+
+La extensión 0.0.60, Agent Plugin 0.0.44 y MCP-SDD 0.1.9 incorporan el runner
+Python de integración final. Los archivos `unittest` se crean y comprueban antes
+de implementar, con hashes y sesión de autoría fijados por el host. Las salidas
+relacionadas se incluyen en el snapshot. Las pruebas finales quedan fuera del
+cierre individual y son obligatorias en la comprobación conjunta del cambio.
+Una integración fallida impide validar el cambio; el relanzamiento no repite las
+implementaciones terminadas. No se modifica el esquema PostgreSQL 0024.
+
+Playwright y revisión por agente continúan pendientes y bloqueados explícitamente.
+Esta entrega no presenta la validación Python como evidencia de esos runners.
+
+## Regresión y despliegue
+
+- Plugin: 206 pruebas aprobadas, 3 omitidas (fixtures externas/entorno Windows).
+- MCP-SDD: 289 aprobadas, 1 omitida; PostgreSQL desechable
+  `mcp_sdd_test_runners_20261209`, migrado a head.
+- Casos nuevos: integración preparada antes de implementar; asociación y snapshot
+  de salidas relacionadas; rechazo de tareas relacionadas ausentes/rechazadas;
+  fallo final y relanzamiento sin reimplementar; cierre individual sin integración;
+  rechazo de cierre final con recibos incompletos.
+- Regresión de delegación: solicitud literal sin mutación, aislamiento por sesión,
+  retirada al acabar la petición y preservación de denegaciones anteriores.
+- Ruff de archivos Python modificados y `git diff --check`: correctos.
+- VSIX instalado mediante `code --install-extension --force`. Hashes de módulos
+  instalados/fuente y manifiesto coinciden; plugin nativo sincronizado. Harness
+  activo con 5 agentes y 70 herramientas MCP.
+
+## Validación GUI
+
+Evidencias locales en
+`plugin_sdd_v02-main/test-results/runners-final-20261209/` (excluidas de Git).
+No se guardan razonamientos ni conversaciones privadas como evidencia.
+
+Ciclo 012 (`GUI-RUNNERS-20261209-012`): creado y aprobado el requisito desde la
+GUI. El coordinador omitió «exactamente DOS tareas» al resumir la petición para
+el delegado; el requisito solo conservó el número de scripts y la spec negó que
+hubiera cardinalidad de tareas. Se interrumpió el ciclo con una spec y cero tareas.
+El contrato registra este fallo. El host ahora adjunta la solicitud literal a la
+delegación; el agente conserva las restricciones explícitas aunque falten en el
+resumen, sin saltarse la fase actual.
+
+Ciclo 013 (`GUI-RUNNERS-20261209-013`): requisito nuevo creado por el agente;
+Codex verificó la cardinalidad literal y lo aprobó mediante el diálogo humano.
+La spec conservó expected_task_count=2 y el plan creó exactamente dos tareas ready
+sin dependencias. El catálogo quedó bloqueado con siete casos individuales: el
+coordinador interpretó una regla condicional como una prohibición canónica de
+integración inexistente. No hubo implementación. Se registra el fallo en el
+contrato y se corrige transmitiendo una política booleana efectiva releída de la
+spec, sin inferirla de ejemplos textuales. La documentación empaquetada se
+actualiza para anunciar el soporte real de integración final.
+
+Ciclo 014 (`GUI-RUNNERS-20261209-014`): requisito nuevo generado por el agente,
+cardinalidad y política explícita false verificadas antes de la aprobación humana.
+Se observa el resto del flujo con consultas de solo lectura y metadatos filtrados.
+El resultado final se añade al terminar el ciclo.

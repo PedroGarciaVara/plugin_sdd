@@ -86,3 +86,44 @@ test('manual relaunch can reconcile an expired preparation reported obsolete', a
   }}),/stop after acquire/);
  assert.deepEqual(actions,['test_preparation_status','test_preparation_reconcile','test_preparation_acquire']);
 });
+
+test('integration tests are authored and baseline checked with related outputs, but tagged final',async t=>{
+ const workspace=await mkdtemp(join(tmpdir(),'sdd-prep-final-'));
+ const receipts=await mkdtemp(join(tmpdir(),'sdd-prep-final-receipts-'));
+ t.after(()=>Promise.all([rm(workspace,{recursive:true,force:true}),rm(receipts,{recursive:true,force:true})]));
+ const related=randomUUID(), final=randomUUID();
+ const cases=structuredClone(catalog);
+ cases.tasks[0].tests.push({test_id:randomUUID(),test_revision_id:final,digest:'b'.repeat(64),
+  definition:{mode:'script',execution_stage:'final',additional_task_ids:[related],procedure:['combine both outputs']}});
+ cases.tasks.push({task_id:related,tests:structuredClone(catalog.tasks[0].tests)});
+ let seals=0;
+ const result=await prepareTaskTests({workspace,receiptDirectory:receipts,configurationDigest:'a'.repeat(64),
+  tasks:[task,{...task,task_id:related,task_key:'sum',expected_outputs:[{path:'sum.py'}]}],catalog:cases,
+  bridge:async(action,data)=>{
+   if(action==='test_preparation_acquire')return {generation:1,status:'generating',artifact_directory:`tests/sdd/${data.task_id}/1`};
+   if(action==='test_preparation_seal'){seals++;assert.equal(data.initial_results.length,seals===1?2:1);return {};}
+   throw new Error(action);
+  },author:async(current,tests,writer)=>{
+   if(current.task_id===taskId)assert.equal(current.related_outputs[0].expected_outputs[0].path,'sum.py');
+   for(const test of tests)await writer.write(test.test_revision_id,`import pathlib,unittest\nclass Behavior(unittest.TestCase):\n def test_cli(self):\n  self.assertTrue(pathlib.Path('product/hello.py').is_file())\n`);
+   return randomUUID();
+  }});
+ assert.equal(seals,2);
+ const check=result.checks.find(row=>row.executionStage==='final');
+ assert.ok(check); assert.deepEqual(check.taskKeys,['hello']);
+ const {checksForTask}=require('../dist/runtime/executionConfiguration');
+ assert.equal(checksForTask(result.checks,task).length,1);
+ assert.equal(checksForTask(result.checks,task,'final').length,2);
+ assert.ok(result.snapshotPaths.includes('sum.py'));
+});
+
+test('integration referencing an absent or rejected task never acquires an author lease',async()=>{
+ for(const related of [undefined,{...task,task_id:randomUUID(),status:'rejected'}]){
+  const cases=structuredClone(catalog);
+  cases.tasks[0].tests.push({test_id:randomUUID(),test_revision_id:randomUUID(),definition:{mode:'script',execution_stage:'final',
+   additional_task_ids:[related?.task_id??randomUUID()],procedure:['joint check']}});
+  await assert.rejects(prepareTaskTests({workspace:'/tmp',receiptDirectory:'/tmp/outside',configurationDigest:'a'.repeat(64),
+   tasks:[task,...(related?[related]:[])],catalog:cases,
+   bridge:async()=>assert.fail('must fail before acquiring'),author:async()=>assert.fail('must not author')}),/FINAL_TEST_TASK_SCOPE_UNAVAILABLE/);
+ }
+});

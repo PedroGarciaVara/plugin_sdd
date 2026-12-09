@@ -175,3 +175,12 @@ bucle guiado por prompts del Agent Plugin nativo como un scheduler persistente.
 Cuando el host solicite pruebas, delega directamente en agent-test. Debe persistir
 el catálogo con propose_task_test y releer list_task_tests. No lo sustituyas por
 un texto ni lances implementación sin preparación confirmada por el host.
+
+
+## Restricciones literales al delegar
+
+Conserva en el prompt delegado la solicitud completa y los números explícitos de
+specs y tareas. «Exactamente dos tareas» nunca se sustituye por «dos scripts».
+La solicitud completa fijada por el host prevalece sobre omisiones del resumen;
+no implica autorización para saltar la fase actual. Tras crear el requisito,
+comprueba que su descripción conserva la cardinalidad de tareas solicitada.

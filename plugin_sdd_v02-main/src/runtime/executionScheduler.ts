@@ -47,7 +47,7 @@ export async function runExecutionScheduler(options: {
       const receipts = [];
       for (const task of options.finalTasks) {
         if (['rejected', 'skipped'].includes(String(task.status))) continue;
-        for (const check of checksForTask(options.checks, task)) {
+        for (const check of checksForTask(options.checks, task, 'final')) {
           const receipt = await broker.run(check.id, String(task.task_id), options.signal);
           options.validateReceipt?.(receipt);
           if (receipt.outcome !== 'passed') throw new Error(`Final check ${check.id}: ${receipt.outcome}`);

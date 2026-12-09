@@ -118,8 +118,9 @@ export function activate(context: vscode.ExtensionContext): void {
           { change_id: locator.change_id, specification_id: id, expected_version: expectedVersion ?? detail.current_version });
         await generateApprovedTaskPlan(runtime, locator, spec, () => callHost('verify_task_plans', locator.project_name,
           { change_id: locator.change_id, specification_id: id, expected_specification_digest: spec.specification_digest }));
+        const currentSpec = await client.getSpecification(locator, id);
         await generateApprovedTests(runtime, locator, id, () => callHost('verify_test_catalog', locator.project_name,
-          { change_id: locator.change_id, specification_id: id }));
+          { change_id: locator.change_id, specification_id: id }), currentSpec.metadata_json);
       }
       const state = await runtime.runApprovedTasks(locator.project_name, locator.change_id);
       output.appendLine(`[SDD] Ejecución: ${state.status} ${state.reason ?? ''}`);

@@ -34,8 +34,9 @@ export function selectExecutionConfiguration(projects: ProjectExecutionConfigura
   return result;
 }
 
-export function checksForTask(checks: IsolatedCheckDefinition[], task: Record<string, unknown>): IsolatedCheckDefinition[] {
-  const selected = checks.filter(check => !check.taskKeys || check.taskKeys.includes(String(task.task_key)));
+export function checksForTask(checks: IsolatedCheckDefinition[], task: Record<string, unknown>, phase: 'task' | 'final' = 'task'): IsolatedCheckDefinition[] {
+  const selected = checks.filter(check => (phase === 'final' || check.executionStage !== 'final')
+    && (!check.taskKeys || check.taskKeys.includes(String(task.task_key))));
   if (!selected.length) throw new Error(`No hay checks configurados para la tarea ${String(task.task_key)}.`);
   return selected;
 }

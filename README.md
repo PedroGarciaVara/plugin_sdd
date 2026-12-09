@@ -17,3 +17,13 @@ Consulta [la documentación de la extensión](plugin_sdd_v02-main/README.md) y
 
 Backend asociado: [mcp_sdd](https://github.com/PedroGarciaVara/mcp_sdd).
 Los paquetes, dependencias, credenciales y resultados locales no se versionan.
+
+El runner aislado Python prepara y ejecuta pruebas de tarea y de integración
+final (`execution_stage=final`). Las pruebas finales se crean antes de implementar,
+se comprueban inicialmente y se vuelven a ejecutar sobre el snapshot conjunto
+cuando todas las tareas han terminado. Su fallo impide validar el cambio; el
+relanzamiento no repite implementaciones terminadas. Playwright y revisión por
+agente requieren runners específicos y todavía se bloquean explícitamente.
+
+Repositorios: [plugin_sdd](https://github.com/PedroGarciaVara/plugin_sdd) y
+[mcp_sdd](https://github.com/PedroGarciaVara/mcp_sdd).

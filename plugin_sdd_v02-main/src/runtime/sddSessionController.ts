@@ -1,4 +1,4 @@
-import { bindWorkflowScope, type WorkflowScope } from './workflowScope';
+import { bindDelegationSource, bindWorkflowScope, type WorkflowScope } from './workflowScope';
 import { prepareTaskTests, type PreparedTask, type CatalogTest } from './testPreparationScheduler';
 import { testAuthorSession } from './testAuthorSession';
 import type { TestArtifactAuthor } from './testArtifactAuthor';
@@ -85,6 +85,7 @@ export class SddSessionController {
   private sessionConfig?: SessionConfig;
   private backendRepoPath?: string;
   private workspaceRoots: string[] = [];
+  private readonly delegationSources = new Map<string, string>();
   private readonly chatSessions = new Map<string, CopilotSession>();
   private readonly creating = new Map<string, Promise<CopilotSession>>();
   private readonly busy = new Set<string>();
@@ -231,6 +232,7 @@ export class SddSessionController {
         handler: ({ query, limit }) => JSON.stringify(searchRegistrySnapshot(registry.skills, query, limit)),
       })];
     }
+    config.hooks = bindDelegationSource(config, id => this.delegationSources.get(id)).hooks;
     const configurationSha256 = createHash('sha256').update(JSON.stringify({
       config: { ...config, onPermissionRequest: undefined },
       releaseManifestSha256: release.manifestSha256,
@@ -360,6 +362,7 @@ export class SddSessionController {
     this.activity.update(chatKey, 'sending', 'Enviando encargo al coordinador SDD', session.sessionId);
     const cancellation = token?.onCancellationRequested(() => { void session.abort(); });
     try {
+      this.delegationSources.set(session.sessionId, prompt);
       const result = await session.sendAndWait({ prompt, agentMode: 'interactive' }, 600000);
       const response = result?.data.content ?? 'La sesión terminó sin respuesta del agente.';
       this.activity.update(chatKey, /^(approved-specifications|approved-task-plan):/.test(chatKey) ? 'verifying' : 'completed', response);
@@ -370,6 +373,7 @@ export class SddSessionController {
       throw error;
     } finally {
       cancellation?.dispose();
+      this.delegationSources.delete(session.sessionId);
       this.busy.delete(chatKey);
     }
   }
@@ -493,6 +497,8 @@ export class SddSessionController {
 Tarea fijada por el host: ${JSON.stringify(task)}
 Revisiones canónicas: ${JSON.stringify(tests)}
 Crea UN archivo unittest por test_revision_id mediante sdd_write_test_artifact.
+Los casos execution_stage=final comprueban la integración de las tareas relacionadas;
+se preparan ahora, pero su resultado obligatorio se verifica al terminar todas las tareas.
 Implementa todos los datos/casos concretos del catálogo en assertions reales y subTest.
 Usa solo biblioteca estándar Python. No ejecutes comandos ni implementes producto.
 No uses un assert True, skips, expectedFailure ni fallos incondicionales como test.

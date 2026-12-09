@@ -11,6 +11,7 @@ export interface IsolatedCheckDefinition {
   argv: string[];
   timeoutMs: number;
   taskKeys?: string[];
+  executionStage?: 'task' | 'final';
 }
 
 export interface IsolatedCheckReceipt {
@@ -62,13 +63,17 @@ export function validateCheckDefinitions(input: unknown): IsolatedCheckDefinitio
     if (!Number.isInteger(check.timeoutMs) || check.timeoutMs! < 1 || check.timeoutMs! > MAX_TIMEOUT_MS) {
       throw new Error(`Timeout de check inválido: ${check.id}`);
     }
+    if (check.executionStage !== undefined && !['task', 'final'].includes(check.executionStage)) {
+      throw new Error(`Fase de check inválida: ${check.id}`);
+    }
     seen.add(check.id);
     if (check.taskKeys !== undefined && (!Array.isArray(check.taskKeys) || !check.taskKeys.length
       || check.taskKeys.some(key => typeof key !== 'string' || !key.trim() || key.length > 256))) {
       throw new Error(`Selector de tareas inválido: ${check.id}`);
     }
     return { id: check.id, argv: [...check.argv], timeoutMs: check.timeoutMs!,
-      ...(check.taskKeys ? { taskKeys: [...new Set(check.taskKeys)] } : {}) };
+      ...(check.taskKeys ? { taskKeys: [...new Set(check.taskKeys)] } : {}),
+      ...(check.executionStage ? { executionStage: check.executionStage } : {}) };
   });
 }
 

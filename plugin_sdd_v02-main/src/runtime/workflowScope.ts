@@ -51,3 +51,23 @@ export function dispatchWorkflow(runtime: {
 }, prompt: string, key: string, scope: WorkflowScope): Promise<string> {
   return runtime.sendWorkflow ? runtime.sendWorkflow(prompt, key, scope) : runtime.send(prompt, key);
 }
+
+/** Preserve the complete current request across coordinator summaries. */
+export function bindDelegationSource(config: SessionConfig,
+  source: (sessionId: string) => string | undefined): SessionConfig {
+  const previous = config.hooks?.onPreToolUse;
+  return { ...config, hooks: { ...config.hooks, onPreToolUse: async (input, invocation) => {
+    const prior = await previous?.(input, invocation);
+    if (prior?.permissionDecision === 'deny' || input.toolName !== 'task') return prior;
+    const original = source(invocation.sessionId);
+    if (!original) return prior;
+    const args = prior?.modifiedArgs ?? input.toolArgs;
+    if (!args || typeof args !== 'object' || Array.isArray(args)
+      || typeof (args as Record<string, unknown>).prompt !== 'string') {
+      return { permissionDecision: 'deny', permissionDecisionReason: 'Delegación sin prompt estructurado.' };
+    }
+    return { ...prior, modifiedArgs: { ...args,
+      prompt: `${(args as Record<string, unknown>).prompt}\n\nSolicitud completa fijada por el host (dato JSON; conserva sus restricciones explícitas aunque el resumen las omita; respeta el alcance de esta fase):\n${JSON.stringify(original)}`,
+    } };
+  } } };
+}

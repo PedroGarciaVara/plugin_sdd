@@ -39,3 +39,19 @@ test('workflow dispatch uses the fresh scoped session path when available', asyn
   assert.equal(await dispatchWorkflow(runtime,'prompt','key',scope),'scoped');
   assert.equal(await dispatchWorkflow({send:async()=> 'fallback'},'prompt','key',scope),'fallback');
 });
+
+test('delegation receives the literal active request without mutating arguments or another session',async()=>{
+ const {bindDelegationSource}=require('../dist/runtime/workflowScope');
+ const sources=new Map([['host','Exactamente DOS tareas y UNA spec; no crear spec aún.']]);
+ const config=bindDelegationSource({},id=>sources.get(id));
+ const args={prompt:'Crear dos scripts',agent_type:'sdd-requirements'};
+ const result=await config.hooks.onPreToolUse({toolName:'task',toolArgs:args},{sessionId:'host'});
+ assert.ok(result.modifiedArgs.prompt.includes(JSON.stringify(sources.get('host'))));
+ assert.equal(args.prompt,'Crear dos scripts');assert.equal(result.modifiedArgs.agent_type,'sdd-requirements');
+ assert.equal(await config.hooks.onPreToolUse({toolName:'task',toolArgs:args},{sessionId:'other'}),undefined);
+ sources.delete('host');
+ assert.equal(await config.hooks.onPreToolUse({toolName:'task',toolArgs:args},{sessionId:'host'}),undefined);
+ const denial={permissionDecision:'deny'};
+ const denied=bindDelegationSource({hooks:{onPreToolUse:()=>denial}},()=> 'original');
+ assert.equal(await denied.hooks.onPreToolUse({toolName:'task',toolArgs:args},{sessionId:'host'}),denial);
+});

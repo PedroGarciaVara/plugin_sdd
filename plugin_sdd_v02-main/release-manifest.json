@@ -2,17 +2,17 @@
   "schemaVersion": 1,
   "extension": {
     "name": "plugin-sdd-v02",
-    "version": "0.0.57"
+    "version": "0.0.60"
   },
   "agentPlugin": {
     "name": "plugin-sdd-v02",
-    "version": "0.0.41"
+    "version": "0.0.44"
   },
   "assets": {
     "README.md": "c10c5544064663a76cd500b3b556faede0e2508d4afcb0113b66a4703397cd6e",
-    "docs/OPERACION_HARNESS.md": "b10d7512ed5856e097c5f1bbea3bc696d71aef86407aa62253ac82bee3773ef8",
-    "plugin.json": "f89e60029a0d10505799ad069e4fb09552a54d657bda4a1d285e161e92192152",
-    "com.github.copilot/agents/agent_plugin_sdd.agent.md": "1f845cef6183e8a0a0f8a401cb7d040a1dbb91e5994989e9f29088bcf8e32907",
+    "docs/OPERACION_HARNESS.md": "5d169aa59d28ecf7a6e1f9a086e1d75967a081f4147e96a025cd19fb4de32906",
+    "plugin.json": "82183bdad916bfc30e9cc2b39d375ceea0418b795fa0e3a8224f954f8ea6897d",
+    "com.github.copilot/agents/agent_plugin_sdd.agent.md": "bd5631038284f28178a36bb8abb32fe7ed2848f882872daa20026a3eba2602a1",
     "com.github.copilot/agents/sdd-requirements.agent.md": "ef376ccadb9fdf50489922e9ff8eed3dbb7173dbd0fa81286a30a27ebfc6053f",
     "com.github.copilot/agents/sdd-task-plan.agent.md": "2dff1b8928d678432ad5f30081dd7a27d8c2f528d268b874bd463f1373e02a03",
     "com.github.copilot/agents/execute-agent.agent.md": "ae849a48157b66d5d1cdea71a8bbb7eb9235becea3038f2592a8dc3dfe169c0d",

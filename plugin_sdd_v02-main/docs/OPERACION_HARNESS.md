@@ -152,7 +152,9 @@ Bubblewrap sin red sobre snapshot de solo lectura. Un fallo funcional inicial
 puede preparar la tarea; cero tests, skips y errores de infraestructura/carga no.
 Las pruebas se repiten después de cada implementación y sobre el conjunto final.
 El backend exige las revisiones preparadas antes de reservar y al cerrar.
-Revisiones por agente y tests final de integración se bloquean con
+Los tests Python de integración final se preparan antes de implementar y se
+verifican obligatoriamente tras completar todas las tareas. No participan en
+el cierre individual. Las revisiones por agente se bloquean con
 TEST_RUNNER_MODE_NOT_AVAILABLE hasta disponer de su runner específico.
 El catálogo script no tipa aún el framework: este incremento solo valida Python
 unittest, y no acredita preparación ni ejecución de Playwright. Antes de habilitar

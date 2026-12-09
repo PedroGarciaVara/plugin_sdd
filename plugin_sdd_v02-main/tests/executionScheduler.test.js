@@ -130,3 +130,38 @@ test('completed implementation reruns every task test on the final workspace bef
   assert.deepEqual(actions,['execution_start','execution_begin_final_checks','execution_final_checks']);
  }finally{await fs.rm(root,{recursive:true,force:true});await fs.rm(storage,{recursive:true,force:true});}
 });
+
+test('final integration waits for both tasks; failure blocks final validation and relaunch retries it',async t=>{
+ const root=await fs.mkdtemp(path.join(os.tmpdir(),'sdd-integration-'));
+ const storage=await fs.mkdtemp(path.join(os.tmpdir(),'sdd-final-receipts-'));
+ t.after(()=>Promise.all([fs.rm(root,{recursive:true,force:true}),fs.rm(storage,{recursive:true,force:true})]));
+ const tasks=[{task_id:'first',task_key:'first',current_version:1},{task_id:'second',task_key:'second',current_version:1}];
+ let cursor=0, completed=false, allowFinal=false, executed=0; const phases=[];
+ const options={workspace:root,receiptDirectory:storage,configurationDigest:'a'.repeat(64),finalTasks:tasks,
+  checks:[{id:'unit',argv:['/usr/bin/true'],timeoutMs:1000},
+   {id:'integration',taskKeys:['first'],executionStage:'final',timeoutMs:1000,
+    argv:['/usr/bin/python3','-c',"assert open('first').read()+open('second').read() == '12'"]}],
+  execute:async task=>{executed++;await fs.writeFile(path.join(root,task.task_id),task.task_id==='first'?'1':allowFinal?'2':'bad');},
+  bridge:async(action,data)=>{
+   phases.push(action);
+   const state={run_id:'r',status:completed?'completed':'running',fence:cursor};
+   if(action==='execution_acquire'){
+    if(cursor===tasks.length){completed=true;return {...state,status:'completed'};}
+    return {...state,task:tasks[cursor++]};
+   }
+   if(action==='execution_submitted')return {...state,task:tasks[cursor-1]};
+   if(action==='execution_finish')assert.deepEqual(data.receipts.map(row=>row.checkId),['unit']);
+   if(action==='execution_final_checks'){
+    assert.equal(executed,2);assert.equal(data.receipts.filter(row=>row.checkId==='integration').length,1);
+   }
+   return state;
+  }};
+ await assert.rejects(runExecutionScheduler(options),/Final check integration: failed/);
+ assert.equal(phases.at(-1),'execution_fail_final_checks');
+ assert.equal(executed,2);
+ await fs.writeFile(path.join(root,'second'),'2');
+ phases.length=0;
+ assert.equal((await runExecutionScheduler({...options,retryPending:true})).status,'completed');
+ assert.equal(executed,2); assert.ok(!phases.includes('execution_acquire'));
+ assert.equal(phases.at(-1),'execution_final_checks');
+});

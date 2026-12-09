@@ -37,3 +37,16 @@ test('unfinished tasks cannot start using catalog coverage as executable test re
   await assert.rejects(requirePreparedTaskTests([{status:'test_failed'}],verify),/TEST_ARTIFACTS_NOT_PREPARED/);
   await assert.rejects(requirePreparedTaskTests([{status:'ready'}],async()=>{throw new Error('TEST_CATALOG_MISSING');}),/TEST_CATALOG_MISSING/);
 });
+
+test('host passes effective canonical policy; missing policy permits explicit integration',async()=>{
+ for(const value of [undefined,false,true]){
+  const activity=new AgentActivityStore();let observed;
+  const runtime={activity,enable:async()=>{},send:async(prompt,key)=>{
+   observed=JSON.parse(prompt.slice(prompt.lastIndexOf('\n')+1));
+   for(const type of ['subagent.started','subagent.completed'])activity.sdkEvent(key,{type,data:{agentName:'agent-test',toolCallId:'policy'}});
+  }};
+  await generateApprovedTests(runtime,{project_name:'p',change_id:'c'},'s',async()=>({catalog_status:'verified',test_count:1,tasks:[{tests:[{}]}]}),
+   value===undefined?{}:{execution_contract:{task_tests_only:value}});
+  assert.equal(observed.canonical_test_policy.task_tests_only,value===true);
+ }
+});

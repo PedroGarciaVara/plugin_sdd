@@ -19,13 +19,13 @@ sys.exit(0 if payload['tests_run']>0 and not any(payload[k] for k in ['failures'
 `;
 
 export interface PreparedArtifact { test_revision_id: string; path: string; sha256: string }
-export function preparedTestCheck(artifact: PreparedArtifact, taskKey: string): IsolatedCheckDefinition {
+export function preparedTestCheck(artifact: PreparedArtifact, taskKey: string, executionStage: 'task' | 'final' = 'task'): IsolatedCheckDefinition {
   if (!/^[a-f0-9-]{36}$/.test(artifact.test_revision_id)
     || !/^tests\/sdd\/[a-f0-9-]{36}\/[1-9][0-9]*\/test_[a-f0-9]{32}\.py$/.test(artifact.path)) {
     throw new Error('Artefacto de prueba fuera del contrato del runner.');
   }
   return { id: `test_${artifact.test_revision_id.replaceAll('-', '')}`, timeoutMs: 30000,
-    taskKeys: [taskKey], argv: ['/usr/bin/python3', '-I', '-B', '-c', RUNNER, artifact.path] };
+    taskKeys: [taskKey], ...(executionStage === 'final' ? { executionStage } : {}), argv: ['/usr/bin/python3', '-I', '-B', '-c', RUNNER, artifact.path] };
 }
 
 export function initialTestResult(artifact: PreparedArtifact, receipt: IsolatedCheckReceipt) {

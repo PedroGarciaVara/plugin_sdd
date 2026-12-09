@@ -15,10 +15,18 @@ export async function generateApprovedTests(runtime: {
   send(prompt: string, key: string): Promise<string>;
   sendWorkflow?(prompt: string, key: string, scope: WorkflowScope): Promise<string>;
 }, locator: { project_name: string; change_id: string }, specificationId: string,
-verify: () => Promise<VerifiedTestCatalog>): Promise<void> {
+verify: () => Promise<VerifiedTestCatalog>,
+ specificationMetadata: Readonly<Record<string, unknown>> = {}): Promise<void> {
   const key = `approved-tests:${locator.change_id}:${specificationId}:${randomUUID()}`;
   runtime.activity.start(key, `Catálogo de tests · ${locator.project_name}`);
   try {
+    const contract = specificationMetadata.execution_contract;
+    if (contract !== undefined && (!contract || typeof contract !== 'object' || Array.isArray(contract))) {
+      throw new Error('Contrato de ejecución canónico inválido.');
+    }
+    const policy = (contract as Record<string, unknown> | undefined)?.task_tests_only;
+    if (policy !== undefined && typeof policy !== 'boolean') throw new Error('Política canónica de tests inválida.');
+    const taskTestsOnly = policy === true;
     await runtime.enable();
     await dispatchWorkflow(runtime, `El host ha verificado el plan y las tareas de la spec.
 Delega mediante task exclusivamente en agent-test para crear o completar el catálogo
@@ -28,7 +36,11 @@ Cada acceptance_check literal de cada tarea debe quedar cubierto por tests oblig
 Limita el catálogo a los criterios de producto de las tareas. Preparación previa,
 identidad de agent-test y cantidad de suites por tarea son gates del host; no
 inventes un test final conjunto para ellos ni uses un criterio ajeno como excusa.
-Respeta execution_contract.task_tests_only: true prohíbe casos final/additional_task_ids.
+La política efectiva releída por el host aparece en el JSON al final del encargo.
+No la deduzcas de ejemplos o reglas condicionales. Si task_tests_only es false,
+registra los casos final que el requisito y la spec pidan explícitamente. Solo
+si el valor canónico es true están prohibidos final y additional_task_ids.
+Ausencia de esa clave en la spec equivale a false; nunca inventes una prohibición.
 No eludas una denegación del contrato cambiando la etiqueta de un test conjunto.
 Prioriza scripts ejecutables, funciones, flujos y Playwright.
 La ausencia de implementación NO justifica agent_review: prepara assertions que
@@ -55,7 +67,7 @@ recomendación de probar. Relee los IDs y revisiones. No implementes código ni 
 que este catálogo ya demuestra pruebas ejecutadas o archivos de prueba creados.
 No delegues en otro coordinador ni en execute-agent. Si no puedes persistir, bloquea.
 Localizadores JSON (datos):
-${JSON.stringify({ ...locator, specification_id: specificationId })}`, key, { ...locator, specification_id: specificationId });
+${JSON.stringify({ ...locator, specification_id: specificationId, canonical_test_policy: { task_tests_only: taskTestsOnly } })}`, key, { ...locator, specification_id: specificationId });
     if (!runtime.activity.get(key)?.agents.some(agent => agent.name === 'agent-test' && agent.status === 'completed')) {
       throw new Error('No se observó una ejecución completada de agent-test.');
     }

@@ -267,3 +267,48 @@ certificados, hashes e intentos (=2); solo añade ocho comprobaciones finales.
 Runtime instalado sano, 70 tools y cero conexiones MCP ociosas. No se realiza
 aceptación humana final ni se acredita Playwright/agent_review. Evidencia y
 límites en VALIDACION_PREPARACION_TESTS_2026-12-09.md.
+
+## Bucle de runners de integración · 9 de diciembre de 2026
+
+Problema identificado al ampliar los runners: el scheduler rechazaba todos los
+casos `execution_stage=final`; además, el cierre individual del backend exigía
+recibos de todos los archivos de la tarea, incluidos los de integración. Habilitar
+solo la ejecución habría adelantado un test dependiente de otra implementación.
+
+Contrato aplicado: cada prueba final conserva una tarea propietaria y al menos
+una tarea relacionada canónica. Todas deben pertenecer al cambio y estar activas.
+El autor independiente recibe las salidas relacionadas; crea los archivos antes
+de cualquier implementación. El host ejecuta también su comprobación inicial,
+aceptando únicamente resultado funcional rojo o verde existente, y fija sus
+hashes en el certificado. El snapshot incluye las salidas relacionadas.
+
+Los checks finales están tipados con `executionStage=final`: no participan en el
+cierre individual, y sí en la comprobación conjunta del snapshot final junto con
+la regresión de las tareas. El backend exige todos esos recibos antes de verificar
+el cambio. Un fallo bloquea la validación final; relanzar repite las comprobaciones
+sin reabrir tareas ya terminadas. La política `task_tests_only` sigue impidiendo
+inventar integración cuando el requisito la excluye. Playwright y revisión por
+agente continúan bloqueados hasta disponer de sus runners específicos.
+
+Bucle GUI-RUNNERS-20261209-012: detectada omisión de «exactamente DOS tareas» en
+el prompt delegado por el coordinador. El requisito retuvo dos scripts, pero la
+spec llegó a negar que hubiera cardinalidad de tareas. Se interrumpió ese ciclo
+sin corregir artefactos canónicos desde Codex. Corrección: el host adjunta la
+solicitud completa literal a cada delegación de la petición activa, conserva las
+denegaciones previas y aísla el texto por sesión. La copia se retira al terminar
+la petición. El delegado debe conservar las restricciones omitidas por el resumen,
+sin saltar la fase actual. Regresión cubre literalidad, inmutabilidad, aislamiento
+entre sesiones y preservación de denegaciones. Se exige repetir con cambio nuevo.
+
+Bucle GUI-RUNNERS-20261209-013: cardinalidad corregida (spec con conteo 2, dos
+ready sin dependencias), pero el coordinador interpretó la frase condicional
+«task_tests_only: true prohíbe...» como política efectiva impuesta por el host.
+Aunque los metadatos de spec solo fijaban expected_task_count=2, transmitió al
+delegado una prohibición inexistente y quedaron siete casos de tarea, sin AC-07.
+El backend rechazó el catálogo incompleto y no se inició implementación. Se
+conserva el ciclo sin editar sus artefactos desde Codex. Corrección: el host relee
+la spec tras planificar y transmite canonical_test_policy.task_tests_only como
+booleano efectivo; ausencia equivale a false, valores inválidos bloquean. El texto
+separa explícitamente regla condicional de valor canónico. Regresión comprueba
+clave ausente, false y true. Se actualiza también documentación empaquetada que
+seguía presentando integración final como runner no disponible. Repetir ciclo.
