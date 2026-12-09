@@ -33,7 +33,8 @@ No interpretes la ausencia de eventos en get_artifact_history ni la fase init
 como ausencia de aprobación: consulta get_spec_context para comprobarla.
 Si las versiones o la aprobación ya no coinciden, detente e informa el bloqueo.
 Consulta las specs existentes y reutiliza las que ya cubran estas versiones; evita duplicados.
-Conserva las cardinalidades explícitas del requisito. Si fija un número exacto de
+Conserva las cardinalidades explícitas del requisito. Si fija un número de tests
+finales de integración, persiste execution_contract.expected_final_test_count con ese entero. Si fija un número exacto de
 tareas, persiste metadata_json.execution_contract.expected_task_count con ese entero
 en create_specification/update_specification. Si exige suites independientes y
 excluye integración entre tareas, persiste también execution_contract.task_tests_only=true.

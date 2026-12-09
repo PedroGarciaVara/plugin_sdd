@@ -154,3 +154,10 @@ exige también todas las de integración. Pruebas automatizadas cubren fallo fin
 relanzamiento sin reimplementar y rechazo de recibos finales incompletos.
 Playwright y revisión por agente permanecen pendientes; este incremento no los
 acredita. Evidencia y validación GUI en `VALIDACION_RUNNERS_2026-12-09.md`.
+
+El contrato admite expected_final_test_count: conteo exacto por spec de casos
+finales obligatorios. Los bucles 012–014 detectaron pérdida de cardinalidad,
+interpretación de una regla condicional como política y pérdida del criterio
+conjunto al planificar. Se registran en el contrato y el informe de runners;
+ninguno se presenta como ejecución integral aprobada. Se añade verificación
+backend del conteo y política canónica booleana transmitida por el host.

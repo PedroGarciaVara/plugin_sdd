@@ -312,3 +312,27 @@ booleano efectivo; ausencia equivale a false, valores inválidos bloquean. El te
 separa explícitamente regla condicional de valor canónico. Regresión comprueba
 clave ausente, false y true. Se actualiza también documentación empaquetada que
 seguía presentando integración final como runner no disponible. Repetir ciclo.
+
+Ciclo 014: spec aprobada con expected_task_count=2 y task_tests_only=false. La
+sesión de planificación corrigió tres llamadas incompletas, pero quedó sin nueva
+actividad hasta el timeout de 600 s; SDK canceló el delegado y no hubo plan ni
+implementación. No se modifica la política para eludirlo. La recuperación se
+prueba desde «Crear o continuar plan y tareas» de la spec aprobada: sesión SDK
+nueva, mismos artefactos canónicos e idempotencia. El resultado debe verificarse
+por persistencia, no por una respuesta de agente.
+
+Ciclo 014, tras recuperar planificación: plan aprobado y dos ready independientes,
+pero AC-09 (integración final) no apareció en acceptance_checks de ninguna tarea.
+También se perdió el matiz «donde corresponda» al convertir el criterio de cero
+como operando en un resultado cero general. Se detuvo antes de implementar.
+Corrección: conservar literalmente el criterio funcional conjunto bajo su tarea
+propietaria; distinguirlo de los gates de preparación. La spec puede fijar
+execution_contract.expected_final_test_count; el backend comprueba el conteo exacto
+por spec, exige obligatoriedad y bloquea tanto ausencia como casos adicionales.
+El host transmite ese conteo en la política canónica. Se explicita el oráculo
+0+n=n y n+0=n para evitar la transcripción errónea. Nuevo ciclo completo requerido.
+
+Preferencia operativa del usuario: delegar en GitHub Copilot todo lo posible,
+incluidas implementación y correcciones. Codex actúa como super-supervisor:
+fija/revisa contratos, realiza las acciones humanas de la GUI y comprueba evidencias.
+No sustituye la autoría de artefactos canónicos de los agentes ni fabrica resultados.

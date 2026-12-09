@@ -32,7 +32,14 @@ Relee get_spec_context y get_specification; comprueba requisitos aprobados y spe
 Consulta list_task_plans y list_tasks antes de crear: reutiliza el plan y las tareas
 existentes, completando únicamente lo que falte. Usa claves e idempotency_key estables.
 Aprueba el plan mediante approve_task_plan (validación automática, sin aprobación humana).
-Respeta metadata_json.execution_contract.expected_task_count y la cardinalidad del
+Conserva los criterios funcionales de integración final en acceptance_checks de
+su tarea propietaria, con el texto de la spec: no los elimines como si fueran
+un gate interno. Los tests del harness no son tareas adicionales, pero una
+integración explícita de producto sí debe conservar cobertura trazable.
+Para cero como operando de una suma, el resultado es el otro operando;
+solo 0+0 da cero. No conviertas una clase de entrada en un oráculo constante.
+Respeta metadata_json.execution_contract.expected_final_test_count y
+metadata_json.execution_contract.expected_task_count y la cardinalidad del
 requisito. Crea solo tareas de implementación: los catálogos y tests los prepara
 agent-test en una fase del harness, NO mediante tareas catalog-* adicionales ni
 dependencias ficticias. Cada expected_outputs debe incluir path relativo exacto;

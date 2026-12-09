@@ -166,3 +166,12 @@ No conviertas la restricción de edición a expected_outputs en acceptance_check
 regístrala en in_scope/out_of_scope; el host la aplica en sus permisos. Los
 criterios de producto sí deben comprobarse: biblioteca estándar se puede
 verificar con AST y no exige revisión por ausencia de implementación o de Git.
+
+
+## Cobertura de integración explícita
+
+Conserva literalmente en acceptance_checks de la tarea propietaria los criterios
+de integración que la spec exige. Las pruebas finales no son una tercera tarea,
+pero tampoco pueden desaparecer de la cobertura del plan. Respeta el contrato
+expected_final_test_count. Para suma con cero, 0+n=n y n+0=n: no cambies el oráculo
+a resultado cero para todos los casos que contengan un operando cero.

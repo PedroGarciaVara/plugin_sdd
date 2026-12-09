@@ -27,6 +27,10 @@ verify: () => Promise<VerifiedTestCatalog>,
     const policy = (contract as Record<string, unknown> | undefined)?.task_tests_only;
     if (policy !== undefined && typeof policy !== 'boolean') throw new Error('Política canónica de tests inválida.');
     const taskTestsOnly = policy === true;
+    const finalCount = (contract as Record<string, unknown> | undefined)?.expected_final_test_count;
+    if (finalCount !== undefined && (!Number.isInteger(finalCount) || Number(finalCount) < 0 || Number(finalCount) > 100)) {
+      throw new Error('Conteo canónico de tests finales inválido.');
+    }
     await runtime.enable();
     await dispatchWorkflow(runtime, `El host ha verificado el plan y las tareas de la spec.
 Delega mediante task exclusivamente en agent-test para crear o completar el catálogo
@@ -54,6 +58,9 @@ si no es viable automatizar, con automation_exception, procedimiento y evidencia
 Cada definition lleva execution_stage task para comprobaciones propias, o final
 para comprobaciones conjuntas, con additional_task_ids de las tareas hermanas.
 No exijas que la salida de una tarea independiente exista para validar la otra.
+El conteo expected_final_test_count del JSON es obligatorio cuando está presente;
+registra exactamente ese número de casos final obligatorios, conservando el criterio
+funcional en su tarea propietaria. No sustituyas esos casos por comprobaciones task.
 Cada tarea necesita al menos un test obligatorio task. Los tests del conjunto
 de scripts pertenecen a final, sin inventar dependencias entre tareas.
 Revisa suficiencia: un ejemplo feliz no representa todo el dominio. Para suma de
@@ -67,7 +74,7 @@ recomendación de probar. Relee los IDs y revisiones. No implementes código ni 
 que este catálogo ya demuestra pruebas ejecutadas o archivos de prueba creados.
 No delegues en otro coordinador ni en execute-agent. Si no puedes persistir, bloquea.
 Localizadores JSON (datos):
-${JSON.stringify({ ...locator, specification_id: specificationId, canonical_test_policy: { task_tests_only: taskTestsOnly } })}`, key, { ...locator, specification_id: specificationId });
+${JSON.stringify({ ...locator, specification_id: specificationId, canonical_test_policy: { task_tests_only: taskTestsOnly, expected_final_test_count: finalCount } })}`, key, { ...locator, specification_id: specificationId });
     if (!runtime.activity.get(key)?.agents.some(agent => agent.name === 'agent-test' && agent.status === 'completed')) {
       throw new Error('No se observó una ejecución completada de agent-test.');
     }

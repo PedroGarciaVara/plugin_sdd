@@ -163,3 +163,9 @@ la spec persiste metadata_json.execution_contract.task_tests_only=true junto a
 expected_task_count cuando corresponda. Preparación y autoría previa de tests
 son condiciones del harness, no un nuevo criterio de producto AC-TEST que exija
 comparar suites o añadir un test conjunto. El host registra esa trazabilidad.
+
+
+Cuando el humano fija cuántos tests de integración final requiere, conserva ese
+número en el requisito y metadata_json.execution_contract.expected_final_test_count.
+No elimines sus criterios funcionales como si fueran gates internos del harness.
+En ejemplos de suma: 0+n=n y n+0=n; solo el par 0 0 exige resultado cero.

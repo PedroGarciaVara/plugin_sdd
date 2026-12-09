@@ -8,7 +8,7 @@ plugin conserva el proyecto registrado en MCP-SDD; su extensión está en
 
 ## Implementación
 
-La extensión 0.0.60, Agent Plugin 0.0.44 y MCP-SDD 0.1.9 incorporan el runner
+La extensión 0.0.61, Agent Plugin 0.0.45 y MCP-SDD 0.1.10 incorporan el runner
 Python de integración final. Los archivos `unittest` se crean y comprueban antes
 de implementar, con hashes y sesión de autoría fijados por el host. Las salidas
 relacionadas se incluyen en el snapshot. Las pruebas finales quedan fuera del
@@ -22,7 +22,7 @@ Esta entrega no presenta la validación Python como evidencia de esos runners.
 ## Regresión y despliegue
 
 - Plugin: 206 pruebas aprobadas, 3 omitidas (fixtures externas/entorno Windows).
-- MCP-SDD: 289 aprobadas, 1 omitida; PostgreSQL desechable
+- MCP-SDD: 290 aprobadas, 1 omitida; PostgreSQL desechable
   `mcp_sdd_test_runners_20261209`, migrado a head.
 - Casos nuevos: integración preparada antes de implementar; asociación y snapshot
   de salidas relacionadas; rechazo de tareas relacionadas ausentes/rechazadas;
@@ -63,3 +63,14 @@ Ciclo 014 (`GUI-RUNNERS-20261209-014`): requisito nuevo generado por el agente,
 cardinalidad y política explícita false verificadas antes de la aprobación humana.
 Se observa el resto del flujo con consultas de solo lectura y metadatos filtrados.
 El resultado final se añade al terminar el ciclo.
+
+El ciclo 014 sufrió timeout de planificación sin plan persistido. Se recuperó
+mediante el botón de continuar la spec, con sesión nueva: un plan, dos ready sin
+dependencias. La revisión detectó que AC-09 no llegó a acceptance_checks y un
+oráculo ambiguo para cero; se detuvo con dos casos de catálogo y cero runs.
+Se añadió expected_final_test_count: el backend exige el número exacto de casos
+finales obligatorios por spec y rechaza omisión, opcionalidad o exceso. Los prompts
+conservan el criterio funcional conjunto bajo su propietaria y explicitan 0+n=n.
+
+El ciclo 015 repetirá requisito, aprobación GUI y ejecución automática con conteo
+final fijado a 1. La regresión automatizada cubre los nuevos rechazos del contrato.
