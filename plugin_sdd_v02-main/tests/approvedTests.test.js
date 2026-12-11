@@ -51,6 +51,30 @@ test('host passes effective canonical policy; missing policy permits explicit in
  }
 });
 
+test('test prompt adds >64-bit boundary cases only when the requirement requests them', async () => {
+  const activity = new AgentActivityStore();
+  let prompt;
+  const runtime = {
+    activity,
+    enable: async () => {},
+    send: async (value, key) => {
+      prompt = value;
+      for (const type of ['subagent.started', 'subagent.completed']) {
+        activity.sdkEvent(key, { type, data: { agentName: 'agent-test', toolCallId: 'boundary' } });
+      }
+    },
+  };
+  await generateApprovedTests(runtime, { project_name: 'p', change_id: 'c' }, 's',
+    async () => ({ catalog_status: 'verified', test_count: 1, tasks: [{ task_id: 't', tests: [{}] }] }));
+  assert.match(prompt, /18446744073709551616/);
+  assert.match(prompt, /-18446744073709551616/);
+  assert.match(prompt, /exige explícitamente magnitudes mayores de 64 bits/);
+  assert.match(prompt, /No añadas esa obligación/);
+  assert.match(prompt, /no pide magnitudes/);
+  assert.match(prompt, /conserva las categorías y/);
+  assert.match(prompt, /casos originales/);
+});
+
 test('disable during test-catalog verification prevents late callback completion', async () => {
   const deferredVerify = (() => { let resolve; const promise = new Promise(r => { resolve = r; }); return { promise, resolve }; })();
   const activity = new AgentActivityStore();

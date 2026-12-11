@@ -74,9 +74,13 @@ registra exactamente ese número de casos final obligatorios, conservando el cri
 funcional en su tarea propietaria. No sustituyas esos casos por comprobaciones task.
 Cada tarea necesita al menos un test obligatorio task. Los tests del conjunto
 de scripts pertenecen a final, sin inventar dependencias entre tareas.
-Revisa suficiencia: un ejemplo feliz no representa todo el dominio. Para suma de
-enteros concreta varios pares positivos, cero, negativos/signos mixtos, magnitud
-mayor de 64 bits, aridad cero/uno/tres y valores no enteros en ambas posiciones.
+Revisa suficiencia: un ejemplo feliz no representa todo el dominio. Para suma de enteros concreta varios pares positivos, cero, negativos/signos mixtos,
+aridad cero/uno/tres y valores no enteros en ambas posiciones. Si el requisito o la
+spec exige explícitamente magnitudes mayores de 64 bits, conserva las categorías y
+casos originales y añade casos concretos positivos y negativos cuya magnitud sea al
+menos 2^64, por ejemplo 18446744073709551616 y -18446744073709551616, con sus
+sumas exactas calculadas. No añadas esa obligación si el requisito no pide magnitudes
+mayores de 64 bits ni sustituyas los casos existentes por estos ejemplos.
 Usa resultados exactos y permite parametrización. Un programa que siempre devuelve
 el resultado del único ejemplo no debe superar el catálogo. No inventes conducta
 para entradas que el requisito no define (por ejemplo argumentos del saludo).

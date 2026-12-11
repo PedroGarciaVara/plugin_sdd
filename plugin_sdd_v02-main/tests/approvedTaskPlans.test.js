@@ -25,6 +25,12 @@ test('planning observes real delegation then verifies persisted plan and tasks',
   assert.match(calls[1].prompt, /create_task_dependency/);
   assert.match(calls[1].prompt, /tasks_independent es true/);
   assert.match(calls[1].prompt, /prueba final conjunta/);
+  assert.match(calls[1].prompt, /solo después crea\s+tareas/);
+  assert.match(calls[1].prompt, /approve_task_plan recibe task_plan_id/);
+  assert.match(calls[1].prompt, /idempotency_key/);
+  assert.match(calls[1].prompt, /input_artifacts y traceability son listas de objetos/);
+  assert.match(calls[1].prompt, /acceptance_checks es una lista\s+de strings/);
+  assert.match(calls[1].prompt, /create_task recibe strings task_plan_id/);
 });
 test('prompt preserves additive identity and rejects the false exclusivity about zero sums', async () => {
   const { runtime, calls } = fixture();

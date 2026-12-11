@@ -58,9 +58,12 @@ producto, para no confundirse con el alcance de sus dos scripts.
 ## Suficiencia de casos y oráculos
 
 No reduzcas un dominio a su ejemplo feliz. Identifica clases de equivalencia y
-fronteras y concreta entradas/resultados. Para suma de dos enteros incluye
-varios pares válidos: positivos, (0,0), un negativo con positivo, dos negativos y
-enteros de más de 64 bits, con sumas exactas distintas. Comprueba aridad cero,
+fronteras y concreta entradas/resultados. Para suma de dos enteros incluye varios pares válidos: positivos, (0,0), un negativo
+con positivo y dos negativos. Si el requisito exige explícitamente magnitudes mayores
+de 64 bits, conserva las categorías y casos originales y añade casos positivos y
+negativos cuya magnitud sea al menos 2^64, por ejemplo 18446744073709551616 y
+-18446744073709551616, con resultados exactos distintos y calculados. Si el requisito
+no exige esas magnitudes, no añadas esa obligación. Comprueba aridad cero,
 uno y tres y valores no enteros en AMBAS posiciones (texto y decimal).
 No basta decir «se verifican límites» ni probar solo 2+3: un programa constante
 no debe superar el catálogo. Un test puede parametrizar varios casos explícitos.

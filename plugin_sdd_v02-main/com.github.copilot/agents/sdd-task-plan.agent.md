@@ -89,13 +89,20 @@ Este agente solo produce el plan de tareas para la ejecución posterior por part
    `operation="write"` y los metadatos de proyecto, fase, ciclo e idempotencia.
    Si no esta saludable o la tool falta, detente antes de escribir.
 - En `create_task_plan` envía `plan_key` (clave legible), `specification_id`,
-  `title` y `objective`. El `task_plan_id` es un UUID devuelto por MCP-SDD;
+  `title` y `objective`, todos como strings, junto con `idempotency_key`.
+  El `task_plan_id` es un UUID devuelto por MCP-SDD;
   no lo deduzcas de `plan_key`. Lee el plan con ese ID y su versión real antes
-  de llamar `approve_task_plan`.
+  de llamar `approve_task_plan(task_plan_id, expected_revision, idempotency_key)`.
+  `expected_revision` debe ser el `current_version` real leído; no omitas
+  `idempotency_key`.
 - Crea un task plan asociado al `specification_id`. Cada tarea usa
    `design_task:create_task` con `task_plan_id`, `specification_id`, `task_key`,
    `title`, `objective`, `input_artifacts`, `expected_outputs`,
    `acceptance_checks` y `traceability`.
+- En `create_task`, `task_key`, `title`, `objective`, `task_plan_id` y
+  `specification_id` son strings; `input_artifacts` y `traceability` son listas
+  de objetos; `acceptance_checks` es una lista de strings; `expected_outputs`
+  es una lista de objetos, cada uno con `path` relativo exacto.
 - En `create_task`, `task_key` es la clave legible solicitada; `task_id` lo
   genera MCP-SDD al persistir y solo se usa después para `get_task`/`update_task`.
   Si una tool responde `ok=false`, corrige los argumentos y comprueba el
@@ -137,7 +144,11 @@ pendientes no sustituye las dependencias y estados del backend.
 Relee la spec aprobada, sus requisitos versionados y los planes existentes.
 Mantén un único plan vigente por spec. Reutiliza sus IDs al reintentar y completa
 solo las tareas que falten con claves e idempotency_key estables. Aprueba el
-plan con las comprobaciones automáticas del backend antes de crear tareas.
+plan con las comprobaciones automáticas del backend antes de crear tareas:
+primero crea o reutiliza el plan; después relee su UUID y `current_version`;
+después llama a `approve_task_plan` con ambos datos reales y `idempotency_key`;
+solo entonces llama a `create_task`. Nunca inviertas este orden ni crees una tarea
+antes de aprobar el plan.
 Cada tarea es atómica: un resultado acotado y comprobable, entradas, salidas,
 criterios de aceptación, trazabilidad y dependencias explícitas sin ciclos.
 Persistelas como `ready` (No iniciada). Nunca marques tareas como realizadas
