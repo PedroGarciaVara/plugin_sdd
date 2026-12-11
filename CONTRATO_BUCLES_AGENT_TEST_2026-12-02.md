@@ -366,3 +366,27 @@ cero assertions, target ajeno o artefactos alterados bloquean. Certificado inclu
 runner por revisión y conserva digests de catálogo/configuración y sesión autora.
 Validación de desarrollo con browser real; no sustituye el nuevo ciclo GUI que
 continúa pendiente por cuota de Copilot. No se habilita agent_review.
+
+## Identidad de Copilot · 11 de diciembre de 2026
+
+El error «monthly quota» de los ciclos anteriores se interpretó incorrectamente
+como agotamiento de la cuenta de trabajo. La sesión efectiva de CLI estaba en
+otra cuenta con plan Free; la configuración histórica no era prueba de identidad
+activa. Tras autorización explícita por dispositivo, CLI y getAuthStatus del
+runtime empaquetado confirman la cuenta de trabajo y una consulta mínima responde.
+No se cambia la cuenta de GitHub CLI que mantiene los repositorios.
+
+Antes de diagnosticar cuota o sustituir Copilot por Codex, comprobar la identidad
+efectiva con /user (CLI) y client.getAuthStatus (SDK), sin registrar credenciales.
+La cuota observada debe atribuirse a esa sesión/cuenta, no a otra cuenta del IDE.
+Repetir la GUI desde un requisito nuevo; no reutilizar los ciclos bloqueados como
+pruebas ejecutadas satisfactoriamente.
+
+Ciclo GUI-RUNNERS-20261211-018: autenticación operativa restaurada y requisito
+nuevo aprobado desde GUI. Spec aprobada conserva conteos 2 tareas/1 test final.
+El plan creó dos ready, pero añadió una dependencia pese a la independencia
+explícita. Se detuvo antes de catálogo/implementación, sin alterar los artefactos.
+Corrección delegada a Copilot: contrato booleano tasks_independent en la spec,
+rechazo backend de aristas internas contradictorias y verificación de planes que
+impida ejecutar históricos incompatibles. Mantener compatibilidad cuando el
+campo no existe. Pruebas contra API real en PostgreSQL desechable y nuevo ciclo GUI.

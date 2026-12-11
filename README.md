@@ -32,3 +32,8 @@ Desde 0.0.63, `mode=script` distingue `python_unittest` y `playwright_html`.
 Playwright admite HTML estático local con manifiestos declarativos, Chromium
 real aislado en Bubblewrap y runtime fijado por el host. No admite servidores
 web ni recursos externos. El runner de revisión por agente sigue pendiente.
+
+El contrato `execution_contract.tasks_independent=true` impide dependencias
+internas entre las tareas de una spec. El test de integración final no crea una
+dependencia de implementación. Campo omitido/false conserva el comportamiento
+histórico y las dependencias entre specs siguen disponibles.
