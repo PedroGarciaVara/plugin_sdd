@@ -57,8 +57,10 @@ export function activate(context: vscode.ExtensionContext): void {
   const disposable = participant.register();
   const enableHarness = vscode.commands.registerCommand('sdd.harness.enable', async () => {
     try {
-      const status = await runtime.enable();
-      await vscode.commands.executeCommand('setContext', 'pluginSddV02.runtimeEnabled', true);
+      const status = await runtime.enableExplicit();
+      if (status.enabled && runtime.isHostLifecycleCycleCurrent(runtime.captureHostLifecycleCycle())) {
+        await vscode.commands.executeCommand('setContext', 'pluginSddV02.runtimeEnabled', true);
+      }
       vscode.window.showInformationMessage(`SDD activo en ${status.workspace}: ${status.agents.length} agentes y ${status.skills.length} skills disponibles.`);
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
@@ -102,6 +104,11 @@ export function activate(context: vscode.ExtensionContext): void {
   const planning = new Set<string>();
   const planSpecifications = async (locator: { project_name: string; change_id: string }, ids: string[], expectedVersion?: number) => {
     const key = `${locator.project_name}:${locator.change_id}`;
+    const lifecycleCycle = runtime.captureHostLifecycleCycle();
+    const assertCycle = () => {
+      if (!runtime.isHostLifecycleCycleCurrent(lifecycleCycle)) throw new Error('El host canceló la planificación en curso.');
+    };
+    assertCycle();
     if (planning.has(key)) throw new Error('Ya se está planificando este cambio. Consulta Sesiones de agentes.');
     planning.add(key);
     const activityKey = `planning-execution:${key}`;
@@ -113,22 +120,32 @@ export function activate(context: vscode.ExtensionContext): void {
     try {
       sessionsView.open();
       for (const id of ids) {
+        assertCycle();
         const detail = await client.getSpecification(locator, id);
+        assertCycle();
         const spec = await callHost<ValidatedSpecification>('validate_specification', locator.project_name,
           { change_id: locator.change_id, specification_id: id, expected_version: expectedVersion ?? detail.current_version });
+        assertCycle();
         await generateApprovedTaskPlan(runtime, locator, spec, () => callHost('verify_task_plans', locator.project_name,
           { change_id: locator.change_id, specification_id: id, expected_specification_digest: spec.specification_digest }));
+        assertCycle();
         const currentSpec = await client.getSpecification(locator, id);
+        assertCycle();
         await generateApprovedTests(runtime, locator, id, () => callHost('verify_test_catalog', locator.project_name,
           { change_id: locator.change_id, specification_id: id }), currentSpec.metadata_json);
+        assertCycle();
       }
+      assertCycle();
       const state = await runtime.runApprovedTasks(locator.project_name, locator.change_id);
+      assertCycle();
       output.appendLine(`[SDD] Ejecución: ${state.status} ${state.reason ?? ''}`);
       if (state.status !== 'completed') throw new Error(`Tareas conservadas; ejecución ${state.status}: ${state.reason ?? 'consulta el scheduler'}`);
       runtime.activity.update(activityKey, 'completed', 'Tareas validadas por el host · pendiente aceptación final');
       vscode.window.showInformationMessage('Planes y tareas verificados. Ejecución completada; pendiente aceptación final.');
     } catch (error) {
-      runtime.activity.update(activityKey, 'blocked', error instanceof Error ? error.message : String(error));
+      if (runtime.isHostLifecycleCycleCurrent(lifecycleCycle)) {
+        runtime.activity.update(activityKey, 'blocked', error instanceof Error ? error.message : String(error));
+      }
       throw error;
     } finally { await client.dispose(); planning.delete(key); }
   };

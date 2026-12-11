@@ -50,3 +50,25 @@ test('host passes effective canonical policy; missing policy permits explicit in
   assert.equal(observed.canonical_test_policy.task_tests_only,value===true);
  }
 });
+
+test('disable during test-catalog verification prevents late callback completion', async () => {
+  const deferredVerify = (() => { let resolve; const promise = new Promise(r => { resolve = r; }); return { promise, resolve }; })();
+  const activity = new AgentActivityStore();
+  let cycle = 1;
+  const runtime = {
+    activity,
+    enable: async () => {},
+    captureHostLifecycleCycle: () => cycle,
+    isHostLifecycleCycleCurrent: value => value === cycle,
+    send: async (prompt, key) => {
+      activity.sdkEvent(key, { type: 'subagent.completed', data: { agentName: 'agent-test', toolCallId: 'call' } });
+      return 'late result';
+    },
+  };
+  const run = generateApprovedTests(runtime, { project_name: 'p', change_id: 'c' }, 's', () => deferredVerify.promise);
+  await Promise.resolve();
+  cycle = 0;
+  activity.interruptAll();
+  deferredVerify.resolve({ catalog_status: 'verified', test_count: 1, tasks: [{ tests: [{}] }] });
+  await assert.rejects(run, /desactivó|cancel/i);
+});

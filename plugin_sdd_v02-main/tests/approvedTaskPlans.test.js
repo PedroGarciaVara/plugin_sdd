@@ -59,3 +59,26 @@ test('a retry requires fresh delegation evidence instead of reusing the previous
   await assert.rejects(generateApprovedTaskPlan(runtime, locator, spec, verify), /No se observó/);
   assert.notEqual(calls.at(-1).key, firstKey);
 });
+
+test('disable during planning verify prevents late verify callback from completing', async () => {
+  const deferredVerify = (() => { let resolve; const promise = new Promise(r => { resolve = r; }); return { promise, resolve }; })();
+  const activity = new AgentActivityStore();
+  let cycle = 1;
+  const runtime = {
+    activity,
+    enable: async () => {},
+    captureHostLifecycleCycle: () => cycle,
+    isHostLifecycleCycleCurrent: value => value === cycle,
+    send: async (prompt, key) => {
+      activity.sdkEvent(key, { type: 'subagent.started', data: { agentName: 'sdd-task-plan', toolCallId: 'call' } });
+      activity.sdkEvent(key, { type: 'subagent.completed', data: { agentName: 'sdd-task-plan', toolCallId: 'call' } });
+      return 'late result';
+    },
+  };
+  const run = generateApprovedTaskPlan(runtime, locator, spec, () => deferredVerify.promise);
+  await Promise.resolve();
+  cycle = 0;
+  activity.interruptAll();
+  deferredVerify.resolve({ task_plan_id: 'plan', task_ids: ['one'] });
+  await assert.rejects(run, /desactivó|cancel/i);
+});

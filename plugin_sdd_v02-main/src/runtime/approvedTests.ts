@@ -14,10 +14,15 @@ export async function generateApprovedTests(runtime: {
   enable(): Promise<unknown>;
   send(prompt: string, key: string): Promise<string>;
   sendWorkflow?(prompt: string, key: string, scope: WorkflowScope): Promise<string>;
+  captureHostLifecycleCycle?(): number;
+  isHostLifecycleCycleCurrent?(cycle: number): boolean;
 }, locator: { project_name: string; change_id: string }, specificationId: string,
 verify: () => Promise<VerifiedTestCatalog>,
  specificationMetadata: Readonly<Record<string, unknown>> = {}): Promise<void> {
   const key = `approved-tests:${locator.change_id}:${specificationId}:${randomUUID()}`;
+   const lifecycleCycle = runtime.captureHostLifecycleCycle?.();
+   const isCurrent = () => lifecycleCycle === undefined
+     || runtime.isHostLifecycleCycleCurrent?.(lifecycleCycle) !== false;
   runtime.activity.start(key, `Catálogo de tests · ${locator.project_name}`);
   try {
     const contract = specificationMetadata.execution_contract;
@@ -32,6 +37,8 @@ verify: () => Promise<VerifiedTestCatalog>,
       throw new Error('Conteo canónico de tests finales inválido.');
     }
     await runtime.enable();
+    if (!isCurrent()) throw new Error('El host desactivó el harness durante la preparación de tests.');
+    const cancelled = () => new Error('El host desactivó el harness durante la preparación de tests.');
     await dispatchWorkflow(runtime, `El host ha verificado el plan y las tareas de la spec.
 Delega mediante task exclusivamente en agent-test para crear o completar el catálogo
 canónico de tests de todas sus tareas. Relee spec, tareas y list_task_tests.
@@ -79,16 +86,18 @@ que este catálogo ya demuestra pruebas ejecutadas o archivos de prueba creados.
 No delegues en otro coordinador ni en execute-agent. Si no puedes persistir, bloquea.
 Localizadores JSON (datos):
 ${JSON.stringify({ ...locator, specification_id: specificationId, canonical_test_policy: { task_tests_only: taskTestsOnly, expected_final_test_count: finalCount } })}`, key, { ...locator, specification_id: specificationId });
+    if (!isCurrent()) throw cancelled();
     if (!runtime.activity.get(key)?.agents.some(agent => agent.name === 'agent-test' && agent.status === 'completed')) {
       throw new Error('No se observó una ejecución completada de agent-test.');
     }
     runtime.activity.update(key, 'verifying', 'Verificando cobertura y revisiones del catálogo en MCP-SDD');
     const result = await verify();
+    if (!isCurrent()) throw cancelled();
     if (result.catalog_status !== 'verified' || !result.test_count || !result.tasks.length
       || result.tasks.some(task => !task.tests.length)) throw new Error('Catálogo sin tests persistidos verificables.');
     runtime.activity.update(key, 'completed', `${result.test_count} tests registrados · ${result.tasks.length} tareas · archivos de prueba pendientes`);
   } catch (error) {
-    runtime.activity.update(key, 'blocked', error instanceof Error ? error.message : String(error));
+    if (isCurrent()) runtime.activity.update(key, 'blocked', error instanceof Error ? error.message : String(error));
     throw error;
   }
 }

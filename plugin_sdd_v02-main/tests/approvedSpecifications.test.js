@@ -63,3 +63,33 @@ test('persisted specs dispatch planning only after host verification succeeds', 
     async ids => { order.push('planned'); assert.deepEqual(ids, ['one', 'two']); });
   assert.deepEqual(order, ['verified', 'planned']);
 });
+
+test('late completed subagent and late verification cannot advance after disable', async () => {
+  const deferredSend = (() => { let resolve; const promise = new Promise(r => { resolve = r; }); return { promise, resolve }; })();
+  const activity = new AgentActivityStore();
+  let cycle = 1;
+  let verified = false;
+  let planned = false;
+  const runtime = {
+    activity,
+    enable: async () => {},
+    captureHostLifecycleCycle: () => cycle,
+    isHostLifecycleCycleCurrent: value => value === cycle,
+    send: async (_prompt, key) => {
+      const value = await deferredSend.promise;
+      if (cycle === 1) activity.sdkEvent(key, { type: 'subagent.completed', data: { agentName: 'sdd-requirements', toolCallId: 'late' } });
+      return value;
+    },
+  };
+  const run = generateApprovedSpecifications(runtime, snapshot, 'cancelled', async () => {
+    verified = true;
+    return ['spec'];
+  }, async () => { planned = true; });
+  await Promise.resolve();
+  cycle = 0;
+  activity.interruptAll();
+  deferredSend.resolve('late SDK completion');
+  await assert.rejects(run, /desactivó|cancel/i);
+  assert.equal(verified, false);
+  assert.equal(planned, false);
+});

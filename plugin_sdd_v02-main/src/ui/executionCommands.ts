@@ -13,9 +13,9 @@ export function registerExecutionCommands(context: vscode.ExtensionContext,
       const selected = input ? { project_name: input.project_name, change: { change_id: input.change_id } } : await selectChange();
       if (!selected) return;
       if (typeof selected.project_name !== 'string' || typeof selected.change.change_id !== 'string') throw new Error('Selecciona el proyecto y cambio antes de relanzar tareas.');
-      const status = await runtime.enable();
+      const status = await runtime.enableExplicit();
       await vscode.commands.executeCommand('sdd.sessions.open');
-      if (!status.workspace || !status.configurationSha256) throw new Error('El harness no dispone de configuración verificada.');
+      if (!status.enabled || !status.workspace || !status.configurationSha256) throw new Error('El harness no dispone de configuración verificada.');
       const state = await vscode.window.withProgress({ location: vscode.ProgressLocation.Notification,
         title: 'SDD: relanzar tareas pendientes', cancellable: true }, async (progress, token) => {
         const controller = new AbortController();

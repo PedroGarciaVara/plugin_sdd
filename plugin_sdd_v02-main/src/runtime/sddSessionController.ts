@@ -35,6 +35,7 @@ import { discoverRegistrySources, searchRegistrySnapshot, type RegistrySource } 
 import { AgentActivityStore } from './agentActivity';
 import { AgentLogStore } from '../storage/agentLogStore';
 import { IsolatedCheckBroker, defineIsolatedCheckTool, validateCheckDefinitions, type IsolatedCheckDefinition } from './isolatedCheckBroker';
+import { HostLifecycleFence } from './hostLifecycleFence';
 
 export interface SddRuntimeStatus {
   enabled: boolean;
@@ -95,6 +96,11 @@ export class SddSessionController {
   private schedulerAbort?: AbortController;
   private eventWrites: Promise<void> = Promise.resolve();
   private enabling?: Promise<SddRuntimeStatus>;
+  private enableRestart?: { cycle: number; promise: Promise<SddRuntimeStatus> };
+  private readonly lifecycle = new HostLifecycleFence();
+  private readonly sessionLifecycleCycles = new Map<string, number>();
+  private readonly busyCycles = new Map<string, number>();
+  private readonly workflowScopeCycles = new Map<string, number>();
   private audit: SddRuntimeStatus = { enabled: false, agents: [], skills: [], plugins: [], mcpTools: [] };
 
   constructor(
@@ -115,6 +121,15 @@ export class SddSessionController {
   public getStatus(): SddRuntimeStatus { return { ...this.audit, sessionCount: this.chatSessions.size + (this.session ? 1 : 0) }; }
 
   public markStale(reason: string): void {
+    this.lifecycle.invalidate();
+    this.schedulerAbort?.abort();
+    this.schedulerAbort = undefined;
+    this.scheduling = false;
+    this.activity.interruptAll();
+    this.busy.clear();
+    this.busyCycles.clear();
+    this.workflowScopes.clear();
+    this.workflowScopeCycles.clear();
     if (!this.client) return;
     this.audit = { ...this.audit, staleReason: reason };
     this.output.appendLine(`[SDD] Sesión obsoleta: ${reason}`);
@@ -122,15 +137,52 @@ export class SddSessionController {
   }
 
   public async enable(): Promise<SddRuntimeStatus> {
-    if (this.client && !this.audit.staleReason) return this.getStatus();
-    if (this.client) await this.disable();
-    if (this.enabling) return this.enabling;
-    this.enabling = this.start();
-    try { return await this.enabling; }
-    finally { this.enabling = undefined; }
+    if (!this.lifecycle.isActive()) throw new Error('El harness está desactivado; una reactivación requiere una acción humana explícita.');
+    if (!this.client || this.audit.staleReason) throw new Error('El harness desactivado o obsoleto requiere una reactivación humana explícita.');
+    return this.getStatus();
   }
 
-  private async start(): Promise<SddRuntimeStatus> {
+  public enableExplicit(): Promise<SddRuntimeStatus> {
+    if (this.enableRestart && this.lifecycle.isGeneration(this.enableRestart.cycle)) {
+      return this.enableRestart.promise;
+    }
+    const lifecycleCycle = this.lifecycle.beginExplicitRestart();
+    const promise = this.enableExplicitRestart(lifecycleCycle);
+    const attempt = { cycle: lifecycleCycle, promise };
+    this.enableRestart = attempt;
+    void promise.then(
+      () => { if (this.enableRestart === attempt) this.enableRestart = undefined; },
+      () => { if (this.enableRestart === attempt) this.enableRestart = undefined; },
+    );
+    return promise;
+  }
+
+  private async enableExplicitRestart(lifecycleCycle: number): Promise<SddRuntimeStatus> {
+    if (!this.lifecycle.isCurrent(lifecycleCycle)) throw new Error('La activación fue cancelada por el host.');
+    await this.stopRuntime(lifecycleCycle);
+    if (!this.lifecycle.isCurrent(lifecycleCycle)) throw new Error('La activación fue cancelada por el host.');
+    const enabling = this.start(lifecycleCycle);
+    this.enabling = enabling;
+    try {
+      const status = await enabling;
+      if (!this.lifecycle.isCurrent(lifecycleCycle)) throw new Error('La activación fue cancelada por el host.');
+      return status;
+    }
+    finally { if (this.enabling === enabling) this.enabling = undefined; }
+  }
+
+  public captureHostLifecycleCycle(): number {
+    return this.lifecycle.capture();
+  }
+
+  public isHostLifecycleCycleCurrent(cycle: number): boolean {
+    return this.lifecycle.isCurrent(cycle);
+  }
+
+  private async start(lifecycleCycle: number): Promise<SddRuntimeStatus> {
+    const assertCycle = () => {
+      if (!this.lifecycle.isCurrent(lifecycleCycle)) throw new Error('La activación fue cancelada por el host.');
+    };
     const folders = vscode.workspace.workspaceFolders ?? [];
     const settings = vscode.workspace.getConfiguration('pluginSddV02');
     const paths = buildSessionPaths(
@@ -168,6 +220,7 @@ export class SddSessionController {
     if (mcp.configurationError) throw new Error(mcp.configurationError);
     this.output.appendLine('[SDD] Verificando MCP-SDD antes de iniciar la sesión SDK.');
     const health = await probeMcpSddRuntime(mcp);
+    assertCycle();
     if (!health.ok) throw new Error(`MCP-SDD no disponible: ${health.blockers.join(', ') || health.message}`);
     const backendSha256 = backendFingerprint(mcp.repoPath!);
 
@@ -211,6 +264,7 @@ export class SddSessionController {
       },
     };
     const registry = await discoverRegistrySources(registrySources);
+    assertCycle();
     if (checks.length) {
       const broker = new IsolatedCheckBroker(paths.workingDirectory,
         vscode.Uri.joinPath(this.context.globalStorageUri, 'check-receipts').fsPath, checks);
@@ -260,8 +314,11 @@ export class SddSessionController {
     let session: CopilotSession | undefined;
     try {
       await client.start();
+      assertCycle();
       session = await client.createSession({ ...config, sessionId: randomUUID() });
+      assertCycle();
       const snapshot = await inspectSession(session);
+      assertCycle();
       verifySddSessionCapabilities(snapshot.capabilities, {
         extensionPath: paths.extensionPath,
         pluginVersion: release.agentPluginVersion,
@@ -274,6 +331,7 @@ export class SddSessionController {
       const skillNames = skillList.skills.filter((skill) => skill.enabled).map((skill) => skill.name);
       const mcpTools = mcpToolList.tools.map((tool) => tool.name);
       const plugins = pluginList.plugins.filter((plugin) => plugin.enabled).map((plugin) => plugin.name);
+      assertCycle();
       this.audit = {
         enabled: true,
         sessionId: session.sessionId,
@@ -291,7 +349,7 @@ export class SddSessionController {
         registryWarnings: registry.warnings,
       };
       for (const warning of registry.warnings) this.output.appendLine(`[SDD] Registry opcional no disponible: ${warning}`);
-      this.observeSession(session);
+      this.observeSession(session, lifecycleCycle);
       this.client = client;
       this.session = session;
       this.sessionConfig = config;
@@ -309,19 +367,33 @@ export class SddSessionController {
   private readonly workflowScopes = new Map<string, WorkflowScope>();
 
   public async sendWorkflow(prompt: string, chatKey: string, scope: WorkflowScope): Promise<string> {
+    const lifecycleCycle = this.lifecycle.capture();
+    if (!this.lifecycle.isCurrent(lifecycleCycle)) throw new Error('La sesión fue cancelada por el host.');
     if (this.chatSessions.has(chatKey) || this.creating.has(chatKey)) throw new Error('La fase requiere una sesión nueva.');
     this.workflowScopes.set(chatKey, { ...scope });
+    this.workflowScopeCycles.set(chatKey, lifecycleCycle);
     try {
       // Do not consume the unscoped initial product conversation for a phase.
       await this.createChatSession(chatKey);
+      if (!this.lifecycle.isCurrent(lifecycleCycle)) throw new Error('La fase fue cancelada por el host.');
       return await this.send(prompt, chatKey);
-    } finally { this.workflowScopes.delete(chatKey); }
+    } finally {
+      if (this.workflowScopeCycles.get(chatKey) === lifecycleCycle) {
+        this.workflowScopeCycles.delete(chatKey);
+        this.workflowScopes.delete(chatKey);
+      }
+    }
   }
 
   public getChatSessionId(chatKey: string): string | undefined { return this.chatSessions.get(chatKey)?.sessionId; }
 
   public async send(prompt: string, chatKey: string, token?: vscode.CancellationToken,
     resumeId?: string, resumeConfigurationSha256?: string, resumeWorkspace?: string): Promise<string> {
+    const lifecycleCycle = this.lifecycle.capture();
+    const assertCycle = () => {
+      if (!this.lifecycle.isCurrent(lifecycleCycle)) throw new Error('La solicitud fue cancelada por el host.');
+    };
+    assertCycle();
     if (!this.client) throw new Error('Activa el modo SDD antes de enviar tareas.');
     if (this.scheduling) throw new Error('El scheduler está ejecutando tareas en este workspace; cancélalo antes de enviar otra petición.');
     if (this.audit.staleReason) throw new Error(`La sesión SDD necesita reactivación: ${this.audit.staleReason}`);
@@ -334,6 +406,7 @@ export class SddSessionController {
       this.markStale('Cambió el paquete SDD.');
       throw new Error('El paquete SDD cambió desde que se creó la sesión; reactiva el harness.');
     }
+    assertCycle();
     if (token?.isCancellationRequested) throw new Error('La solicitud se canceló antes de enviarse.');
     if (resumeId && resumeConfigurationSha256 !== this.audit.configurationSha256) {
       throw new Error('La configuración SDD cambió desde esa conversación; abre un chat nuevo para evitar mezclar capacidades.');
@@ -347,9 +420,12 @@ export class SddSessionController {
       if (!pending) {
         pending = this.createChatSession(chatKey, resumeId);
         this.creating.set(chatKey, pending);
-        void pending.finally(() => this.creating.delete(chatKey)).catch(() => undefined);
+        void pending.finally(() => {
+          if (this.creating.get(chatKey) === pending) this.creating.delete(chatKey);
+        }).catch(() => undefined);
       }
       session = await pending;
+      assertCycle();
     }
     if (!session && this.session) {
       session = this.session;
@@ -361,13 +437,18 @@ export class SddSessionController {
       if (!pending) {
         pending = this.createChatSession(chatKey);
         this.creating.set(chatKey, pending);
-        void pending.finally(() => this.creating.delete(chatKey)).catch(() => undefined);
+        void pending.finally(() => {
+          if (this.creating.get(chatKey) === pending) this.creating.delete(chatKey);
+        }).catch(() => undefined);
       }
       session = await pending;
+      assertCycle();
     }
+    assertCycle();
     if (token?.isCancellationRequested) throw new Error('La solicitud se canceló antes de enviarse.');
     if (this.busy.has(chatKey)) throw new Error('Ya hay una tarea SDD en curso en este chat.');
     this.busy.add(chatKey);
+    this.busyCycles.set(chatKey, lifecycleCycle);
     this.activity.start(chatKey, 'Conversación SDD');
     this.activityBySession.set(session.sessionId, chatKey);
     this.activity.update(chatKey, 'sending', 'Enviando encargo al coordinador SDD', session.sessionId);
@@ -375,17 +456,23 @@ export class SddSessionController {
     try {
       this.delegationSources.set(session.sessionId, prompt);
       const result = await session.sendAndWait({ prompt, agentMode: 'interactive' }, 600000);
+      assertCycle();
       const response = result?.data.content ?? 'La sesión terminó sin respuesta del agente.';
       this.activity.update(chatKey, /^(approved-specifications|approved-task-plan):/.test(chatKey) ? 'verifying' : 'completed', response);
       return response;
     } catch (error) {
       await session.abort().catch(() => undefined);
-      this.activity.update(chatKey, 'error', error instanceof Error ? error.message : String(error));
+      if (this.lifecycle.isCurrent(lifecycleCycle)) {
+        this.activity.update(chatKey, 'error', error instanceof Error ? error.message : String(error));
+      }
       throw error;
     } finally {
       cancellation?.dispose();
       this.delegationSources.delete(session.sessionId);
-      this.busy.delete(chatKey);
+      if (this.busyCycles.get(chatKey) === lifecycleCycle) {
+        this.busyCycles.delete(chatKey);
+        this.busy.delete(chatKey);
+      }
     }
   }
 
@@ -400,13 +487,20 @@ export class SddSessionController {
 
   public async runApprovedTasks(projectName: string, changeId: string,
     signal?: AbortSignal, onState?: (state: ExecutionState) => void, retryPending = false): Promise<ExecutionState> {
+    const lifecycleCycle = this.lifecycle.capture();
+    const assertCycle = () => {
+      if (!this.lifecycle.isCurrent(lifecycleCycle)) throw new Error('La ejecución fue cancelada por el host.');
+    };
+    assertCycle();
     if (this.scheduling) throw new Error('Ya hay un scheduler activo en esta ventana.');
     if (!this.client || !this.audit.workspace || !this.audit.configurationSha256 || this.audit.staleReason) throw new Error('Activa el harness SDD antes de ejecutar tareas.');
     if (this.audit.backendSha256 !== backendFingerprint(this.backendRepoPath!)) throw new Error('MCP-SDD cambió: reactiva el harness.');
     if (this.audit.manifestSha256 !== verifyReleaseIntegrity(this.context.extensionPath).manifestSha256) throw new Error('El paquete cambió: reactiva el harness.');
     const testPreflight = await callHost<{ tasks: Record<string, unknown>[] }>('execution_preflight', projectName, { change_id: changeId });
+    assertCycle();
     const testCatalog = await callHost<{ tasks: { task_id: string; tests: CatalogTest[] }[] }>(
       'verify_test_catalog', projectName, { change_id: changeId });
+    assertCycle();
     const definitions = vscode.workspace.getConfiguration('pluginSddV02').inspect<IsolatedCheckDefinition[]>('harness.checks');
     const projectDefinitions = vscode.workspace.getConfiguration('pluginSddV02').inspect<unknown>('harness.executionProjects');
     if (definitions?.workspaceValue !== undefined || definitions?.workspaceFolderValue !== undefined
@@ -427,17 +521,30 @@ export class SddSessionController {
     if (signal?.aborted) cancel();
     try {
       const preflight = await callHost<{ workspace: string; tasks: Record<string, unknown>[] }>('execution_preflight', projectName, { change_id: changeId });
+      assertCycle();
       if (preflight.workspace !== this.audit.workspace) throw new Error('El proyecto MCP-SDD pertenece a otro workspace.');
       const prepared = await prepareTaskTests({
-        bridge: (action, data) => callHost(action as HostAction, projectName, { change_id: changeId, ...data }),
+        bridge: async <T>(action: string, data: Record<string, unknown>): Promise<T> => {
+          assertCycle();
+          const result = await callHost<T>(action as HostAction, projectName, { change_id: changeId, ...data });
+          assertCycle();
+          return result;
+        },
         workspace: this.audit.workspace, configurationDigest: this.audit.configurationSha256,
         receiptDirectory: vscode.Uri.joinPath(this.context.globalStorageUri, 'test-preparation-receipts').fsPath,
         playwrightHtmlConfig: this.playwrightHtmlConfig,
         tasks: preflight.tasks as unknown as PreparedTask[], catalog: testCatalog, signal: cancellation.signal,
         reconcileExpired: retryPending,
-        author: (task, tests, writer, signal) => this.authorTaskTests(task, tests, writer, projectName, changeId, signal),
-        onState: (task, state) => this.activity.update(activityKey, 'running', `Pruebas · ${task.task_key} · ${state}`),
+        author: (task, tests, writer, signal) => {
+          assertCycle();
+          if (signal.aborted) throw new Error('Autoría cancelada.');
+          return this.authorTaskTests(task, tests, writer, projectName, changeId, signal);
+        },
+        onState: (task, state) => {
+          if (this.lifecycle.isCurrent(lifecycleCycle)) this.activity.update(activityKey, 'running', `Pruebas · ${task.task_key} · ${state}`);
+        },
       });
+      assertCycle();
       const checks = [...configured.checks, ...prepared.checks];
       const allScopes = [...new Set([...configured.snapshotPaths, ...prepared.snapshotPaths])];
       const snapshotPaths = allScopes.filter(path => !allScopes.some(parent => path !== parent && path.startsWith(parent + '/')));
@@ -446,19 +553,30 @@ export class SddSessionController {
         taskOutputPaths(task, snapshotPaths);
       }
       const state = await runExecutionScheduler({
-        bridge: (action, data) => callHost<ExecutionState>(action as HostAction, projectName,
-          { change_id: changeId, ...data }),
+        bridge: async (action, data) => {
+          assertCycle();
+          const result = await callHost<ExecutionState>(action as HostAction, projectName,
+            { change_id: changeId, ...data });
+          assertCycle();
+          return result;
+        },
         workspace: this.audit.workspace, configurationDigest: this.audit.configurationSha256,
         receiptDirectory: vscode.Uri.joinPath(this.context.globalStorageUri, 'scheduler-receipts').fsPath,
         checks, snapshotPaths, retryPending, signal: cancellation.signal,
         playwrightHtmlRuntime: prepared.playwrightHtmlRuntime,
         finalTasks: preflight.tasks,
         validateReceipt: receipt => {
+          if (!this.lifecycle.isCurrent(lifecycleCycle) || cancellation.signal.aborted) throw new Error('Ejecución cancelada por el host.');
           const artifact = prepared.artifacts.find(row => `test_${row.test_revision_id.replaceAll('-', '')}` === receipt.checkId);
           if (artifact) initialTestResult(artifact, receipt);
         },
-        execute: (task, cancellation) => this.executeScheduledTask(task, projectName, changeId, cancellation, snapshotPaths),
+        execute: (task, workerCancellation) => {
+          assertCycle();
+          if (workerCancellation.aborted) throw new Error('Tarea cancelada.');
+          return this.executeScheduledTask(task, projectName, changeId, workerCancellation, snapshotPaths);
+        },
         onState: state => {
+          if (!this.lifecycle.isCurrent(lifecycleCycle)) return;
           this.output.appendLine(`[SDD scheduler] ${state.run_id} ${state.status} ${state.active_task_id ?? ''}`);
           this.activity.update(activityKey, state.status === 'blocked' ? 'blocked' : state.status === 'completed' ? 'completed' : 'running',
             state.reason ?? (state.task?.status === 'pending_validation' ? 'Pendiente validación · checks del host' : state.active_task_id ? `En curso · ${state.active_task_id}` : state.status));
@@ -471,19 +589,29 @@ export class SddSessionController {
           onState?.(state);
         },
       });
+      assertCycle();
       return state;
     } catch (error) {
-      this.activity.update(activityKey, 'blocked', error instanceof Error ? error.message : String(error));
+      if (this.lifecycle.isCurrent(lifecycleCycle)) {
+        this.activity.update(activityKey, 'blocked', error instanceof Error ? error.message : String(error));
+      }
       throw error;
     } finally {
       signal?.removeEventListener('abort', cancel);
-      this.schedulerAbort = undefined;
-      this.scheduling = false;
+      if (this.schedulerAbort === cancellation) {
+        this.schedulerAbort = undefined;
+        this.scheduling = false;
+      }
     }
   }
 
   private async authorTaskTests(task: PreparedTask, tests: CatalogTest[], writer: TestArtifactAuthor,
     projectName: string, changeId: string, signal: AbortSignal): Promise<string> {
+    const lifecycleCycle = this.lifecycle.capture();
+    const assertCycle = () => {
+      if (!this.lifecycle.isCurrent(lifecycleCycle) || signal.aborted) throw new Error('Autoría cancelada.');
+    };
+    assertCycle();
     if (!this.client || !this.sessionConfig || !this.audit.workspace) throw new Error('Reactiva el harness.');
     const config = testAuthorSession(this.sessionConfig, { project_name: projectName, change_id: changeId },
       this.audit.workspace, writer, () => {
@@ -491,6 +619,11 @@ export class SddSessionController {
         if (this.audit.backendSha256 !== backendFingerprint(this.backendRepoPath!)) throw new Error('MCP-SDD cambió durante la autoría.');
       });
     const session = await this.client.createSession({ ...config, sessionId: randomUUID() });
+    if (!this.lifecycle.isCurrent(lifecycleCycle) || signal.aborted) {
+      await session.abort().catch(() => undefined);
+      await session.disconnect().catch(() => undefined);
+      throw new Error('Autoría cancelada.');
+    }
     const key = `test-author:${task.task_id}:${session.sessionId}`;
     this.activity.start(key, `Archivos de pruebas · ${task.task_key}`);
     this.activityBySession.set(session.sessionId, key);
@@ -498,14 +631,17 @@ export class SddSessionController {
     const cancel = () => { void session.abort(); };
     signal.addEventListener('abort', cancel, { once: true });
     try {
-      if (signal.aborted) throw new Error('Autoría cancelada.');
+      assertCycle();
       // listTools reports discovery metadata; activeTools and the hook enforce author permissions.
-      verifySddSessionCapabilities((await inspectSession(session)).capabilities, {
+      const snapshot = await inspectSession(session);
+      assertCycle();
+      verifySddSessionCapabilities(snapshot.capabilities, {
         extensionPath: this.context.extensionPath, currentAgent: 'agent-test',
         pluginVersion: this.audit.agentPluginVersion ?? '', mcpToolNames: this.audit.mcpTools,
         agents: config.customAgents ?? [], sessionAllowedTools: Array.isArray(config.availableTools) ? config.availableTools : [],
       });
-      this.observeSession(session);
+      assertCycle();
+      this.observeSession(session, lifecycleCycle);
       await session.sendAndWait({ agentMode: 'interactive', prompt: `Eres agent-test, autor independiente de pruebas antes de implementar.
 Tarea fijada por el host: ${JSON.stringify(task)}
 Revisiones canónicas: ${JSON.stringify(tests)}
@@ -525,12 +661,14 @@ No incluyas JavaScript, comandos, URLs ni recursos externos. No uses assertions 
 skips, expectedFailure ni fallos incondicionales.
 No cambies catálogo, estados, runner o expectativas. El host ejecuta y registra resultados.
 La respuesta final no sustituye los archivos entregados.` }, 600000);
-      if (signal.aborted) throw new Error('Autoría cancelada.');
+      assertCycle();
       writer.artifacts();
       this.activity.update(key, 'completed', 'Archivos entregados · pendientes de ejecución inicial del host');
       return session.sessionId;
     } catch (error) {
-      this.activity.update(key, 'blocked', error instanceof Error ? error.message : String(error));
+      if (this.lifecycle.isCurrent(lifecycleCycle)) {
+        this.activity.update(key, 'blocked', error instanceof Error ? error.message : String(error));
+      }
       throw error;
     } finally {
       signal.removeEventListener('abort', cancel);
@@ -543,13 +681,23 @@ La respuesta final no sustituye los archivos entregados.` }, 600000);
   /** Dedicated task worker: the trusted scheduler, not the model, picks the task. */
   public async executeScheduledTask(task: Record<string, unknown>, projectName: string,
     changeId: string, signal: AbortSignal, snapshotPaths: string[] = []): Promise<void> {
+    const lifecycleCycle = this.lifecycle.capture();
+    const assertCycle = () => {
+      if (!this.lifecycle.isCurrent(lifecycleCycle) || signal.aborted) throw new Error('Tarea cancelada.');
+    };
+    assertCycle();
     if (!this.client || !this.sessionConfig || this.audit.staleReason) throw new Error('Reactiva el harness SDD.');
-    if (signal.aborted) throw new Error('Tarea cancelada.');
     const agents = scheduledTaskAgents(this.sessionConfig.customAgents ?? []);
     const outputs = taskOutputPaths(task, snapshotPaths);
     await prepareTaskOutputDirectories(this.audit.workspace!, outputs);
+    assertCycle();
     const session = await this.client.createSession({ ...this.sessionConfig, customAgents: agents, agent: 'execute-agent', sessionId: randomUUID(),
       ...(snapshotPaths.length ? { onPermissionRequest: (request) => decideScheduledTaskPermission(request, this.workspaceRoots, this.audit.workspace!, outputs) } : {}) });
+    if (!this.lifecycle.isCurrent(lifecycleCycle) || signal.aborted) {
+      await session.abort().catch(() => undefined);
+      await session.disconnect().catch(() => undefined);
+      throw new Error('Tarea cancelada.');
+    }
     const activityKey = `scheduled-task:${String(task.task_id)}:${session.sessionId}`;
     this.activity.start(activityKey, `Tarea · ${String(task.task_key ?? task.task_id)}`);
     this.activityBySession.set(session.sessionId, activityKey);
@@ -557,14 +705,17 @@ La respuesta final no sustituye los archivos entregados.` }, 600000);
     const cancel = () => { void session.abort(); };
     signal.addEventListener('abort', cancel, { once: true });
     try {
-      if (signal.aborted) throw new Error('Tarea cancelada.');
-      verifySddSessionCapabilities((await inspectSession(session)).capabilities, {
+      assertCycle();
+      const snapshot = await inspectSession(session);
+      assertCycle();
+      verifySddSessionCapabilities(snapshot.capabilities, {
         extensionPath: this.context.extensionPath, currentAgent: 'execute-agent',
         pluginVersion: this.audit.agentPluginVersion ?? '', mcpToolNames: this.audit.mcpTools,
         agents,
         sessionAllowedTools: Array.isArray(this.sessionConfig.availableTools) ? this.sessionConfig.availableTools : [],
       });
-      this.observeSession(session);
+      assertCycle();
+      this.observeSession(session, lifecycleCycle);
       const result = await session.sendAndWait({ agentMode: 'interactive', prompt: `Encargo reservado por el scheduler del host.
 Proyecto: ${projectName}; change_id: ${changeId}.
 Tarea canónica: ${JSON.stringify(task)}
@@ -574,14 +725,17 @@ configurados y persiste el cierre: no llames update_task_status ni selecciones
 otra tarea, no ejecutes sdd_execute_check ni fabriques resultados de tests.
 Devuelve exclusivamente JSON: {"status":"implemented" o "blocked","task_id":"ID de esta tarea","summary":"cambios o bloqueo"}.
 Usa implemented solo si has completado el encargo; no acredita los tests del host.` }, 600000);
+      if (!this.lifecycle.isCurrent(lifecycleCycle) || signal.aborted) throw new Error('Tarea cancelada.');
       let outcome: { status?: string; task_id?: string };
       try { outcome = JSON.parse((result?.data.content ?? '').replace(/^```(?:json)?\s*|\s*```$/g, '')); }
       catch { throw new Error('El ejecutor no devolvió un resultado estructurado verificable.'); }
       if (outcome.status !== 'implemented' || outcome.task_id !== task.task_id) throw new Error('El ejecutor comunicó un bloqueo o una tarea distinta.');
-      if (signal.aborted) throw new Error('Tarea cancelada.');
+      assertCycle();
       this.activity.update(activityKey, 'verifying', 'Pendiente validación · checks del host');
     } catch (error) {
-      this.activity.update(activityKey, 'blocked', error instanceof Error ? error.message : String(error));
+      if (this.lifecycle.isCurrent(lifecycleCycle)) {
+        this.activity.update(activityKey, 'blocked', error instanceof Error ? error.message : String(error));
+      }
       throw error;
     } finally {
       signal.removeEventListener('abort', cancel);
@@ -591,6 +745,8 @@ Usa implemented solo si has completado el encargo; no acredita los tests del hos
   }
 
   private async createChatSession(chatKey: string, resumeId?: string): Promise<CopilotSession> {
+    const lifecycleCycle = this.lifecycle.capture();
+    if (!this.lifecycle.isCurrent(lifecycleCycle)) throw new Error('La creación de sesión fue cancelada por el host.');
     const client = this.client;
     const baseConfig = this.sessionConfig;
     const scope = this.workflowScopes.get(chatKey);
@@ -601,7 +757,9 @@ Usa implemented solo si has completado el encargo; no acredita los tests del hos
       ? await client.resumeSession(resumeId, resumeConfig)
       : await client.createSession({ ...config, sessionId: randomUUID() });
     try {
+      if (!this.lifecycle.isCurrent(lifecycleCycle)) throw new Error('La creación de sesión fue cancelada por el host.');
       const snapshot = await inspectSession(session);
+      if (!this.lifecycle.isCurrent(lifecycleCycle)) throw new Error('La creación de sesión fue cancelada por el host.');
       const sessionAllowedTools = Array.isArray(config.availableTools) ? config.availableTools : [];
       verifySddSessionCapabilities(snapshot.capabilities, {
         extensionPath: this.context.extensionPath,
@@ -610,7 +768,9 @@ Usa implemented solo si has completado el encargo; no acredita los tests del hos
         agents: config.customAgents ?? [],
         sessionAllowedTools,
       });
-      this.observeSession(session);
+      if (!this.lifecycle.isCurrent(lifecycleCycle)) throw new Error('La creación de sesión fue cancelada por el host.');
+      this.observeSession(session, lifecycleCycle);
+      if (!this.lifecycle.isCurrent(lifecycleCycle)) throw new Error('La creación de sesión fue cancelada por el host.');
       this.chatSessions.set(chatKey, session);
       this.output.appendLine(`[SDD] Chat aislado en sesión ${session.sessionId}.`);
       return session;
@@ -621,12 +781,27 @@ Usa implemented solo si has completado el encargo; no acredita los tests del hos
   }
 
   public async disable(): Promise<void> {
+    const disableCycle = this.lifecycle.disable();
+    await this.stopRuntime(disableCycle);
+  }
+
+  private async stopRuntime(ownerCycle: number): Promise<void> {
+    const enabling = this.enabling;
     this.schedulerAbort?.abort();
-    this.activity.interruptAll();
-    this.activityBySession.clear();
-    this.workflowScopes.clear();
-    if (this.enabling) await this.enabling.catch(() => undefined);
+    this.schedulerAbort = undefined;
+    this.scheduling = false;
+    if (this.lifecycle.isGeneration(ownerCycle)) {
+      this.activity.interruptAll();
+      this.activityBySession.clear();
+      this.sessionLifecycleCycles.clear();
+      this.workflowScopes.clear();
+      this.workflowScopeCycles.clear();
+      this.busy.clear();
+      this.busyCycles.clear();
+    }
+    if (enabling) await enabling.catch(() => undefined);
     await Promise.allSettled([...this.creating.values()]);
+    if (!this.lifecycle.isGeneration(ownerCycle)) return;
     const sessions = [...this.chatSessions.values(), ...(this.session ? [this.session] : [])];
     const client = this.client;
     this.session = undefined;
@@ -643,11 +818,15 @@ Usa implemented solo si has completado el encargo; no acredita los tests del hos
     }));
     if (client) await client.stop();
     await this.eventWrites;
+    if (this.enabling === enabling) this.enabling = undefined;
     this.output.appendLine('[SDD] Sesión SDK detenida.');
   }
 
-  private observeSession(session: CopilotSession): void {
+  private observeSession(session: CopilotSession, lifecycleCycle: number = this.lifecycle.capture()): void {
+    this.sessionLifecycleCycles.set(session.sessionId, lifecycleCycle);
     session.on((event) => {
+      const sessionCycle = this.sessionLifecycleCycles.get(session.sessionId);
+      if (sessionCycle !== lifecycleCycle || !this.lifecycle.isCurrent(lifecycleCycle)) return;
       const activityId = this.activityBySession.get(session.sessionId);
       if (activityId) this.activity.sdkEvent(activityId, event);
       if (event.type === 'subagent.selected') {
