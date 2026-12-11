@@ -26,6 +26,20 @@ test('planning observes real delegation then verifies persisted plan and tasks',
   assert.match(calls[1].prompt, /tasks_independent es true/);
   assert.match(calls[1].prompt, /prueba final conjunta/);
 });
+test('prompt preserves additive identity and rejects the false exclusivity about zero sums', async () => {
+  const { runtime, calls } = fixture();
+  await generateApprovedTaskPlan(runtime, locator, spec, async () => ({
+    task_plan_id: 'plan',
+    task_ids: ['one'],
+  }));
+  const prompt = calls[1].prompt;
+  assert.match(prompt, /0\+x=x/);
+  assert.match(prompt, /x\+0=x/);
+  assert.match(prompt, /7\+\(-7\)=0/);
+  assert.match(prompt, /no asignes un resultado constante a los casos con cero como operando/);
+  assert.doesNotMatch(prompt, /solo 0\+0 da cero/i);
+  assert.match(prompt, /No conviertas una clase de entrada\s+en un oráculo constante/);
+});
 test('text-only completion, missing tasks and stale specification remain blocked', async () => {
   for (const mode of ['no-delegate', 'empty', 'stale']) {
     const { runtime, calls } = fixture(mode !== 'no-delegate');

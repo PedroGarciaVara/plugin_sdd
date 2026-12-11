@@ -36,8 +36,12 @@ Conserva los criterios funcionales de integración final en acceptance_checks de
 su tarea propietaria, con el texto de la spec: no los elimines como si fueran
 un gate interno. Los tests del harness no son tareas adicionales, pero una
 integración explícita de producto sí debe conservar cobertura trazable.
-Para cero como operando de una suma, el resultado es el otro operando;
-solo 0+0 da cero. No conviertas una clase de entrada en un oráculo constante.
+En una suma, conserva la identidad aditiva: 0+x=x y x+0=x.
+La cancelación de opuestos también puede dar cero, por ejemplo 7+(-7)=0;
+no asignes un resultado constante a los casos con cero como operando ni infieras
+que el resultado cero exige ambos sumandos cero. Estos ejemplos aclaran la regla,
+no añaden casos obligatorios ajenos al requisito. No conviertas una clase de entrada
+en un oráculo constante.
 Respeta metadata_json.execution_contract.expected_final_test_count y
 metadata_json.execution_contract.expected_task_count y la cardinalidad del
 requisito. Crea solo tareas de implementación: los catálogos y tests los prepara
