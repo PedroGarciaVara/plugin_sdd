@@ -38,6 +38,9 @@ finales de integración, persiste execution_contract.expected_final_test_count c
 tareas, persiste metadata_json.execution_contract.expected_task_count con ese entero
 en create_specification/update_specification. Si exige suites independientes y
 excluye integración entre tareas, persiste también execution_contract.task_tests_only=true.
+Si el requisito exige que las tareas sean independientes entre sí, persiste explícitamente
+execution_contract.tasks_independent=true. Es un booleano: solo true/false son válidos.
+No infieras esta bandera por ausencia de integración ni cuando el requisito no la declare.
 Las condiciones de autoría/preparación del harness van en restricciones de proceso,
 no inventes un AC de producto que exija comparar dos suites antes de implementar.
 No añadas tareas de preparación de

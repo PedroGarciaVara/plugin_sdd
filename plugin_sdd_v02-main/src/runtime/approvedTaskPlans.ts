@@ -52,6 +52,12 @@ criterios de producto sí deben comprobarse: biblioteca estándar se puede
 verificar con AST y no exige revisión por ausencia de implementación o de Git.
 Persistelas con status ready (la UI lo presenta como No iniciada). Persiste todas
 las dependencias reales con create_task_dependency, dependency_type blocks, sin ciclos.
+Si metadata_json.execution_contract.tasks_independent es true, NO crees ninguna arista
+entre las tareas de implementación: todas deben planificarse y ejecutarse como tareas
+independientes. La prueba final conjunta se verifica en el harness posterior, nunca se
+modela como dependencia ni como tercera tarea de implementación.
+Si tasks_independent está ausente o es false, conserva el comportamiento histórico de
+dependencias reales; no infieras independencia de forma arbitraria.
 Relee get_task_context de cada tarea para reutilizar las dependencias existentes.
 Una tarea rechazada
 no satisface dependencias. No simules implementaciones ni resultados de tests.

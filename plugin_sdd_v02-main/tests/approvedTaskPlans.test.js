@@ -23,6 +23,8 @@ test('planning observes real delegation then verifies persisted plan and tasks',
   assert.doesNotMatch(calls[1].prompt, /aaaaaaaaaaaaaaaa/);
   assert.match(calls[1].prompt, /sin aprobación humana/);
   assert.match(calls[1].prompt, /create_task_dependency/);
+  assert.match(calls[1].prompt, /tasks_independent es true/);
+  assert.match(calls[1].prompt, /prueba final conjunta/);
 });
 test('text-only completion, missing tasks and stale specification remain blocked', async () => {
   for (const mode of ['no-delegate', 'empty', 'stale']) {

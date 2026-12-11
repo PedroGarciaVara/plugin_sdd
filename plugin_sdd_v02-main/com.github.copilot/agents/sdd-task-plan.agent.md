@@ -175,3 +175,11 @@ de integración que la spec exige. Las pruebas finales no son una tercera tarea,
 pero tampoco pueden desaparecer de la cobertura del plan. Respeta el contrato
 expected_final_test_count. Para suma con cero, 0+n=n y n+0=n: no cambies el oráculo
 a resultado cero para todos los casos que contengan un operando cero.
+
+## Independencia de tareas
+
+Si metadata_json.execution_contract.tasks_independent es true, no crees aristas
+create_task_dependency entre las tareas de implementación. El test final conjunto
+se ejecuta después y no es una dependencia ni una tarea adicional. Si el contrato
+omite el campo o lo fija false, no infieras independencia: conserva las dependencias
+legítimas que el diseño requiera.

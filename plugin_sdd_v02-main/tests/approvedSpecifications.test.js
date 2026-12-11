@@ -32,6 +32,7 @@ test('approval dispatches scoped task, observes delegation and verifies persiste
   assert.match(calls[1].prompt, /mcp-sdd-get_spec_context/);
   assert.match(calls[1].prompt, /herramienta task/);
   assert.match(calls[1].prompt, /no crees planes ni tareas/);
+  assert.match(calls[1].prompt, /tasks_independent=true/);
   assert.equal(runtime.activity.get(calls[1].key).status, 'completed');
 });
 test('failed harness preflight prevents dispatch and appears blocked', async () => {

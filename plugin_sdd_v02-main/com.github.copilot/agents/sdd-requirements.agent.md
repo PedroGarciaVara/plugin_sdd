@@ -163,6 +163,10 @@ la spec persiste metadata_json.execution_contract.task_tests_only=true junto a
 expected_task_count cuando corresponda. Preparación y autoría previa de tests
 son condiciones del harness, no un nuevo criterio de producto AC-TEST que exija
 comparar suites o añadir un test conjunto. El host registra esa trazabilidad.
+Cuando el requisito diga explícitamente que las tareas no pueden depender unas de
+otras o que deben ser independientes, persiste además
+metadata_json.execution_contract.tasks_independent=true. Solo persiste true/false
+booleanos; ausencia o false conservan dependencias históricas.
 
 
 Cuando el humano fija cuántos tests de integración final requiere, conserva ese
