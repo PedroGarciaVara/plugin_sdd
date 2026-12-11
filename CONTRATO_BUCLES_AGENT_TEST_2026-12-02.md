@@ -390,3 +390,21 @@ Corrección delegada a Copilot: contrato booleano tasks_independent en la spec,
 rechazo backend de aristas internas contradictorias y verificación de planes que
 impida ejecutar históricos incompatibles. Mantener compatibilidad cuando el
 campo no existe. Pruebas contra API real en PostgreSQL desechable y nuevo ciclo GUI.
+
+Revisión posterior del ciclo 018: aunque la fotografía inicial al desactivar
+mostraba cero catálogo/runs, la cadena automática volvió a habilitar el runtime
+y terminó ambas tareas con la dependencia indebida. Se corrige la interpretación:
+018 NO es validación de independencia ni prueba de cancelación correcta. Conserva
+evidencias reales de autoría/ejecución para diagnóstico, sin borrar historia.
+Nueva corrección delegada: cancelación/fence de ciclo del host. Desactivar debe
+invalidar los callbacks y activaciones pendientes; ningún resultado tardío del
+SDK puede reactivar ni avanzar fases. Reiniciar explícitamente debe iniciar un
+ciclo nuevo y los callbacks viejos no pueden afectar al nuevo. Tests de carreras
+async y prueba GUI de desactivación/reanudación explícita requeridos.
+
+Ciclo GUI 019: spec conserva tasks_independent=true, dos tareas y cero aristas.
+La lectura del plan descubre un oráculo matemático incorrecto heredado del prompt
+del planificador: «solo 0+0 da cero». También suman cero dos enteros opuestos.
+Corregir el prompt conservando 0+x=x y x+0=x, sin introducir restricciones nuevas
+ni resultados constantes para clases de entrada. Añadir regresión con cancelación
+positiva/negativa y repetir un ciclo GUI nuevo; no retocar el plan canónico a mano.

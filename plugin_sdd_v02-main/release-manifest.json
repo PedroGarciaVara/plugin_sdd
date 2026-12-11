@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "extension": {
     "name": "plugin-sdd-v02",
-    "version": "0.0.64"
+    "version": "0.0.65"
   },
   "agentPlugin": {
     "name": "plugin-sdd-v02",

@@ -10,8 +10,13 @@ las evidencias locales excluidas de Git. No cambia la cuenta de GitHub CLI.
 
 Requisito nuevo creado por Copilot y aprobado desde el diálogo humano de VSCode.
 Spec aprobada y plan con dos tareas ready. Se detectó una dependencia interna
-incompatible con la independencia explícita; se detuvo el harness con cero tests
-y cero runs de implementación. No se editaron artefactos canónicos para arreglarlo.
+incompatible con la independencia explícita. Al desactivar el harness, la primera
+observación tenía cero tests y cero runs; la comprobación posterior descubrió que
+callbacks tardíos reactivaron el flujo y completaron dos tareas, seis tests y un
+run. Por tanto, este ciclo no acredita ni la independencia ni una parada efectiva.
+No se editaron artefactos canónicos para arreglarlo. La reactivación involuntaria
+se incorpora al contrato como regresión de ciclo de vida pendiente de corrección
+y nueva validación GUI.
 
 ## Corrección delegada
 
@@ -38,3 +43,37 @@ conservan independencia explícita y separan test final de dependencia de produc
 La integración se publica como plugin 0.0.64, Agent Plugin 0.0.48 y MCP-SDD 0.1.12.
 El nuevo ciclo GUI se registra al terminar; estas fixtures no sustituyen esa prueba.
 Evidencias locales: plugin_sdd_v02-main/test-results/runners-gui-20261211/.
+
+## Ciclo GUI 019 sobre 0.0.64
+
+Copilot creó el requisito nuevo; aprobación humana registrada desde VSCode.
+Spec aprobada v3 con tasks_independent=true, expected_task_count=2 y
+expected_final_test_count=1. Plan con exactamente dos tareas ready y cero aristas.
+Catálogo: tres revisiones python_unittest, dos de tarea y una final conjunta
+asociada a ambos IDs. Dos sesiones independientes de autoría entregaron tres
+archivos; el host registró fallos funcionales iniciales antes de adquirir el run.
+Dos ejecutores implementaron las tareas y el host las marcó done. Run completado
+con dos reservas y cinco receipts: dos comprobaciones de tarea y tres finales.
+La GUI muestra cero sesiones activas y ambas tareas validadas por checks del host.
+No se realizó aceptación final humana.
+
+Limitación encontrada: el prompt heredado añadió al plan y al catálogo la falsa
+regla «solo 0+0 produce 0». Se documenta y se corrige en un worktree delegado;
+este ciclo acredita independencia y ejecución, pero no cierra la validación del
+contenido matemático. Se exige repetir con un requisito nuevo tras la corrección.
+
+## Corrección de ciclo de vida para 0.0.65
+
+Implementación delegada a Copilot y revisada por Codex en worktrees aislados.
+El host invalida el ciclo al parar; los callbacks y resultados tardíos no pueden
+activar fases nuevas. Reinicio explícito reserva una generación antes del primer
+await. Limpieza, scopes, activity y scheduler conservan ownership para que una
+operación vieja no altere la nueva. Autor y ejecutor comprueban la generación tras
+inspeccionar capacidades y antes de enviar el encargo. No añade aprobación humana
+de tareas o tests ni promete revertir herramientas ya confirmadas antes de parar.
+
+Codex repitió 29 pruebas focalizadas, incluyendo controlador real con SDK/VSCode
+simulados y awaits diferidos. La suite completa integrada con PostgreSQL desechable
+y Chromium real termina con 228 aprobadas, 3 omitidas y cero fallos. La nueva
+comprobación GUI de parada/reinicio y el ciclo con oráculo corregido siguen
+pendientes; las pruebas de desarrollo no sustituyen esa evidencia.
