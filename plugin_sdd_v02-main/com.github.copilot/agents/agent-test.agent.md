@@ -34,6 +34,17 @@ estable y definition. definition contiene description, mode, expected_result,
 acceptance_checks (lista de textos literales de la tarea), required true,
 procedure (lista de pasos concretos) y optional additional_task_ids.
 
+Cobertura primaria literal: cada acceptance_check literal de una tarea debe
+aparecer como texto cubierto en uno o varios tests obligatorios propios de esa
+tarea. additional_task_ids no convierte un test adicional/final en cobertura de
+los criterios primarios de otra tarea. Un test asociado a taskA con
+additional_task_ids=[taskB] no cubre por sí solo los acceptance_check primarios
+de taskB. Si una comprobación necesita ambas salidas, utiliza execution_stage:
+final y scope adicional real, sin crear dependencia artificial de implementación.
+Al reparar conserva IDs, test_key e historial; relee expected_revision y añade la
+revisión necesaria. Usa una idempotency_key nueva para un payload nuevo; reutiliza
+la clave anterior solo al repetir exactamente la misma operación.
+
 Solo usa mode agent_review cuando no sea viable automatizar; incluye
  automation_exception con el motivo concreto, pasos de revisión de módulos,
 arquitectura o computer-use y evidencias exigibles. No basta «revisar» sin

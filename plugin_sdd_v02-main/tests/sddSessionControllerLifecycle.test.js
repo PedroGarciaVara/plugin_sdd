@@ -234,6 +234,24 @@ test('real controller: worker stops after disable during inspectSession', async 
   assert.equal(sendCount, 0);
 });
 
+test('real controller: approved test repair sends remain verifying until host coverage returns', async () => {
+  const { SddSessionController } = loadControllerWithMocks();
+  const controller = makeController(SddSessionController);
+  controller.lifecycle.beginExplicitRestart();
+  const session = {
+    sessionId: 'approved-repair',
+    sendAndWait: async () => ({ data: { content: 'agent-test completed' } }),
+    abort: async () => undefined,
+  };
+  controller.client = { stop: async () => undefined };
+  controller.audit = { enabled: true, workspace: '/tmp/plugin', staleReason: undefined };
+  controller.chatSessions.set('approved-tests-repair-1:c:s', session);
+
+  await controller.send('repair prompt', 'approved-tests-repair-1:c:s');
+
+  assert.equal(controller.activity.get('approved-tests-repair-1:c:s').status, 'verifying');
+});
+
 test('real controller: old send catch cannot overwrite new reusable activity', async () => {
   const { SddSessionController } = loadControllerWithMocks();
   const controller = makeController(SddSessionController);

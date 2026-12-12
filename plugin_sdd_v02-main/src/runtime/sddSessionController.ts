@@ -458,7 +458,9 @@ export class SddSessionController {
       const result = await session.sendAndWait({ prompt, agentMode: 'interactive' }, 600000);
       assertCycle();
       const response = result?.data.content ?? 'La sesión terminó sin respuesta del agente.';
-      this.activity.update(chatKey, /^(approved-specifications|approved-task-plan):/.test(chatKey) ? 'verifying' : 'completed', response);
+      this.activity.update(chatKey,
+        /^(approved-specifications|approved-task-plan|approved-tests(?:-repair-\d+)?):/.test(chatKey)
+          ? 'verifying' : 'completed', response);
       return response;
     } catch (error) {
       await session.abort().catch(() => undefined);
