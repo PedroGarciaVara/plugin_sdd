@@ -2,21 +2,21 @@
   "schemaVersion": 1,
   "extension": {
     "name": "plugin-sdd-v02",
-    "version": "0.0.66"
+    "version": "0.0.67"
   },
   "agentPlugin": {
     "name": "plugin-sdd-v02",
-    "version": "0.0.49"
+    "version": "0.0.50"
   },
   "assets": {
     "README.md": "c10c5544064663a76cd500b3b556faede0e2508d4afcb0113b66a4703397cd6e",
     "docs/OPERACION_HARNESS.md": "b98dd7da695043c4587b6891a182ec0a61f8efbfb9707e361f2d5f9cc71b47d2",
-    "plugin.json": "8061dea1ac39cc9b0e1998435d7fae548b86dfc88ccc0d689165cb2cf642a5fc",
+    "plugin.json": "73eb9b04a534ab1d62f8001fd57a0b3f491b6fae64956943bdd9126a96937c9d",
     "com.github.copilot/agents/agent_plugin_sdd.agent.md": "bd5631038284f28178a36bb8abb32fe7ed2848f882872daa20026a3eba2602a1",
     "com.github.copilot/agents/sdd-requirements.agent.md": "5d84ad9750d40fba585e4082b46e7ad887a2d0e8e4e4e31b6b6ad1466173a035",
     "com.github.copilot/agents/sdd-task-plan.agent.md": "0fa2ddd8dd6b91920d982abbd0e97149d952301589aa3d90ee14c6c305cf7a31",
     "com.github.copilot/agents/execute-agent.agent.md": "ae849a48157b66d5d1cdea71a8bbb7eb9235becea3038f2592a8dc3dfe169c0d",
-    "com.github.copilot/agents/agent-test.agent.md": "dfe24a924a7a20c5ef6790caa161f11f0e1c57b4303f7d93b2264bc03fa36f86",
+    "com.github.copilot/agents/agent-test.agent.md": "b91a5dc0a35ecac7f8b0dc7b1e92edb4c7c22b52264917ef85297052563ac33e",
     "com.github.copilot/resources/context-memory-policy.md": "b7dcf1916d0070e73721805ba5f71a68d4e13d35f0d272b5bdf27041822cde04",
     "com.github.copilot/resources/credential-capabilities.md": "cd7635f81f8cc9feab251dbcf07b50f561ca0c4808929c043a01927dfa867035",
     "skills/sdd-session/SKILL.md": "3ccd9def6158edc46d3ebab79bf1894ced95dd10e2fb460d555dd353dc28482d",

@@ -432,3 +432,15 @@ indican cantidades de specs, tareas o tests ni dictan fases, runners o metadatos
 del harness. Las etapas del host deben generar y verificar esos artefactos desde
 el requisito validado. Se observarán los conteos resultantes, la descomposición
 atómica y la cobertura real sin imponerlos artificialmente desde el chat.
+
+Ciclo funcional GUI 022: petición solo con saludo y suma. El host genera una spec,
+un plan y dos tareas sin dependencias; agent-test registra siete tests y termina,
+pero verify_test_catalog rechaza TEST_COVERAGE_INCOMPLETE: TASK-CLI-HOLA-01.
+El criterio literal de ubicación de saludo no aparece en sus tests primarios;
+un test final propiedad de suma no sustituye esa cobertura. El host bloquea con
+cero runs y cero preparación/implementación, sin falso éxito.
+Corrección requerida: asociación/cobertura por tarea primaria explícita y reparación
+automática acotada del catálogo ante diagnósticos de cobertura reparables, mediante
+una delegación nueva a agent-test, conservando IDs/revisiones y sin editar criterios,
+reducir required ni eludir políticas. Mantener fences de cancelación, límite finito
+y bloqueo al agotarlo. Validar carreras y repetir GUI con requisito solo funcional.

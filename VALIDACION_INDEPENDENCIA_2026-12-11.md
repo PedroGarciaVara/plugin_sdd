@@ -77,3 +77,23 @@ simulados y awaits diferidos. La suite completa integrada con PostgreSQL desecha
 y Chromium real termina con 228 aprobadas, 3 omitidas y cero fallos. La nueva
 comprobación GUI de parada/reinicio y el ciclo con oráculo corregido siguen
 pendientes; las pruebas de desarrollo no sustituyen esa evidencia.
+
+## Resultado posterior del ciclo GUI 020
+
+Se comprobó la parada durante activación en 0.0.65 y el reinicio explícito. Una
+segunda parada ocurrió entre la spec aprobada y la planificación: quedaron cero
+planes, tareas, tests y runs; el snapshot permaneció estable durante 78 segundos.
+La GUI mostró Interrumpido. Tras activar explícitamente y continuar desde la spec
+del Canvas, Copilot generó dos tareas independientes, tres tests y dos preparaciones
+previas; ambas tareas terminaron done y los cinco receipts del host pasaron.
+No se realizó aceptación final humana.
+
+La revisión del catálogo detectó que los ejemplos grandes rebasaban signed64 pero
+no una magnitud de 64 bits. Se corrigieron los prompts y agentes en 0.0.66 / Agent
+Plugin 0.0.49, con 229 tests de desarrollo aprobados y tres omitidos. La nueva
+comprobación parte de una petición exclusivamente funcional, sin dictar cantidades
+de artefactos, siguiendo la corrección de metodología solicitada por el usuario.
+
+El caso HTML 021 quedó con spec y tarea, pero sin catálogo: la generación coincidió
+con el scheduler de otro cambio y el host la bloqueó. Conserva sus artefactos para
+diagnóstico; no constituye prueba GUI del runner Playwright.
