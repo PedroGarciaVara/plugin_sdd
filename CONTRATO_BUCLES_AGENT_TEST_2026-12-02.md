@@ -408,3 +408,27 @@ del planificador: «solo 0+0 da cero». También suman cero dos enteros opuestos
 Corregir el prompt conservando 0+x=x y x+0=x, sin introducir restricciones nuevas
 ni resultados constantes para clases de entrada. Añadir regresión con cancelación
 positiva/negativa y repetir un ciclo GUI nuevo; no retocar el plan canónico a mano.
+
+Ciclo GUI 020 sobre 0.0.65: parada durante activación respetada y reinicio explícito
+correcto. Segunda parada al pasar de spec aprobada a planificación: cero planes,
+tareas, tests y runs; snapshot estable durante 78 segundos y actividad Interrumpido.
+Reanudación explícita desde Canvas conserva la spec y crea una sesión nueva.
+El planificador corrige automáticamente varios INVALID_TOOL_INPUT antes de obtener
+dos tareas ready: faltaban plan_key/objective/title, usó listas de tipos incorrectos
+y omitió idempotency_key. Mejora pendiente de ergonomía: exponer campos requeridos,
+tipos y orden approve_task_plan -> create_task de forma inequívoca al agente. No es
+un permiso humano adicional; los rechazos del backend deben seguir sin mutaciones.
+
+Revisión de cobertura del catálogo GUI 020: los ejemplos elegidos para «magnitudes
+superiores a 64 bits» son 2^63 y -(2^63+1). Rebasar signed64 no prueba magnitudes de
+más de 64 bits. Si ese requisito existe, conservar casos positivos y negativos de
+valor absoluto >=2^64 y comprobar resultados exactos; no imponer esa categoría a
+requisitos que no la pidan. Corregir instrucciones de agent-test y repetir ciclo
+nuevo con lectura de catálogo y archivos reales, sin arreglarlos a mano en BD.
+
+Corrección de metodología solicitada el 12 de diciembre: los requisitos de los
+próximos ciclos GUI describen únicamente las funcionalidades de producto. No
+indican cantidades de specs, tareas o tests ni dictan fases, runners o metadatos
+del harness. Las etapas del host deben generar y verificar esos artefactos desde
+el requisito validado. Se observarán los conteos resultantes, la descomposición
+atómica y la cobertura real sin imponerlos artificialmente desde el chat.
