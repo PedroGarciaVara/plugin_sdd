@@ -444,3 +444,13 @@ automática acotada del catálogo ante diagnósticos de cobertura reparables, me
 una delegación nueva a agent-test, conservando IDs/revisiones y sin editar criterios,
 reducir required ni eludir políticas. Mantener fences de cancelación, límite finito
 y bloqueo al agotarlo. Validar carreras y repetir GUI con requisito solo funcional.
+
+Ciclo funcional GUI 023 sobre 0.0.67 / Agent Plugin 0.0.50: misma petición funcional
+sin cantidades ni fases. Resultado automático: una spec, un plan, dos tareas sin
+dependencias y cinco tests con cobertura verificada. Dos autorías independientes
+prepararon todos los archivos antes del run; cinco fallos funcionales iniciales
+esperados. Dos workers implementaron las utilidades; ambas tareas done y run
+completed, con nueve receipts passed (cuatro de tarea y cinco finales). Integridad
+SHA256 de los cinco tests conservada. Canvas: dos completadas de dos, cero bloqueadas.
+Sin aceptación final humana. Los conteos son observados; la etapa se decide por
+cobertura, preparación y ejecución verificadas, no por una cantidad exigida en chat.

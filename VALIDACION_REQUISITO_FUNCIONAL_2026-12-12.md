@@ -41,6 +41,38 @@ delegación fresca obligatoria, agotamiento del límite y estado verifying del
 controlador real antes de la decisión del host. Suite completa: 237 aprobadas,
 tres omitidas y cero fallos, con backend desechable y Chromium real.
 
+## Ciclo GUI-RUNNERS-20261212-023 · versión 0.0.67
+
+Sesión nueva, misma petición exclusivamente funcional y aprobación del requisito
+desde el diálogo humano. El resto del flujo lo completaron Copilot y el host:
+
+- Una spec aprobada, con execution_contract vacío, sin cantidades impuestas.
+- Un plan aprobado y dos tareas independientes, sin aristas de dependencia.
+- Cinco tests de catálogo con cobertura primaria completa; no hizo falta reparación
+  adicional en este ciclo. El caso 022 se conserva como evidencia del fallo previo.
+- Dos sesiones independientes de autoría prepararon los cinco archivos antes del
+  inicio del run. Los cinco resultados iniciales fueron fallos funcionales esperados
+  por ausencia de producto, sin errores de infraestructura.
+- Dos workers implementaron saludo y suma. Ambas tareas terminaron done y el run
+  a5ba4600-1f0f-4f57-b812-83c74e2212b9 completó sus dos reservas.
+- Nueve receipts del host pasaron: cuatro checks de tarea y cinco al cierre sobre
+  el snapshot final, incluida la cardinalidad conjunta de los dos scripts.
+- Los cinco archivos de test conservan el SHA256 sellado antes de implementar.
+
+La cobertura incluye stdout/salida correcta, aridad 0/1/3, operandos no enteros en
+ambas posiciones, cero, signos, cancelación de opuestos y magnitudes positivas y
+negativas >=2^64. Producto generado: cli_tools_req_023/hola_mundo.py y
+cli_tools_req_023/suma_enteros.py. No se editaron artefactos canónicos mediante SQL.
+Los cinco archivos de prueba y las dos utilidades de este ciclo fueron creados por
+Copilot a través del harness.
+
+La GUI muestra cero sesiones activas y ambas tareas validadas por checks del host.
+No se realizó aceptación final humana. Los conteos anteriores son resultados
+observados, no instrucciones suministradas en el requisito.
+
+Evidencia posterior a la corrección: subdirectorio after-fix, con auditoría temporal
+de preparación previa, integridad de artefactos, catálogo y receipts completos.
+
 Evidencias locales excluidas de Git:
 `plugin_sdd_v02-main/test-results/functional-only-20261212/`.
 Se conservan petición, diálogo de aprobación, snapshots canónicos, metadatos SDK
