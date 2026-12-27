@@ -129,7 +129,7 @@ que incluya `confirmName`. El identificador es el local del selector.
 El puente privado del rol host actualiza `core.project` y registra el evento
 en `core.audit_log` en la misma transacción. Consulta los permisos probados
 en [la prueba de integración](../tests/scripts/test-project-mcp.sh). El archivo requiere
-configurar el rol host contra la misma base que el servidor MCP-SDD.
+configurar el rol host contra la misma base que el dominio interno de trazabilidad.
 
 ## Redacción incremental y hallazgos de IA
 
@@ -203,6 +203,21 @@ API remota, autenticación cloud, tenancy ni despliegue.
 Consulta la [auditoría de proyectos](../artifact_session_agent/AUDITORIA-PROYECTOS.md).
 
 ## Dominio PostgreSQL y runtime host
+
+SDD v4 accede directamente a PostgreSQL. No requiere otro repositorio ni un
+servidor MCP. Para guardar la conexión de ejecución una sola vez, desde
+`SDD_v4` y con `DATABASE_URL` ya definida en el entorno, ejecuta
+
+```bash
+npm run database:configure
+```
+
+También puedes pasar la URL por entrada estándar si la variable está ausente.
+El comando comprueba el rol `mcp_sdd_mcp` en la base `mcp_sdd` y cifra la
+conexión en `~/.config/sdd-v4/runtime-database.enc` (o en `SDD_CREDENTIAL_DIR`).
+Reinicia la aplicación después de configurarla. Una variable `DATABASE_URL`
+explícita tiene prioridad. Si falta la conexión, la interfaz arranca y muestra
+el diagnóstico en Runtime. Las operaciones de trazabilidad quedan bloqueadas.
 
 El código Python del dominio vive en `mcp_sdd/python/mcp_sdd`; las
 migraciones están en `mcp_sdd/python/alembic`. Instala sus dependencias
@@ -327,7 +342,7 @@ prueba tras integrar la rama, el commit queda en Git y el cambio queda sin archi
 Los estados `test_failed` y las reservas interrumpidas requieren la recuperación
 o reconciliación de MCP-SDD. No se modifican archivos históricos ya aceptados.
 
-Configura `DATABASE_URL` con un usuario de ejecución explícito y un rol host
+Usa la conexión de ejecución configurada y un rol host
 independiente en la misma base, con los permisos de ejecución definidos por
 MCP-SDD. El puente usa `MCP_SDD_HOST_DATABASE_URL` si está definida. Las
 pruebas locales ejecutan código del proyecto con la cuenta local. Utiliza

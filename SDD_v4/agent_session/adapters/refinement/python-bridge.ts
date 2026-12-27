@@ -29,7 +29,8 @@ export function parseRefinementResult(stdout: string): RefinementResult {
     const result = value as Record<string, unknown>;
     if (
       typeof result.status !== "string" ||
-      !["passed", "waiting", "blocked"].includes(result.status) ||
+      !["passed", "waiting", "blocked", "retry"].includes(result.status) ||
+      (result.status === "retry" && result.reason !== "registration_unavailable") ||
       (result.status === "passed" && (result.reason !== "review_passed" ||
         typeof result.review_digest !== "string" || !/^[a-f0-9]{64}$/.test(result.review_digest) || !result.spec || !result.task_text || !result.acceptance_checks)) ||
       (result.status === "waiting" && !result.question_id) ||

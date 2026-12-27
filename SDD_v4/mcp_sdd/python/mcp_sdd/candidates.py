@@ -79,7 +79,7 @@ def current_candidate_content(session, run, report_id):
     approval = SqlAlchemyCoreRepository(session)._require_current_requirement_approval(
         run.project_id, run.change_id
     )
-    from mcp_sdd.test_preparation import TestPreparationService
+    from mcp_sdd.verification_preparation import TestPreparationService
 
     preparation = TestPreparationService(session)
     for task in session.scalars(select(Task).where(

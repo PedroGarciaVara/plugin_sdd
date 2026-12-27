@@ -24,12 +24,19 @@ def exclusive(path):
         yield
 
 
+class RegistrationUnavailable(ConnectionError):
+    """Registration may have committed. Resume from register_pending to reconcile."""
+
+
 class Durable:
     def __init__(self, host, db, meter):
         self.host, self.db, self.meter = host, db, meter
 
     async def register(self, state, config):
-        ref = self.host.register_or_find(state, state["proposal"])
+        try:
+            ref = self.host.register_or_find(state, state["proposal"])
+        except ConnectionError as exc:
+            raise RegistrationUnavailable() from exc
         return Command(
             goto="recover_scope",
             update={

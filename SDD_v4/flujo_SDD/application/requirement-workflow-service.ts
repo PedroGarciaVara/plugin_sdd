@@ -92,6 +92,7 @@ export class RequirementWorkflowService {
     }
     const project = this.store.getProject(requirement.projectId);
     if (!project) return result(404, { error: "Proyecto no encontrado." });
+    delete requirement.refinementPause;
     requirement.status = "running";
     this.store.saveRequirement(requirement);
     try {
@@ -113,11 +114,12 @@ export class RequirementWorkflowService {
       if (error instanceof RefinementPause) {
         const current = this.store.getRequirement(id) ?? requirement;
         current.status = "running";
+        current.refinementPause = error.details;
         current.summary = error.message;
         this.store.saveRequirement(current);
         return result(error.questionId ? 202 : 503, {
           requirement: current,
-          refinement: { status: error.questionId ? "waiting" : "retry", questionId: error.questionId },
+          refinement: error.details,
         });
       }
       const saved = this.store.loadCheckpoint(id);
@@ -162,6 +164,7 @@ export class RequirementWorkflowService {
         });
       }
     }
+    delete requirement.refinementPause;
     requirement.status = "running";
     requirement.summary = "Aprobación registrada; el flujo continúa en segundo plano.";
     requirement.updatedAt = new Date().toISOString();
@@ -176,7 +179,8 @@ export class RequirementWorkflowService {
         this.sync(this.store.getRequirement(id) ?? requirement, resumed.values as GraphState);
       } catch (error) {
         const current = this.store.getRequirement(id) ?? requirement;
-        current.status = "blocked";
+        current.status = error instanceof RefinementPause ? "running" : "blocked";
+        if (error instanceof RefinementPause) current.refinementPause = error.details;
         current.summary = error instanceof Error ? error.message : "Fallo al reanudar el flujo.";
         current.updatedAt = new Date().toISOString();
         this.store.saveRequirement(current);

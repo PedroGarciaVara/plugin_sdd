@@ -48,6 +48,12 @@ function App() {
     (requirement) => requirement.id === selectedRequirement && requirement.projectId === activeProject?.id,
   )
     ?? projectRequirements[0];
+  const pause = activeRequirement?.refinementPause;
+  const statusMessage = pause?.status === "waiting"
+    ? "Ampliación pendiente de aprobación en MCP-SDD. Reanuda el flujo tras la decisión del host."
+    : pause?.status === "retry"
+      ? "Se conserva el avance del refinamiento. Pulsa Iniciar flujo SDD para reintentar."
+      : message;
   const trimmedProjectName = projectName.trim();
   const trimmedProjectPath = projectPath.trim();
   const canCreateProject = trimmedProjectName.length > 0 && trimmedProjectPath.startsWith("/");
@@ -326,10 +332,10 @@ function App() {
           <span className={`pill ${mcpHealth?.healthy && mcpHealth.hostApprovalReady ? "mcp-ok" : "mcp-blocked"}`}
             title={mcpHealth?.detail}>
             {mcpHealth?.healthy && mcpHealth.hostApprovalReady
-              ? "MCP-SDD fuente de verdad"
+              ? "Trazabilidad interna activa"
               : mcpHealth?.healthy
-                ? "MCP-SDD · host pendiente"
-                : "MCP-SDD bloqueado"}
+                ? "Trazabilidad · host pendiente"
+                : "Trazabilidad bloqueada"}
           </span>
         </div>
       </header>
@@ -405,7 +411,7 @@ function App() {
       {view === "audit" && <AuditView />}
       {view === "runtime" && (
         <section className="system-view runtime-view">
-          <div><span className="label">Runtime MCP-SDD</span><h2>Fuente de verdad y host</h2></div>
+          <div><span className="label">Trazabilidad interna</span><h2>PostgreSQL y aprobaciones</h2></div>
           <SystemCredentials />
           <div className="runtime-metrics">
             <div><strong>{mcpHealth?.healthy ? "Sano" : "Bloqueado"}</strong><span>Catálogo/PostgreSQL</span></div>
@@ -421,7 +427,7 @@ function App() {
         </section>
       )}
 
-      {message && <div className="toast" role="status">{message}</div>}
+      {statusMessage && <div className="toast" role="status">{statusMessage}</div>}
     </main>
   );
 }

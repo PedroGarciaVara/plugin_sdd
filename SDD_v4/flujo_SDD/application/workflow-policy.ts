@@ -47,6 +47,12 @@ export function verificationSummary(
 export class RefinementBlocked extends Error {}
 
 export class RefinementPause extends Error {
+  get details() {
+    return this.questionId
+      ? { status: "waiting" as const, questionId: this.questionId }
+      : { status: "retry" as const };
+  }
+
   constructor(public readonly questionId?: string) {
     super(
       questionId

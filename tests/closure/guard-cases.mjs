@@ -4,9 +4,9 @@ import {resolve} from "node:path";
 import {execFileSync} from "node:child_process";
 import {randomUUID} from "node:crypto";
 
-const sql = query => execFileSync("psql",["-X","-qAt","-v","ON_ERROR_STOP=1","postgres","-c",query],{encoding:"utf8"}).trim();
+const sql = query => execFileSync("psql",["-X","-qAt","-v","ON_ERROR_STOP=1","mcp_sdd","-c",query],{encoding:"utf8"}).trim();
 
-export async function guardCases({post,prefix,req,change}) {
+export async function guardCases({post,prefix,req,change,approveAndWait}) {
   assert.ok(process.env.PGHOST?.startsWith("/tmp/sdd-closure."),"Disposable DB required");
   const projectId=req.mcpTrace.projectId;
   for (const id of [projectId,change]) assert.match(id,/^[0-9a-f-]{36}$/i);
@@ -30,7 +30,7 @@ export async function guardCases({post,prefix,req,change}) {
     await pending(/contenido/);
   } finally { await writeFile(app,original); }
 
-  const done=(await post(prefix+"approve")).requirement;
+  const done=await approveAndWait(req => req.status==="completed");
   assert.equal(done.status,"completed");
   const run=done.mcpTrace.executionRunId;
   assert.match(run,/^[0-9a-f-]{36}$/);

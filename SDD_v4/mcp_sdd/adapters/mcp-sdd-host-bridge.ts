@@ -68,7 +68,7 @@ export class McpSddHostBridge {
         ...(processEnvironment.waylandDisplay === undefined ? {} : { WAYLAND_DISPLAY: processEnvironment.waylandDisplay }),
         ...(processEnvironment.xauthority === undefined ? {} : { XAUTHORITY: processEnvironment.xauthority }),
         ...(processEnvironment.runtimeDirectory === undefined ? {} : { XDG_RUNTIME_DIR: processEnvironment.runtimeDirectory }),
-        PYTHONPATH: [this.repositoryPath, processEnvironment.pythonPath].filter(Boolean).join(delimiter),
+        PYTHONPATH: [this.repositoryPath, resolve(import.meta.dirname, "../../agent_session/adapters/refinement"), processEnvironment.pythonPath].filter(Boolean).join(delimiter),
         EMBEDDING_PROVIDER: this.configuration.embeddingProvider ?? "local",
       };
       if (this.configuration.databaseUrl) environment.DATABASE_URL = this.configuration.databaseUrl;

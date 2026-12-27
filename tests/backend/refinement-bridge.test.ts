@@ -13,6 +13,12 @@ test("refinement parser rejects an invalid status", () => {
   );
 });
 
+test("only recoverable registration failures can request a retry", () => {
+  const retry = { status: "retry", reason: "registration_unavailable", session_ids: [] };
+  assert.deepEqual(parseRefinementResult(JSON.stringify(retry)), retry);
+  assert.throws(() => parseRefinementResult(JSON.stringify({ ...retry, reason: "gate_failed" })));
+});
+
 test("refinement parser accepts a valid response", () => {
   const expected = {
     status: "waiting",

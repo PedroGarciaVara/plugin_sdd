@@ -9,6 +9,7 @@ async function implementRefinement(state: GraphState, { agents, refinement, stor
   if (!task || !refinement?.available) throw new RefinementPause();
   const startedAt = new Date().toISOString();
   const result = await refinement.refineTask(state, task);
+  if (result.status === "retry") throw new RefinementPause();
   if (result.timeline) store.saveRefinement(state.requirementId, task.id, state.attempt, {
     taskKey: task.key, taskTitle: task.title, status: result.status, reason: result.reason, steps: result.timeline,
   });

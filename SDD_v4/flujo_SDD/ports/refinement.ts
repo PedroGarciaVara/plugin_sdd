@@ -1,7 +1,7 @@
 import type { ExecutionTask, GraphState, RefinementStep } from "@sdd-v4/domain";
 
 export type RefinementResult = {
-  status: "passed" | "waiting" | "blocked";
+  status: "passed" | "waiting" | "blocked" | "retry";
   reason: string;
   question_id?: string;
   session_ids: string[];

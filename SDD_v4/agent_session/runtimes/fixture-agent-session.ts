@@ -17,16 +17,24 @@ export async function runFixtureAgentSession(
   const root = session.workingDirectory!;
   if (session.phase === "requirements") {
     if (prompt.includes("scope-analysis.json")) {
-      const emptyScope = prompt.includes('"requirements":[]');
+      const { draft, requirements } = JSON.parse(prompt.slice(prompt.lastIndexOf("\n\n") + 2)) as {
+        draft: { parentId: string | null };
+        requirements: { id: string }[];
+      };
+      // The fixture only models an empty project or a single, explicitly linked origin.
+      const parent = requirements.length === 1 && requirements[0]?.id === draft.parentId
+        ? draft.parentId : null;
+      const uncertain = requirements.length > 0 && !parent;
       await writeFile(resolve(root, "scope-analysis.json"), JSON.stringify({
-        classification: "new_requirement",
-        compatibility: emptyScope ? "compatible" : "uncertain",
-        targetRequirementId: null,
-        summary: emptyScope
-          ? "No hay requisitos vigentes con los que entre en conflicto."
-          : "El agente de prueba no certifica compatibilidad semántica; requiere revisión.",
-        relations: [],
-        questions: emptyScope ? [] : ["Confirma que esta capacidad no contradice requisitos vigentes."],
+        classification: parent ? "extend_existing" : "new_requirement",
+        compatibility: uncertain ? "uncertain" : "compatible",
+        targetRequirementId: parent,
+        summary: parent
+          ? "Ampliación simulada del único requisito de origen."
+          : uncertain ? "El agente de prueba necesita aclarar la compatibilidad."
+          : "No hay requisitos vigentes con los que entre en conflicto.",
+        relations: parent ? [{ requirementId: parent, relation: "extends", explanation: "Origen explícito." }] : [],
+        questions: uncertain ? ["Confirma que esta capacidad no contradice requisitos vigentes."] : [],
       }));
     } else {
       await writeFile(resolve(root, "spec.md"), generateSpecification(

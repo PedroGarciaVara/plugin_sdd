@@ -71,7 +71,7 @@ async function exercise(){
     await expect(history).toContainText(`Versión ${hostAnswer.spec_version}`);
     await page.screenshot({path:resolve(root,"refinement-approved.png"),fullPage:true});
     await click("Approve & Commit");
-    await visible("Cambios confirmados tras aprobación humana.");
+    await expect(button("Aceptar validación final & Archivar")).toBeEnabled({timeout:120000});
     await click("Aceptar validación final & Archivar");
     await visible("Archivado en MCP-SDD");
     await page.reload();

@@ -11,7 +11,7 @@ from uuid import UUID
 from sqlalchemy import select
 
 from mcp_sdd.db.models import Specification, Task
-from mcp_sdd.db.models.test_catalog import TestDefinition, TestRevision
+from mcp_sdd.db.models.verification_catalog import TestDefinition, TestRevision
 from mcp_sdd.planning import expected_final_test_count, specification_digest
 
 

@@ -133,7 +133,7 @@ def handle(payload: dict[str, object]) -> dict[str, object]:
             return {"task_id": payload.get("task_id"), "status": "rejected"}
         if isinstance(action, str) and action.startswith("test_preparation_"):
             from mcp_sdd.execution_access import verify_execution_access
-            from mcp_sdd.test_preparation import TestPreparationService
+            from mcp_sdd.verification_preparation import TestPreparationService
 
             verify_execution_access(session)
             service = TestPreparationService(session)
@@ -157,7 +157,7 @@ def handle(payload: dict[str, object]) -> dict[str, object]:
                                     payload.get("author_session_id"))
             raise ValueError("Test preparation action not allowed")
         if action == "verify_test_catalog":
-            from mcp_sdd.test_catalog import TestCatalogService
+            from mcp_sdd.verification_catalog import TestCatalogService
 
             SqlAlchemyCoreRepository(session)._require_current_requirement_approval(
                 project.project_id, change.change_id
@@ -257,7 +257,7 @@ def handle(payload: dict[str, object]) -> dict[str, object]:
             if action == "execution_preflight":
                 service._require_current_requirement_approval(*ids)
                 from mcp_sdd.db.models import Task
-                from mcp_sdd.test_preparation import TestPreparationService
+                from mcp_sdd.verification_preparation import TestPreparationService
 
                 tasks = session.scalars(
                     select(Task).where(Task.project_id == ids[0], Task.change_id == ids[1])
@@ -271,7 +271,7 @@ def handle(payload: dict[str, object]) -> dict[str, object]:
                     ],
                 }
             if action == "execution_test_results":
-                from mcp_sdd.test_results import current_test_results
+                from mcp_sdd.verification_results import current_test_results
 
                 return current_test_results(session, *ids, _uuid(payload.get("specification_id")))
             if action == "execution_recovery_history":

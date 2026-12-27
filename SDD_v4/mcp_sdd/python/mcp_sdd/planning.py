@@ -197,8 +197,8 @@ class PlanningService(SqlAlchemyGovernanceRepository):
     ):
         """Add coverage for an approved amendment, with an atomic catalog rollover."""
         from mcp_sdd.db.models import ExecutionRun
-        from mcp_sdd.db.models.test_preparation import TestPreparation
-        from mcp_sdd.test_catalog import TestCatalogService
+        from mcp_sdd.db.models.verification_preparation import TestPreparation
+        from mcp_sdd.verification_catalog import TestCatalogService
 
         spec = self.specification(project_id, change_id, specification_id)
         if (

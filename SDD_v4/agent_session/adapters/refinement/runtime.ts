@@ -5,17 +5,20 @@ import type { RefinementRuntimePort, RefinementResult } from "../../../flujo_SDD
 
 /** Keeps the Python Copilot refinement process behind an explicit optional port. */
 export class PythonRefinementRuntime implements RefinementRuntimePort {
-  constructor(private readonly hostDatabaseUrl: () => string) {}
+  constructor(
+    private readonly hostDatabaseUrl: () => string,
+    private readonly configuration = factoryConfiguration(),
+  ) {}
 
   get available(): boolean {
-    return Boolean(this.hostDatabaseUrl() && factoryConfiguration().runtime.executionDatabaseUrl);
+    return Boolean(this.hostDatabaseUrl() && this.configuration.runtime.executionDatabaseUrl);
   }
 
   refineTask(state: GraphState, task: ExecutionTask): Promise<RefinementResult> {
     const hostUrl = this.hostDatabaseUrl();
-    if (!hostUrl || !factoryConfiguration().runtime.executionDatabaseUrl) {
+    if (!hostUrl || !this.configuration.runtime.executionDatabaseUrl) {
       throw new Error("Python refinement runtime is not configured.");
     }
-    return runPythonRefinement(state, task, hostUrl);
+    return runPythonRefinement(state, task, hostUrl, undefined, this.configuration);
   }
 }

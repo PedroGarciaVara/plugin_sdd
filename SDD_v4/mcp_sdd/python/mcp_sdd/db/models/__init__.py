@@ -97,11 +97,11 @@ __all__ = [
 ]
 
 # Register test catalog metadata for migrations and schema inspection.
-from mcp_sdd.db.models.test_catalog import TestDefinition, TestRevision  # noqa: E402
+from mcp_sdd.db.models.verification_catalog import TestDefinition, TestRevision  # noqa: E402
 
 __all__ += ["TestDefinition", "TestRevision"]
 
-from mcp_sdd.db.models.test_preparation import (  # noqa: E402
+from mcp_sdd.db.models.verification_preparation import (  # noqa: E402
     TestPreparation,
     TestPreparationEvidence,
 )

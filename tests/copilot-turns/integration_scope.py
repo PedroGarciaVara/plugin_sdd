@@ -11,7 +11,7 @@ from mcp_sdd.db.models import (
     TaskPlan,
 )
 from mcp_sdd.host_decisions import HostPrincipal
-from mcp_sdd.test_catalog import TestCatalogService
+from mcp_sdd.verification_catalog import TestCatalogService
 from proposal import ScopeDraft, make_proposal
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -104,7 +104,7 @@ def test_approval(fixture, pending):
         3,
     )
     with Session(engine) as s:
-        from mcp_sdd.test_preparation import TestPreparationService
+        from mcp_sdd.verification_preparation import TestPreparationService
 
         for tid in tasks:
             assert (

@@ -29,20 +29,38 @@ import {
 export type { McpTrace, McpTraceabilityPort, ProjectMcpIdentity }
   from "../ports/traceability.js";
 
+const missingDatabase = "Configura PostgreSQL con npm run database:configure desde SDD_v4 y reinicia la aplicación.";
+
 export class McpSddTraceability implements McpTraceabilityPort {
   readonly mode = "mcp-sdd" as const;
   private readonly transport: McpSddHostBridge;
-  private readonly projects: PostgresProjectRepository;
-  private readonly artifacts: PostgresArtifactRepository;
+  private readonly repositories?: {
+    projects: PostgresProjectRepository;
+    artifacts: PostgresArtifactRepository;
+  };
+
+  private get projects() {
+    if (!this.repositories) throw new Error(missingDatabase);
+    return this.repositories.projects;
+  }
+
+  private get artifacts() {
+    if (!this.repositories) throw new Error(missingDatabase);
+    return this.repositories.artifacts;
+  }
 
   constructor(configuration: McpSddHostBridgeConfiguration) {
     this.transport = new McpSddHostBridge(configuration);
-    this.projects = new PostgresProjectRepository(configuration.databaseUrl);
-    this.artifacts = new PostgresArtifactRepository(configuration.databaseUrl);
+    if (configuration.databaseUrl) {
+      this.repositories = {
+        projects: new PostgresProjectRepository(configuration.databaseUrl),
+        artifacts: new PostgresArtifactRepository(configuration.databaseUrl),
+      };
+    }
   }
 
   get hostApprovalReady(): boolean {
-    return this.transport.hostDatabaseUrl.length > 0;
+    return !!this.repositories && this.transport.hostDatabaseUrl.length > 0;
   }
 
   get refinementHostDatabaseUrl(): string { return this.transport.hostDatabaseUrl; }
@@ -58,7 +76,10 @@ export class McpSddTraceability implements McpTraceabilityPort {
     });
   }
 
-  health() {
+  async health() {
+    if (!this.repositories) {
+      return { healthy: false, project: null, tools: [], detail: missingDatabase };
+    }
     return this.projects.health();
   }
 
@@ -181,6 +202,6 @@ export class McpSddTraceability implements McpTraceabilityPort {
   }
 
   close(): Promise<void> {
-    return Promise.all([this.transport.close(), this.projects.close(), this.artifacts.close()]).then(() => undefined);
+    return Promise.all([this.transport.close(), this.repositories?.projects.close(), this.repositories?.artifacts.close()]).then(() => undefined);
   }
 }

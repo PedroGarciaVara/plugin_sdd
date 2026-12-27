@@ -9,15 +9,15 @@ from uuid import UUID
 
 from advisors import Advisors
 from copilot import CopilotClient, RuntimeConnection
-from copilot.generated.rpc import (
+from copilot._generated.rpc import (
     PermissionDecisionApproveOnce,
     PermissionDecisionReject,
 )
 from mcp_scope import ScopeHost
 from mcp_sdd.db.models import Change, Project, Task
 from mcp_sdd.planning import PlanningService, specification_digest
-from mcp_sdd.test_catalog import TestCatalogService
-from recovery import run_durable
+from mcp_sdd.verification_catalog import TestCatalogService
+from recovery import RegistrationUnavailable, run_durable
 from sqlalchemy import create_engine, select
 from sqlalchemy.orm import Session
 
@@ -221,6 +221,8 @@ async def execute(request, engine, *, configure=None):
             {"configurable": opts},
             None if checkpoint.exists() else initial,
         )
+    except RegistrationUnavailable:
+        return {"status": "retry", "reason": "registration_unavailable", "session_ids": []}
     finally:
         if client.client:
             await client.client.stop()

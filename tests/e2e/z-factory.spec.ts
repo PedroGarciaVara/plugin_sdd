@@ -135,6 +135,14 @@ test.describe.serial("z-factory increment and credential API contracts", () => {
     const child = (await createChild.json() as { increment: Increment }).increment;
     expect(child.parentId).toBe(origin);
 
+    const analysis = await page.request.post(`${base}/${child.id}/analyze-scope`, {
+      data: { revision: child.revision },
+    });
+    expect(analysis.status()).toBe(200);
+    expect(await analysis.json()).toMatchObject({
+      analysis: { classification: "extend_existing", compatibility: "compatible", targetRequirementId: origin },
+    });
+
     const publishChild = await page.request.post(
       `${base}/${encodeURIComponent(child.id)}/publish`,
       { data: { revision: child.revision } },
@@ -156,7 +164,16 @@ test.describe.serial("z-factory increment and credential API contracts", () => {
     expect(requirementBody.requirement?.projectId).toBe(project.id);
     expect(requirementBody.requirement?.status).toBe("draft");
     expect(requirementBody.requirement).toMatchObject({parentId:origin,incrementId:child.id});
-    const extra = (await (await page.request.post(base,{data:{parentId:null,title:"Pendiente",text:"",criteria:""}})).json()).increment;
+    const unlinked = await page.request.post(base, {
+      data: { parentId: null, title: "Pendiente", text: "Una propuesta sin origen explícito.", criteria: "Revisar el alcance." },
+    });
+    expect(unlinked.status()).toBe(200);
+    const extra = (await unlinked.json()).increment;
+    const uncertain = await page.request.post(`${base}/${extra.id}/publish`, {
+      data: { revision: extra.revision },
+    });
+    expect(uncertain.status()).toBe(409);
+    expect(await uncertain.json()).toMatchObject({ analysis: { compatibility: "uncertain" } });
 
     const dismissParent = await page.request.post(
       `${base}/${encodeURIComponent(extra.id)}/dismiss`,

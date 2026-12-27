@@ -25,12 +25,24 @@ async function run(name,decision){
   };
   const specGate=await post(prefix+"start",{refinement:true});
   assert.equal(specGate.requirement.stage,"specification_approval");
-  const planGate=(await post(prefix+"approve")).requirement;
+  async function approveAndWait(predicate) {
+    const accepted = await post(prefix+"approve", {}, 202);
+    assert.equal(accepted.processing, true);
+    for (let attempt=0; attempt<480; attempt++) {
+      const response = await fetch("http://127.0.0.1:"+process.env.SDD_PORT+"/api/requirements/"+r.id);
+      assert.equal(response.status, 200);
+      const {requirement} = await response.json();
+      if (predicate(requirement)) return requirement;
+      assert.notEqual(requirement.status, "blocked", name+": "+requirement.summary);
+      await new Promise(resolve => setTimeout(resolve, 250));
+    }
+    throw new Error("Timeout waiting for approval: "+name);
+  }
+  const planGate=await approveAndWait(req => req.status==="awaiting_approval");
   assert.equal(planGate.stage,"task_plan_approval");
   if(decision==="escalate"){
-    const failure=await post(prefix+"approve",{},409);
-    assert.equal(failure.error,"REFINEMENT_BLOCKED");
-    assert.match(failure.message,/gate_failed/);
+    const failure=await approveAndWait(req => req.status==="blocked");
+    assert.match(failure.summary,/gate_failed/);
     const [trace]=await history();
     assert.equal(trace.status,"blocked");
     assert.deepEqual(trace.steps.map(s=>[s.attempt,s.turns,s.gate]),[[1,2,false],[2,2,false]]);
@@ -42,20 +54,20 @@ async function run(name,decision){
     assert.deepEqual(trace.steps.map(s=>s.session),ids);
     const change=r.mcpTrace.changeId;
     assert.match(change,/^[0-9a-f-]{36}$/);
-    const counts=JSON.parse(execFileSync("psql",["-X","-At","postgres","-c",`select json_build_array(
+    const counts=JSON.parse(execFileSync("psql",["-X","-At","mcp_sdd","-c",`select json_build_array(
       (select count(*) from tasks.task where change_id='${change}' and status='done'),
       (select count(*) from verify.archive_record where change_id='${change}'))`],{encoding:"utf8"}));
     assert.deepEqual(counts,[0,0]);
     console.log(JSON.stringify({name,decision,counts,sessions:ids.length,reason:trace.reason}));
     return;
   }
-  if(name.includes("retry")) {
-    assert.equal((await post(prefix+"approve",{},503)).refinement.status,"retry");
-    assert.equal((await sessions()).length,1);
-  }
-  const first=name.includes("retry")
-    ? await post(prefix+"start",{refinement:true},202)
-    : await post(prefix+"approve",{},202);
+  const retry = name.includes("retry");
+  const paused = await approveAndWait(req => req.status==="running" &&
+    req.refinementPause?.status === (retry ? "retry" : "waiting"));
+  assert.equal(paused.stage, "implement");
+  assert.equal((await sessions()).length,1);
+  const first=await post(prefix+"start",{refinement:true},202);
+  assert.equal(first.refinement.status,"waiting");
   const next=await post(prefix+"start",{},202);
   assert.equal(next.refinement.questionId,first.refinement.questionId);
   assert.equal((await sessions()).length,1);
@@ -100,12 +112,12 @@ async function run(name,decision){
   }
   const change=req.mcpTrace.changeId;
   assert.match(change,/^[0-9a-f-]{36}$/);
-  const counts=JSON.parse(execFileSync("psql",["-X","-At","postgres","-c",`select json_build_array(
+  const counts=JSON.parse(execFileSync("psql",["-X","-At","mcp_sdd","-c",`select json_build_array(
     (select count(*) from spec.open_question where change_id='${change}'),
     (select count(*) from tasks.task where change_id='${change}' and status='done'),
     (select count(*) from verify.archive_record where change_id='${change}'))`],{encoding:"utf8"}));
   assert.deepEqual(counts,[1,0,0]);
   console.log(JSON.stringify({name,decision,counts,sessions:(await sessions()).length}));
-  if(decision==="approve") await guardCases({post,prefix,req,change});
+  if(decision==="approve") await guardCases({post,prefix,req,change,approveAndWait});
 }
 await Promise.all([run("RF16 retry","approve"),run("RF16 reject","reject"),run("RF19 escalate","escalate")]);

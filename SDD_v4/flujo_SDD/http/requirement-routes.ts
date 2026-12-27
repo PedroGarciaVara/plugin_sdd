@@ -10,6 +10,7 @@ import type { McpTraceabilityPort } from "../ports/traceability.js";
 import type { SddWorkflowGraphPort } from "../ports/workflow-graph.js";
 
 type RouteOptions = {
+  workflow?: RequirementWorkflowService;
   checkClosure(state: GraphState): Promise<void>;
   graph: SddWorkflowGraphPort;
   mcp: McpTraceabilityPort;
@@ -20,9 +21,9 @@ type RouteOptions = {
 
 export const registerRequirementRoutes: FastifyPluginAsync<RouteOptions> = async (
   app,
-  { checkClosure, graph, mcp, prepareRepository, refinementHostConfigured, store },
+  { checkClosure, graph, mcp, prepareRepository, refinementHostConfigured, store, workflow: suppliedWorkflow },
 ) => {
-  const workflow = new RequirementWorkflowService(
+  const workflow = suppliedWorkflow ?? new RequirementWorkflowService(
     graph, mcp, store, refinementHostConfigured, checkClosure, prepareRepository,
   );
   const graphRunLocks = new Map<string, { owner: string; ownerToken: string; retained: boolean }>();

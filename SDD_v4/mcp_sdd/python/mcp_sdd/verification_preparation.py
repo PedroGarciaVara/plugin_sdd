@@ -15,10 +15,10 @@ from uuid import UUID
 from sqlalchemy import exists, func, select
 
 from mcp_sdd.db.models import Project, Specification, Task, TaskDependency
-from mcp_sdd.db.models.test_preparation import TestPreparation, TestPreparationEvidence
+from mcp_sdd.db.models.verification_preparation import TestPreparation, TestPreparationEvidence
 from mcp_sdd.db.repositories.core import SqlAlchemyCoreRepository
 from mcp_sdd.execution_contract import tasks_independent, validate_execution_contract
-from mcp_sdd.test_catalog import TestCatalogService, _digest, _text
+from mcp_sdd.verification_catalog import TestCatalogService, _digest, _text
 
 LEASE_SECONDS = 120
 MAX_ARTIFACT_BYTES = 512_000

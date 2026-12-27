@@ -76,6 +76,7 @@ export type RefinementHistory = {
 
 export type Requirement = {
   refinementHistory?: RefinementHistory[];
+  refinementPause?: { status: "waiting"; questionId: string } | { status: "retry" };
   parentId?: string | null;
   incrementId?: string;
   reviewThreadId?: string;

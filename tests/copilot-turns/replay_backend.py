@@ -15,18 +15,16 @@ from sqlalchemy import create_engine
 from test_factory import FactoryFixture, FakeClient, FakeSession
 from test_scope import DRAFT, POINT
 
-root = Path(os.environ["CLOSURE_ROOT"]).resolve()
-assert os.environ["PGHOST"].startswith("/tmp/sdd-closure.") and root.name.startswith(
-    "closure-test."
-)
-assert (
-    os.environ["MCP_SDD_HOST_DATABASE_URL"]
-    == "postgresql+psycopg://sdd_host@/postgres?host=" + os.environ["PGHOST"]
-)
-engine = create_engine(os.environ["MCP_SDD_HOST_DATABASE_URL"])
 request = json.load(sys.stdin)
 worktree = Path(request["worktree"]).resolve()
-assert worktree.is_relative_to(root)
+root = worktree.parents[2]
+assert root.name.startswith("closure-test.") and worktree.parent.name == ".sdd-worktrees"
+assert root.parent == Path(__file__).resolve().parents[2] / "artifact_session_agent/.data"
+url = os.environ["MCP_SDD_HOST_DATABASE_URL"]
+socket = url.removeprefix("postgresql+psycopg://mcp_sdd_host@/mcp_sdd?host=")
+assert socket.startswith("/tmp/sdd-closure.") and Path(socket).parent == Path("/tmp")
+assert socket == os.environ.get("PGHOST", socket)
+engine = create_engine(url)
 
 if "decision" in request:
     host = ScopeHost(

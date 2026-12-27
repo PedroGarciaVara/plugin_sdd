@@ -8,7 +8,7 @@ from mcp_sdd.db.models import ExecutionReceipt, Specification, Task, TaskPlan
 from mcp_sdd.execution import ExecutionService
 from mcp_sdd.final_validation import final_validation_digest
 from mcp_sdd.planning import PlanningService, specification_digest
-from mcp_sdd.test_catalog import TestCatalogService
+from mcp_sdd.verification_catalog import TestCatalogService
 
 
 def compatible(task, receipt, diagnosis, test=None):
@@ -47,7 +47,7 @@ def compatible(task, receipt, diagnosis, test=None):
 class RecoveryService(ExecutionService):
     def refresh(self, project_id, change_id, data):
         """Reproduce a prior failure against the current sealed catalog before diagnosis."""
-        from mcp_sdd.test_preparation import TestPreparationService
+        from mcp_sdd.verification_preparation import TestPreparationService
         from mcp_sdd.workspace_snapshot import normalize_snapshot_paths, workspace_digest
 
         run = self._run(project_id, change_id)
@@ -326,7 +326,7 @@ class RecoveryService(ExecutionService):
             self._event(run, "recovery_repeated", **context)
             return {"status": "recovery_repeated"}
         if diagnosis["cause_category"] == "test":
-            from mcp_sdd.test_preparation import TestPreparationService
+            from mcp_sdd.verification_preparation import TestPreparationService
 
             prepared = TestPreparationService(self.session).require_prepared(
                 project_id, change_id, task.task_id, run.workspace, run.configuration_digest
@@ -378,7 +378,7 @@ class RecoveryService(ExecutionService):
 
     def _bind_revised_plan(self, run, task, data, *, rechecked=False, final_retry=False):
         """One migration per amendment. Require fresh preparations for every active task."""
-        from mcp_sdd.test_preparation import TestPreparationService
+        from mcp_sdd.verification_preparation import TestPreparationService
         from mcp_sdd.workspace_snapshot import normalize_snapshot_paths
 
         paths = normalize_snapshot_paths(data["snapshot_paths"])

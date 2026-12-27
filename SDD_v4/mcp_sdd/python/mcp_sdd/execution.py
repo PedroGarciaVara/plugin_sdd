@@ -164,7 +164,7 @@ class ExecutionService(SqlAlchemyDesignTaskRepository):
                 or run.snapshot_paths != normalize_snapshot_paths(snapshot_paths)
             ):
                 from mcp_sdd.recovery import RecoveryService
-                from mcp_sdd.test_preparation import TestPreparationService
+                from mcp_sdd.verification_preparation import TestPreparationService
 
                 candidates = self.session.scalars(select(Task).where(
                     Task.project_id == project_id, Task.change_id == change_id,
@@ -339,7 +339,7 @@ class ExecutionService(SqlAlchemyDesignTaskRepository):
                 run.status, run.reason = "blocked", "SPECIFICATION_CHANGED_REPLAN_REQUIRED"
                 self._event(run, "blocked", reason=run.reason)
                 return self.view(run)
-            from mcp_sdd.test_preparation import TestPreparationService
+            from mcp_sdd.verification_preparation import TestPreparationService
 
             preparation = TestPreparationService(self.session).require_prepared(
                 project_id, change_id, task.task_id, run.workspace, run.configuration_digest
@@ -415,17 +415,17 @@ class ExecutionService(SqlAlchemyDesignTaskRepository):
         )
         if reserved is None or reserved.get("inputs_digest") != self._input_digest(task):
             raise DomainError(VERSION_CONFLICT, "Specification, plan or dependencies changed")
-        from mcp_sdd.test_preparation import TestPreparationService
+        from mcp_sdd.verification_preparation import TestPreparationService
 
         preparation = TestPreparationService(self.session).require_prepared(
             project_id, change_id, task.task_id, run.workspace, run.configuration_digest
         )
         if reserved.get("test_preparation_id") != preparation["preparation_id"]:
             raise DomainError(VERSION_CONFLICT, "Test preparation changed during implementation")
-        from mcp_sdd.db.models.test_preparation import TestPreparationEvidence
+        from mcp_sdd.db.models.verification_preparation import TestPreparationEvidence
 
         evidence = self.session.get(TestPreparationEvidence, UUID(preparation["preparation_id"]))
-        from mcp_sdd.test_catalog import TestCatalogService
+        from mcp_sdd.verification_catalog import TestCatalogService
 
         catalog = TestCatalogService(self.session).verify_change(project_id, change_id)
         task_revisions = {
@@ -522,8 +522,8 @@ class ExecutionService(SqlAlchemyDesignTaskRepository):
         if not isinstance(receipts, list) or not receipts:
             raise ValueError("Final host receipts required")
         failures = []
-        from mcp_sdd.db.models.test_preparation import TestPreparationEvidence
-        from mcp_sdd.test_preparation import TestPreparationService
+        from mcp_sdd.db.models.verification_preparation import TestPreparationEvidence
+        from mcp_sdd.verification_preparation import TestPreparationService
         from mcp_sdd.workspace_snapshot import workspace_digest
 
         expected, preparations = set(), []

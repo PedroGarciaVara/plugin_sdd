@@ -247,3 +247,17 @@ export function factoryConfiguration(env: NodeJS.ProcessEnv = process.env): Fact
     environment,
   });
 }
+
+export async function resolveRuntimeDatabase(
+  config: FactoryConfiguration,
+  credentials: { runtimeDatabaseUrl(): Promise<string | null> },
+): Promise<FactoryConfiguration> {
+  if (config.testMode || config.mcpSdd.databaseUrl) return config;
+  const databaseUrl = await credentials.runtimeDatabaseUrl();
+  if (!databaseUrl) return config;
+  return Object.freeze({
+    ...config,
+    mcpSdd: Object.freeze({ ...config.mcpSdd, databaseUrl }),
+    runtime: Object.freeze({ ...config.runtime, executionDatabaseUrl: databaseUrl }),
+  });
+}

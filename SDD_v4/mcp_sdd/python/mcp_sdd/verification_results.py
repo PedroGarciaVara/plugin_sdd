@@ -3,9 +3,9 @@
 from sqlalchemy import func, select
 
 from mcp_sdd.db.models import ExecutionReceipt, ExecutionRun, Task
-from mcp_sdd.db.models.test_preparation import TestPreparation, TestPreparationEvidence
+from mcp_sdd.db.models.verification_preparation import TestPreparation, TestPreparationEvidence
 from mcp_sdd.final_validation import final_validation_digest
-from mcp_sdd.test_catalog import _digest
+from mcp_sdd.verification_catalog import _digest
 
 
 def current_test_results(session, project_id, change_id, specification_id):

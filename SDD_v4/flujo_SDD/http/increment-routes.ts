@@ -6,6 +6,7 @@ import { enrichDraft } from "../application/enrich-draft.js";
 import { analyzeRequirementScope } from "../etapas/review_scope/analyze-requirement-scope.js";
 import type { RequirementWorkflowStore } from "../ports/requirement-workflow-store.js";
 import type { IncrementPort } from "../ports/increments.js";
+import type { RequirementWorkflowService } from "../application/requirement-workflow-service.js";
 
 type RouteOptions = {
   agents: SddAgentRuntimePort;
@@ -18,13 +19,14 @@ type RouteOptions = {
     localId: string,
   ): Promise<Requirement>;
   store: RequirementWorkflowStore;
+  workflow?: RequirementWorkflowService;
 };
 
 type IncrementParams = { projectId: string; id: string };
 
 export const registerIncrementRoutes: FastifyPluginAsync<RouteOptions> = async (
   app,
-  { agents, requireDraftReview, increments, registerRequirement, store },
+  { agents, requireDraftReview, increments, registerRequirement, store, workflow },
 ) => {
   const enriching = new Set<string>();
   const base = "/api/projects/:projectId/increments";
@@ -253,6 +255,14 @@ export const registerIncrementRoutes: FastifyPluginAsync<RouteOptions> = async (
         relations: scopeAnalysis.relations }));
       return finished;
     });
+    if (workflow) {
+      const validation = await workflow.validate(requirement.id);
+      if (validation.statusCode !== 200) {
+        return reply.code(202).send({ increment, workflow: { phase: "validation", ...validation } });
+      }
+      const started = await workflow.start(requirement.id, undefined);
+      return reply.code(started.statusCode === 200 ? 200 : 202).send({ increment, workflow: started });
+    }
     return { increment };
   });
 };

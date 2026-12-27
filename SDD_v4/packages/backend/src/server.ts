@@ -24,8 +24,10 @@ import { startServerLifecycle } from "./http/server-lifecycle.js";
 import {
   clearResumeEventToken,
   factoryConfiguration,
+  resolveRuntimeDatabase,
 } from "../../../project_configuration/runtime/index.js";
 import { buildWorkflowGraph } from "../../../flujo_SDD/grafo/workflow-graph.js";
+import { RequirementWorkflowService } from "../../../flujo_SDD/application/requirement-workflow-service.js";
 import { checkClosure } from "../../../flujo_SDD/etapas/verify/release-closure.js";
 import { Command } from "@langchain/langgraph";
 import type { GraphState } from "@sdd-v4/domain";
@@ -42,7 +44,9 @@ import {
 } from "../../../flujo_SDD/application/requirement-registration.js";
 import { SqliteResumeLease } from "../../../flujo_SDD/adapters/sqlite-resume-lease.js";
 
-const factory = factoryConfiguration();
+const base = factoryConfiguration();
+const credentials = new CredentialStore(base.credentialDirectory);
+const factory = await resolveRuntimeDatabase(base, credentials);
 const observation = configureObservation({ ...factory.environment });
 const outcomes = configureOutcomes({ ...factory.environment }, factory.dataRoot);
 const store = new SqliteStore(resolve(factory.dataRoot, "sdd-v4.sqlite"));
@@ -50,7 +54,6 @@ const increments = new IncrementStore(store.database);
 const resumeLeases = new SqliteResumeLease(store.database, 2 * 60 * 60 * 1000);
 const events = new EventBus();
 store.onEvent = (event) => events.publish(event);
-const credentials = new CredentialStore(factory.credentialDirectory);
 const mcp = factory.testMode
   ? new LocalMcpTraceability()
   : new McpSddTraceability(factory.mcpSdd);
@@ -78,7 +81,7 @@ const graph = buildWorkflowGraph(
   mcp,
   agents,
   mcp instanceof McpSddTraceability
-    ? new PythonRefinementRuntime(() => mcp.refinementHostDatabaseUrl)
+    ? new PythonRefinementRuntime(() => mcp.refinementHostDatabaseUrl, factory)
     : undefined,
 );
 const workflowPort: SddWorkflowGraphPort = {
@@ -96,6 +99,14 @@ const workflowPort: SddWorkflowGraphPort = {
     };
   },
 };
+const requirementWorkflow = new RequirementWorkflowService(
+  workflowPort,
+  mcp,
+  store,
+  Boolean(factory.runtime.executionDatabaseUrl),
+  (state) => checkClosure(state, mcp),
+  ignoreWorktreeDirectory,
+);
 const resumeEventToken = factory.resumeEventToken;
 clearResumeEventToken();
 const app = Fastify({ logger: false });
@@ -131,6 +142,7 @@ await app.register(registerIncrementRoutes, {
     return registerRequirement(store, mcp, project, title, text, localId);
   },
   store,
+  workflow: requirementWorkflow,
 });
 await app.register(registerRequirementReviewRoutes, {
   agents,
@@ -139,12 +151,13 @@ await app.register(registerRequirementReviewRoutes, {
   store,
 });
 await app.register(registerRequirementRoutes, {
-  checkClosure: (state) => checkClosure(state, mcp),
-  prepareRepository: ignoreWorktreeDirectory,
+  workflow: requirementWorkflow,
   graph: workflowPort,
   mcp,
-  refinementHostConfigured: Boolean(factory.runtime.executionDatabaseUrl),
   store,
+  checkClosure: (state) => checkClosure(state, mcp),
+  refinementHostConfigured: Boolean(factory.runtime.executionDatabaseUrl),
+  prepareRepository: ignoreWorktreeDirectory,
 });
 await app.register(registerWorkflowEventRoutes, {
   graph: workflowPort,

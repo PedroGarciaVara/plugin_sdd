@@ -15,8 +15,8 @@ from mcp_sdd.db.repositories.core import SqlAlchemyCoreRepository
 from mcp_sdd.execution_access import verify_execution_access
 from mcp_sdd.final_validation import final_validation_digest
 from mcp_sdd.planning import specification_digest
-from mcp_sdd.test_catalog import TestCatalogService, task_contract_digest
-from mcp_sdd.test_preparation import TestPreparationService
+from mcp_sdd.verification_catalog import TestCatalogService, task_contract_digest
+from mcp_sdd.verification_preparation import TestPreparationService
 from mcp_sdd.workspace_snapshot import workspace_digest
 from sqlalchemy import or_, select
 

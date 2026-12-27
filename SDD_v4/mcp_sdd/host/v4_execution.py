@@ -11,7 +11,7 @@ from mcp_sdd.db.models import ArchiveRecord
 from mcp_sdd.execution import ExecutionService
 from mcp_sdd.host_cli import _host_session_scope, handle
 from mcp_sdd.host_decisions import HostDecisionService, HostPrincipal
-from mcp_sdd.test_preparation import artifact_digest
+from mcp_sdd.verification_preparation import artifact_digest
 from mcp_sdd.workspace_snapshot import workspace_digest
 from sqlalchemy import select
 from v4_guard import ClosureError, guard, verify_receipts

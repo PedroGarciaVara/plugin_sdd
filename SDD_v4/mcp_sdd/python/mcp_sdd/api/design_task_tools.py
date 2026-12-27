@@ -1707,7 +1707,7 @@ DESIGN_TASK_TOOLS += (
 
 
 def _test_catalog_tool(payload, repository, *, write):
-    from mcp_sdd.test_catalog import TestCatalogService
+    from mcp_sdd.verification_catalog import TestCatalogService
 
     project_id = change_id = None
     try:
