@@ -1,0 +1,21 @@
+import type { ExecutionTask, GraphState } from "@sdd-v4/domain";
+import { runPythonRefinement } from "./python-bridge.js";
+import { factoryConfiguration } from "../../../factory_software/configuration/index.js";
+import type { RefinementRuntimePort, RefinementResult } from "../../../flow_sdd/ports/refinement.js";
+
+/** Keeps the Python Copilot refinement process behind an explicit optional port. */
+export class PythonRefinementRuntime implements RefinementRuntimePort {
+  constructor(private readonly hostDatabaseUrl: () => string) {}
+
+  get available(): boolean {
+    return Boolean(this.hostDatabaseUrl() && factoryConfiguration().runtime.executionDatabaseUrl);
+  }
+
+  refineTask(state: GraphState, task: ExecutionTask): Promise<RefinementResult> {
+    const hostUrl = this.hostDatabaseUrl();
+    if (!hostUrl || !factoryConfiguration().runtime.executionDatabaseUrl) {
+      throw new Error("Python refinement runtime is not configured.");
+    }
+    return runPythonRefinement(state, task, hostUrl);
+  }
+}

@@ -1,0 +1,14 @@
+{"id":"C01","phase":"execution","domains":["backend"],"goal":"Paginar la API de ventas que consumirá Power BI","needs":["api.page"],"expected":["api-page"]}
+{"id":"C02","phase":"execution","domains":["powerbi"],"goal":"Calcular ventas acumuladas del año en DAX","needs":["dax.ytd"],"expected":["dax-ytd"]}
+{"id":"C03","phase":"execution","domains":["powerbi"],"goal":"Corregir una errata del título sin tocar el acumulado DAX","needs":[],"expected":[]}
+{"id":"C04","phase":"testing","domains":["backend"],"goal":"Probar que no hay duplicados entre páginas de la API","needs":["api.page.test"],"expected":["page-test"]}
+{"id":"C05","phase":"requirements","domains":["frontend"],"goal":"Especificar navegación por teclado de un diálogo","needs":["dialog.criteria"],"expected":["dialog-spec"]}
+{"id":"C06","phase":"planning","domains":["databricks"],"goal":"Planificar migración incremental de una tabla Delta","needs":["delta.plan"],"expected":["delta-plan"]}
+{"id":"C07","phase":"execution","domains":["databricks"],"goal":"Implementar MERGE idempotente en Delta","needs":["delta.merge"],"expected":["delta-keys","delta-merge"]}
+{"id":"C08","phase":"execution","domains":["frontend","backend"],"goal":"Implementar paginación en API y control de página en la interfaz","needs":["api.page","ui.page"],"expected":["api-page","ui-page"]}
+{"id":"C09","phase":"execution","domains":["frontend"],"goal":"Implementar control de página ya cubierto por el perfil","needs":["ui.page"],"base":["ui.page"],"expected":[]}
+{"id":"C10","phase":"execution","domains":["databricks"],"goal":"Implementar MERGE idempotente en Delta con ventana reducida","needs":["delta.merge"],"budget":499,"expected":[],"status":"unresolved"}
+{"id":"C11","phase":"execution","domains":["backend"],"goal":"Implementar paginación por cursor y por desplazamiento en la misma ruta con guías incompatibles","needs":["api.cursor","api.offset"],"expected":[],"status":"unresolved"}
+{"id":"C12","phase":"execution","domains":["backend"],"goal":"Validar entrada y normalizar errores del endpoint","needs":["api.validate","api.errors"],"expected":["api-input"]}
+{"id":"C13","phase":"execution","domains":[],"goal":"Revisar el nombre del archivo de ventas","needs":[],"expected":[]}
+{"id":"C14","phase":"execution","domains":["frontend"],"goal":"Add a page selector to the table","needs":["ui.page"],"expected":["ui-page"]}

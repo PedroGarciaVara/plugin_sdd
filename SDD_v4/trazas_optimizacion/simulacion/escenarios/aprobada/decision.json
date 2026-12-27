@@ -1,0 +1,34 @@
+{
+  "simulationOnly": true,
+  "proposalId": "proposal-demo-001",
+  "reviewer": "pedro-jose.garcia-vara@michelin.com",
+  "decision": "approved",
+  "reason": "La relación criterio-tarea-prueba está respaldada por la secuencia de fallo, corrección y reverificación; autorizar candidata y evaluación.",
+  "decidedAt": "2026-12-27T09:10:00Z",
+  "events": [
+    { "from": "pending_owner_review", "to": "approved", "actor": "user:pedro-jose.garcia-vara@michelin.com", "at": "2026-12-27T09:10:00Z" },
+    { "from": "approved", "to": "candidate_created", "actor": "host", "at": "2026-12-27T09:10:10Z" },
+    { "from": "candidate_created", "to": "validated", "actor": "host", "at": "2026-12-27T09:11:20Z" },
+    { "from": "validated", "to": "published_in_simulated_catalog", "actor": "host", "at": "2026-12-27T09:12:00Z" }
+  ],
+  "candidate": {
+    "skill": "sdd-task-planning",
+    "baseVersion": "1.4.0",
+    "candidateVersion": "1.4.1",
+    "publishedInSimulation": true,
+    "writtenToRealRegistry": false,
+    "catalogRevision": 18,
+    "priorRevisionStillResolvesTo": "1.4.0"
+  },
+  "evaluation": {
+    "kind": "simulated_deterministic_cases",
+    "base": { "passed": 2, "failed": 1 },
+    "candidate": { "passed": 3, "failed": 0 },
+    "cases": [
+      { "id": "criterion-unlinked", "expected": "BLOCKED", "base": "FAIL", "candidate": "PASS" },
+      { "id": "criterion-linked", "expected": "continue", "base": "PASS", "candidate": "PASS" },
+      { "id": "multiple-criteria-one-to-one", "expected": "all-linked", "base": "PASS", "candidate": "PASS" }
+    ]
+  },
+  "mail": { "status": "simulation_only", "sent": false }
+}

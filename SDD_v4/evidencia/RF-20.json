@@ -1,0 +1,54 @@
+{
+  "fecha": "2026-12-24",
+  "entorno": "PostgreSQL temporal, MCP-SDD, Git y formulario SQLite reales. Agentes simulados e identidad de prueba.",
+  "reproducir": "bash scripts/test-task-closure.sh --refinement",
+  "navegador": [
+    {
+      "required": true,
+      "emailValidity": true,
+      "visibleError": true,
+      "formReset": true,
+      "errors": [],
+      "chromium": "161.0.8219.4",
+      "invalid": [
+        400,
+        400
+      ],
+      "created": 201,
+      "sqliteRows": 1,
+      "restart": true,
+      "literalText": true,
+      "dbHttp": 404
+    },
+    {
+      "name": "Formulario navegador",
+      "mode": "refinement",
+      "approved": true,
+      "archivedAfterReload": true,
+      "errors": []
+    }
+  ],
+  "capturas": [
+    "RF-20-refinement-canvas.png",
+    "RF-20-refinement-langgraph.png",
+    "RF-20-form.png"
+  ],
+  "pruebas": {
+    "backend": 41,
+    "dominio": 2,
+    "python": 31,
+    "postgresql": 21,
+    "cierre": 14,
+    "playwright": 11
+  },
+  "secuencia": [
+    "API",
+    "Playwright en localhost",
+    "Espera de aprobación",
+    "Decisión del host de prueba",
+    "Reanudación",
+    "Commit y archivo",
+    "Recarga y comparación del historial en las tres vistas",
+    "Formulario y reinicio"
+  ]
+}

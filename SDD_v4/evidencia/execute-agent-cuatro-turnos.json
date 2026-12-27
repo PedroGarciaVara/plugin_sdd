@@ -1,0 +1,116 @@
+{
+  "task_id": "T-0dda3ec7",
+  "review_mode": "host regression fixture",
+  "deleted": true,
+  "reason": "review_passed",
+  "telemetry": [
+    {
+      "node": "agent",
+      "attempt": 1,
+      "duration_ms": 28541,
+      "has_diff": true,
+      "closeout_parse_ok": true,
+      "parse_error": false,
+      "turns": 2,
+      "iteration": 1,
+      "execution_tools": [
+        "view",
+        "view",
+        "bash",
+        "view",
+        "view",
+        "apply_patch",
+        "bash"
+      ],
+      "error": null,
+      "session_id": "fc5db35c-34fd-479b-96e4-224b48cd3b81"
+    },
+    {
+      "node": "agent",
+      "attempt": 1,
+      "duration_ms": 10465,
+      "has_diff": true,
+      "closeout_parse_ok": true,
+      "parse_error": false,
+      "turns": 2,
+      "iteration": 2,
+      "execution_tools": [
+        "apply_patch",
+        "bash"
+      ],
+      "error": null,
+      "session_id": "fc5db35c-34fd-479b-96e4-224b48cd3b81"
+    }
+  ],
+  "history": [
+    {
+      "attempt": 1,
+      "iteration": 1,
+      "closeout": {
+        "summary": "T-0dda3ec7: implementada la normalización; F-1 sigue sin resolverse.",
+        "completed_ok": [
+          "nombre.py usa strip() para eliminar espacios exteriores y conservar el contenido interior.",
+          "python3 -B -m unittest test_nombre pasó: 1 prueba."
+        ],
+        "weaknesses": [
+          "Falta cobertura para dos espacios interiores consecutivos."
+        ],
+        "inconsistencies": [],
+        "files_touched": [
+          "nombre.py"
+        ],
+        "tool_calls_est": 7,
+        "risks_or_unknowns": [],
+        "optimization_note": null,
+        "pending_points": [
+          {
+            "id": "F-1",
+            "category": "missing_test",
+            "description": "Añadir cobertura para dos espacios interiores consecutivos.",
+            "evidence": "test_nombre.py solo comprueba un nombre con un espacio interior."
+          }
+        ],
+        "pending_points_identified": true
+      },
+      "evidence": "git diff --stat\nnombre.py | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)\ngit status --short\nM nombre.py",
+      "gate_ok": true,
+      "amendment": null
+    },
+    {
+      "attempt": 1,
+      "iteration": 2,
+      "closeout": {
+        "summary": "T-0dda3ec7: implementada la normalización y resuelto F-1.",
+        "completed_ok": [
+          "nombre.py usa strip() para eliminar espacios exteriores y conservar el contenido interior.",
+          "test_interiores comprueba que se conservan dos espacios interiores; se mantiene test_exteriores.",
+          "python3 -B -m unittest test_nombre pasó con 2 pruebas."
+        ],
+        "weaknesses": [],
+        "inconsistencies": [],
+        "files_touched": [
+          "nombre.py",
+          "test_nombre.py"
+        ],
+        "tool_calls_est": 9,
+        "risks_or_unknowns": [],
+        "optimization_note": null,
+        "pending_points": [],
+        "pending_points_identified": false
+      },
+      "evidence": "git diff --stat\nnombre.py      | 2 +-\n test_nombre.py | 3 +++\n 2 files changed, 4 insertions(+), 1 deletion(-)\ngit status --short\nM nombre.py\n M test_nombre.py",
+      "gate_ok": true,
+      "amendment": {
+        "finding_ids": [
+          "F-1"
+        ],
+        "objective": "Añade únicamente un test_interiores en test_nombre.py. Ejecuta python3 -B -m unittest test_nombre",
+        "acceptance_criteria": [
+          "normalizar('  Ana  López  ') debe dar 'Ana  López' conservando DOS espacios internos. Conserva test_exteriores. No modifiques nombre.py."
+        ]
+      }
+    }
+  ],
+  "gate_ok": true,
+  "needs_human": false
+}

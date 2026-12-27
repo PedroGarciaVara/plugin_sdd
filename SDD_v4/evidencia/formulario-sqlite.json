@@ -1,0 +1,297 @@
+{
+  "langGraph": "pass",
+  "mcp": {
+    "status": "archived",
+    "phases": [
+      {
+        "phase": "init",
+        "status": "completed"
+      },
+      {
+        "phase": "explore",
+        "status": "completed"
+      },
+      {
+        "phase": "propose",
+        "status": "completed"
+      },
+      {
+        "phase": "spec",
+        "status": "completed"
+      },
+      {
+        "phase": "design",
+        "status": "completed"
+      },
+      {
+        "phase": "tasks",
+        "status": "completed"
+      },
+      {
+        "phase": "apply",
+        "status": "completed"
+      },
+      {
+        "phase": "verify",
+        "status": "completed"
+      },
+      {
+        "phase": "archive",
+        "status": "completed"
+      }
+    ],
+    "tasks": [
+      {
+        "id": "394f379e-0f6c-4132-a0ad-c13cb79a0053",
+        "key": "T-01-c425e29b",
+        "status": "ready"
+      }
+    ],
+    "issues": [
+      "Tarea T-01-c425e29b en estado ready"
+    ]
+  },
+  "requirementId": "req-f34dc947-d76d-45aa-9ea4-f90e3a2e9a3a",
+  "projectId": "project-730b682c-8757-42e2-860f-f4c235c2a310",
+  "status": "completed",
+  "mcpTrace": {
+    "projectId": "24a621e8-402d-441a-9740-2ce517da92b0",
+    "changeId": "7678dee3-e7a3-4063-b915-c7aa24fd0700",
+    "requirementId": "c425e29b-6f49-4d11-a784-1c9e4de60dab",
+    "specificationId": "d49cf356-6d26-44e1-9b1d-8de0f19e4987",
+    "taskPlanId": "5ecc7992-21f6-466e-84d1-18cf68a2224d",
+    "requirementStatus": "approved",
+    "requirementApprovalEventId": "7c5f1543-ac27-4678-aa66-37ce26083c21",
+    "specificationStatus": "approved",
+    "taskPlanStatus": "approved",
+    "gitCommit": "657b262b9dc7e9c226efd332cbe845a3e8615202"
+  },
+  "nodes": 20,
+  "declaredEdges": 26,
+  "traversedEdges": 19,
+  "otherEdges": [
+    "validate_runtime → terminal",
+    "validate_host → terminal",
+    "validate_requirement → terminal",
+    "verify → implement",
+    "verify → terminal",
+    "validate_release_integrity → terminal",
+    "human_approval → implement"
+  ],
+  "checkpointStats": {
+    "checkpoints": 20,
+    "writes": 114,
+    "latestCheckpointId": "1f1fe1d2-a507-6a60-8012-e8210e6e3117",
+    "latestParentCheckpointId": "1f1fe1d2-a47c-67d0-8011-3672596c9ce8"
+  },
+  "pendingNodes": [],
+  "events": [
+    {
+      "id": 1,
+      "stage": "bootstrap",
+      "at": "2026-12-22T15:23:05.142Z",
+      "kind": "node"
+    },
+    {
+      "id": 2,
+      "stage": "validate_runtime",
+      "at": "2026-12-22T15:23:05.344Z",
+      "kind": "node"
+    },
+    {
+      "id": 3,
+      "stage": "validate_host",
+      "at": "2026-12-22T15:23:05.462Z",
+      "kind": "node"
+    },
+    {
+      "id": 4,
+      "stage": "setup_worktree",
+      "at": "2026-12-22T15:23:05.557Z",
+      "kind": "node"
+    },
+    {
+      "id": 5,
+      "stage": "review_scope",
+      "at": "2026-12-22T15:23:05.656Z",
+      "kind": "node"
+    },
+    {
+      "id": 6,
+      "stage": "parse_spec",
+      "at": "2026-12-22T15:24:12.645Z",
+      "kind": "node"
+    },
+    {
+      "id": 7,
+      "stage": "validate_requirement",
+      "at": "2026-12-22T15:24:12.699Z",
+      "kind": "node"
+    },
+    {
+      "id": 8,
+      "stage": "create_task_plan",
+      "at": "2026-12-22T15:25:43.398Z",
+      "kind": "node"
+    },
+    {
+      "id": 9,
+      "stage": "prepare_validation_manifest",
+      "at": "2026-12-22T15:25:43.542Z",
+      "kind": "node"
+    },
+    {
+      "id": 10,
+      "stage": "implement",
+      "at": "2026-12-22T15:28:09.830Z",
+      "kind": "node"
+    },
+    {
+      "id": 11,
+      "stage": "capture_implementation",
+      "at": "2026-12-22T15:28:09.919Z",
+      "kind": "node"
+    },
+    {
+      "id": 12,
+      "stage": "testing",
+      "at": "2026-12-22T15:30:21.912Z",
+      "kind": "node"
+    },
+    {
+      "id": 13,
+      "stage": "capture_testing",
+      "at": "2026-12-22T15:30:21.988Z",
+      "kind": "node"
+    },
+    {
+      "id": 14,
+      "stage": "verify",
+      "at": "2026-12-22T15:30:26.384Z",
+      "kind": "node"
+    },
+    {
+      "id": 15,
+      "stage": "validate_release_integrity",
+      "at": "2026-12-22T15:30:26.556Z",
+      "kind": "node"
+    },
+    {
+      "id": 16,
+      "stage": "human_approval",
+      "at": "2026-12-22T15:34:22.488Z",
+      "kind": "approval"
+    },
+    {
+      "id": 17,
+      "stage": "commit",
+      "at": "2026-12-22T15:34:24.129Z",
+      "kind": "node"
+    },
+    {
+      "id": 18,
+      "stage": "terminal",
+      "at": "2026-12-22T15:34:24.207Z",
+      "kind": "node"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "ea4aad75-e820-4a45-b3ff-bca019555c7d",
+      "agentName": "requirements-agent",
+      "runtime": "copilot",
+      "phase": "requirements",
+      "status": "completed",
+      "taskKey": null,
+      "startedAt": "2026-12-22T15:23:05.729Z",
+      "finishedAt": "2026-12-22T15:24:12.553Z"
+    },
+    {
+      "id": "ba0a53b4-1bef-42d9-8986-a4c67bc1915a",
+      "agentName": "plan-task-agent",
+      "runtime": "copilot",
+      "phase": "planning",
+      "status": "blocked",
+      "taskKey": null,
+      "startedAt": "2026-12-22T15:24:12.790Z",
+      "finishedAt": "2026-12-22T15:24:12.837Z"
+    },
+    {
+      "id": "91e13aa0-cafa-4ecf-9fda-d23779c0179c",
+      "agentName": "plan-task-agent",
+      "runtime": "copilot",
+      "phase": "planning",
+      "status": "completed",
+      "taskKey": null,
+      "startedAt": "2026-12-22T15:24:56.060Z",
+      "finishedAt": "2026-12-22T15:25:42.152Z"
+    },
+    {
+      "id": "3db6ac4a-df3a-498b-ab4d-4e2138add33a",
+      "agentName": "execute-agent",
+      "runtime": "copilot",
+      "phase": "execution",
+      "status": "completed",
+      "taskKey": "T-01-c425e29b",
+      "startedAt": "2026-12-22T15:25:43.616Z",
+      "finishedAt": "2026-12-22T15:28:09.805Z"
+    },
+    {
+      "id": "5a0545d1-6024-4c0a-99bb-ccbc1455a891",
+      "agentName": "test-agent",
+      "runtime": "copilot",
+      "phase": "testing",
+      "status": "completed",
+      "taskKey": "T-01-c425e29b",
+      "startedAt": "2026-12-22T15:28:09.992Z",
+      "finishedAt": "2026-12-22T15:30:21.888Z"
+    }
+  ],
+  "checks": [
+    {
+      "node": "validate_runtime",
+      "code": "VALIDATE_RUNTIME_PASS",
+      "conclusion": "pass",
+      "at": "2026-12-22T15:23:05.344Z"
+    },
+    {
+      "node": "validate_host",
+      "code": "VALIDATE_HOST_PASS",
+      "conclusion": "pass",
+      "at": "2026-12-22T15:23:05.462Z"
+    },
+    {
+      "node": "validate_requirement",
+      "code": "VALIDATE_REQUIREMENT_PASS",
+      "conclusion": "pass",
+      "at": "2026-12-22T15:24:12.699Z"
+    },
+    {
+      "node": "prepare_validation_manifest",
+      "code": "PREPARE_VALIDATION_MANIFEST_PASS",
+      "conclusion": "pass",
+      "at": "2026-12-22T15:25:43.542Z"
+    },
+    {
+      "node": "verify_deterministic",
+      "code": "VERIFY_DETERMINISTIC_PASS",
+      "conclusion": "pass",
+      "at": "2026-12-22T15:30:26.384Z"
+    },
+    {
+      "node": "validate_release_integrity",
+      "code": "VALIDATE_RELEASE_INTEGRITY_PASS",
+      "conclusion": "pass",
+      "at": "2026-12-22T15:30:26.556Z"
+    },
+    {
+      "node": "commit_and_finish",
+      "code": "COMMIT_PASS",
+      "conclusion": "pass",
+      "at": "2026-12-22T15:34:24.129Z"
+    }
+  ],
+  "verification": [
+    "Python tests: ran=7, passed=7, failures=0, errors=0, skipped=0"
+  ]
+}

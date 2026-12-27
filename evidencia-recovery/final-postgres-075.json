@@ -1,0 +1,208 @@
+{
+  "scope": "Isolated PostgreSQL + installed controller 0.0.75 + host CLI + broker, simulated worker, investigator and test author",
+  "project": "scheduler-f1b6787db283464b867862dfbdacf062",
+  "change": "b44a20fc-5c74-4a09-aea9-2a9b5c730fbd",
+  "workspace": "/tmp/sdd-e2e-jm_887s4",
+  "task": "695209ee-3a09-4a77-9c28-3cc8d2d57e09",
+  "log": [
+    {
+      "action": "execution_preflight",
+      "receipts": []
+    },
+    {
+      "action": "verify_test_catalog",
+      "receipts": []
+    },
+    {
+      "action": "execution_preflight",
+      "receipts": []
+    },
+    {
+      "action": "test_preparation_status",
+      "status": "obsolete",
+      "receipts": []
+    },
+    {
+      "action": "test_preparation_reconcile",
+      "status": "prepared",
+      "receipts": []
+    },
+    {
+      "action": "test_preparation_acquire",
+      "status": "generating",
+      "receipts": []
+    },
+    {
+      "action": "test_preparation_seal",
+      "status": "prepared",
+      "receipts": []
+    },
+    {
+      "action": "test_preparation_status",
+      "status": "obsolete",
+      "receipts": []
+    },
+    {
+      "action": "test_preparation_reconcile",
+      "status": "prepared",
+      "receipts": []
+    },
+    {
+      "action": "test_preparation_acquire",
+      "status": "generating",
+      "receipts": []
+    },
+    {
+      "action": "test_preparation_seal",
+      "status": "prepared",
+      "receipts": []
+    },
+    {
+      "action": "execution_retry_pending",
+      "receipts": []
+    },
+    {
+      "action": "execution_start",
+      "status": "running",
+      "receipts": []
+    },
+    {
+      "action": "execution_acquire",
+      "status": "completed",
+      "receipts": []
+    },
+    {
+      "action": "execution_begin_final_checks",
+      "status": "completed",
+      "receipts": []
+    },
+    {
+      "action": "execution_fail_final_checks",
+      "status": "blocked",
+      "task": "695209ee-3a09-4a77-9c28-3cc8d2d57e09",
+      "receipts": [
+        [
+          "96d8df8b-4821-4cdb-8cab-d92180b5c6b3",
+          "passed"
+        ],
+        [
+          "79c7a906-ea89-498d-8c77-d7b3d833bcbd",
+          "failed"
+        ],
+        [
+          "6ff3e7f0-1cda-49d7-8fc9-674f586b3311",
+          "failed"
+        ],
+        [
+          "e984a05c-3428-481f-9a0e-ebe1cacf4058",
+          "passed"
+        ],
+        [
+          "0d911626-98a6-47ba-96a7-0a4fa50b4167",
+          "passed"
+        ],
+        [
+          "083fd2bf-3173-46f6-9570-fd771ebafb22",
+          "passed"
+        ]
+      ]
+    },
+    {
+      "action": "execution_recovery_begin",
+      "status": "investigate",
+      "task": "695209ee-3a09-4a77-9c28-3cc8d2d57e09",
+      "receipts": []
+    },
+    {
+      "action": "execution_recovery_decide",
+      "status": "regenerate",
+      "receipts": []
+    },
+    {
+      "action": "execution_preflight",
+      "receipts": []
+    },
+    {
+      "action": "verify_test_catalog",
+      "receipts": []
+    },
+    {
+      "action": "execution_preflight",
+      "receipts": []
+    },
+    {
+      "action": "test_preparation_status",
+      "status": "prepared",
+      "receipts": []
+    },
+    {
+      "action": "test_preparation_acquire",
+      "status": "generating",
+      "receipts": []
+    },
+    {
+      "action": "test_preparation_seal",
+      "status": "prepared",
+      "receipts": []
+    },
+    {
+      "action": "test_preparation_status",
+      "status": "prepared",
+      "receipts": []
+    },
+    {
+      "action": "test_preparation_acquire",
+      "status": "prepared",
+      "receipts": []
+    },
+    {
+      "action": "execution_retry_pending",
+      "receipts": []
+    },
+    {
+      "action": "execution_start",
+      "status": "running",
+      "receipts": []
+    },
+    {
+      "action": "execution_acquire",
+      "status": "completed",
+      "receipts": []
+    },
+    {
+      "action": "execution_begin_final_checks",
+      "status": "completed",
+      "receipts": []
+    },
+    {
+      "action": "execution_final_checks",
+      "status": "completed",
+      "receipts": [
+        [
+          "99119a80-8bd9-4197-993c-ac677692cda7",
+          "passed"
+        ],
+        [
+          "386cdb82-bd84-4075-bd8c-b4f0f766235d",
+          "passed"
+        ],
+        [
+          "0d5abeec-e723-4f96-b3d5-d60cc78691cb",
+          "passed"
+        ],
+        [
+          "a88def7a-196d-44bd-be8c-315c43b43fc5",
+          "passed"
+        ],
+        [
+          "647612d4-9f33-4e77-8f22-b17057cf3226",
+          "passed"
+        ],
+        [
+          "f6fbdcc6-26d2-4ae8-b161-374362970575",
+          "passed"
+        ]
+      ]
+    }
+  ]
+}

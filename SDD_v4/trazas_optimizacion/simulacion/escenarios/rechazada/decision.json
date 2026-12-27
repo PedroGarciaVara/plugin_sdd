@@ -1,0 +1,14 @@
+{
+  "simulationOnly": true,
+  "proposalId": "proposal-demo-001",
+  "reviewer": "pedro-jose.garcia-vara@michelin.com",
+  "decision": "rejected",
+  "reason": "Una sola incidencia no basta para convertir este patrón en una regla general; reunir más trazas.",
+  "decidedAt": "2026-12-27T09:10:00Z",
+  "events": [
+    { "from": "pending_owner_review", "to": "rejected", "actor": "user:pedro-jose.garcia-vara@michelin.com", "at": "2026-12-27T09:10:00Z", "reason": "insufficient_recurrence" }
+  ],
+  "candidate": null,
+  "skillMutation": { "created": false, "applied": false, "published": false },
+  "mail": { "status": "simulation_only", "sent": false }
+}

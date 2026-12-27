@@ -1,0 +1,13 @@
+{
+  "scope": "Copia temporal del test real con fallo persistente y puente simulado",
+  "revision": "31371f8c-a9ef-48a6-8468-d7a0b3486b53",
+  "sha256": "5ce516462ee3aa7c40c1439f142df9c9d792545cd7f805098b97bfe7ed3fef5f",
+  "receipts": [
+    "40754346-ab09-4d42-a60c-b5a30199c4aa",
+    "2b3a701c-5ba2-463d-9c1c-7c148e9c8073",
+    "d467249e-32b9-464a-8076-496fd0cba7fa",
+    "ccf48fce-2098-4777-af57-26e86fbb0eb7",
+    "e03a2b07-0abc-4eec-a94c-b4149d72f1fc",
+    "498d1fcc-851f-4e8d-ad7b-490fa932e6d3"
+  ]
+}

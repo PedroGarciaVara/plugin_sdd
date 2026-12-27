@@ -1,0 +1,86 @@
+{
+  "fecha": "2026-12-23",
+  "agentes": "simulados",
+  "host": "identidad de prueba",
+  "persistencia": "PostgreSQL temporal y SQLite",
+  "experimental": {
+    "api": [
+      {
+        "decision": "reject",
+        "preguntas": 1,
+        "tareas_cerradas": 0,
+        "archivos_de_cambio": 0,
+        "sesiones_ejecutor": 1
+      },
+      {
+        "decision": "approve",
+        "preguntas": 1,
+        "tareas_cerradas": 0,
+        "archivos_de_cambio": 0,
+        "sesiones_ejecutor": 3
+      }
+    ],
+    "playwright": [
+      {
+        "name": "Formulario navegador",
+        "mode": "refinement",
+        "waiting": true
+      }
+    ]
+  },
+  "habitual": {
+    "api": [
+      {
+        "name": "Formulario fallo",
+        "task": "test_failed",
+        "run": "blocked",
+        "archives": 0
+      },
+      {
+        "name": "Formulario API",
+        "counts": [
+          2,
+          4,
+          1,
+          9
+        ],
+        "duplicateAcceptance": "idempotent",
+        "modifiedHtml": 409
+      }
+    ],
+    "playwright": [
+      {
+        "name": "Formulario navegador",
+        "browser": "161.0.8219.4",
+        "done": 2,
+        "staleCommitRejected": true,
+        "archivedAfterReload": true,
+        "errors": []
+      },
+      {
+        "required": true,
+        "emailValidity": true,
+        "visibleError": true,
+        "formReset": true,
+        "errors": [],
+        "chromium": "161.0.8219.4",
+        "invalid": [
+          400,
+          400
+        ],
+        "created": 201,
+        "sqliteRows": 1,
+        "restart": true,
+        "literalText": true,
+        "dbHttp": 404
+      }
+    ]
+  },
+  "pruebas": {
+    "python": 31,
+    "postgresql": 21,
+    "backend": 37,
+    "dominio": 2,
+    "playwright_general": 11
+  }
+}

@@ -1,0 +1,102 @@
+[
+  {
+    "query": "根据刚才 release skill 的失败，把这个 skill 优化一下，最好给 diff 和验证用例",
+    "should_trigger": true,
+    "reason": "explicit optimize skill"
+  },
+  {
+    "query": "我想把这个客服流程沉淀成一个可复用 skill，顺便设计 eval",
+    "should_trigger": true,
+    "reason": "create/optimize skill"
+  },
+  {
+    "query": "这个 legal form filler 刚才多填了字段，帮我改 SKILL.md 防止下次再犯",
+    "should_trigger": true,
+    "reason": "patch target skill"
+  },
+  {
+    "query": "run a benchmark comparing the old reimbursement skill vs the new one",
+    "should_trigger": true,
+    "reason": "benchmark skill"
+  },
+  {
+    "query": "Can you optimize the description so the skill triggers only for real data-cleaning workflows?",
+    "should_trigger": true,
+    "reason": "description/trigger optimization"
+  },
+  {
+    "query": "把我刚才纠正你的那几条规则写进 onboarding-agent skill",
+    "should_trigger": true,
+    "reason": "conversation evidence to skill"
+  },
+  {
+    "query": "This medical triage skill needs safer escalation behavior and clinician review gates",
+    "should_trigger": true,
+    "reason": "harden existing skill"
+  },
+  {
+    "query": "我不确定这个 skill 是不是太泛了，帮我拆成核心 skill 和 references",
+    "should_trigger": true,
+    "reason": "refactor skill"
+  },
+  {
+    "query": "Generate should-trigger and should-not-trigger eval queries for my travel-planning skill",
+    "should_trigger": true,
+    "reason": "trigger eval"
+  },
+  {
+    "query": "Please validate whether this HR screening skill overfits one example",
+    "should_trigger": true,
+    "reason": "skill validation"
+  },
+  {
+    "query": "帮我今天发一个 release，版本号 1.2.3",
+    "should_trigger": false,
+    "reason": "perform target task, not optimize skill"
+  },
+  {
+    "query": "总结这个 PDF 的主要内容",
+    "should_trigger": false,
+    "reason": "ordinary task"
+  },
+  {
+    "query": "写一封邮件给客户解释退款政策",
+    "should_trigger": false,
+    "reason": "normal customer support drafting"
+  },
+  {
+    "query": "帮我填这个法院表格",
+    "should_trigger": false,
+    "reason": "normal legal/document task, not skill optimization"
+  },
+  {
+    "query": "这个代码有什么 bug？",
+    "should_trigger": false,
+    "reason": "code review not skill optimization"
+  },
+  {
+    "query": "根据这些指标给我做一个供应商 scorecard",
+    "should_trigger": false,
+    "reason": "domain task"
+  },
+  {
+    "query": "我想要一个适合三年级学生的数学教案",
+    "should_trigger": false,
+    "reason": "domain task"
+  },
+  {
+    "query": "帮我做文献综述",
+    "should_trigger": false,
+    "reason": "research task"
+  },
+  {
+    "query": "这个 skill 是什么？",
+    "should_trigger": true,
+    "reason": "asks about skill; likely optimize/create context"
+  },
+  {
+    "query": "你刚才做错了，把这个错误记住，下次这个 skill 不要这样做",
+    "should_trigger": true,
+    "reason": "current conversation feedback to skill"
+  }
+]

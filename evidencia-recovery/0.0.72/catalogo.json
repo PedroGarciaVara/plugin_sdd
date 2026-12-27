@@ -1,0 +1,201 @@
+{
+  "scope": "Reproducción local aislada con el ejecutor instalado, sin registrar decisiones en MCP-SDD",
+  "scopes": [
+    "REQ-INVESTIGACION-TESTS-NO-OK-2026-12-14.md",
+    "gui_smoke_20261201",
+    "plugin_sdd_v02-main/package.json",
+    "plugin_sdd_v02-main/src/runtime/approvedTaskPlans.ts",
+    "plugin_sdd_v02-main/src/runtime/approvedTests.ts",
+    "plugin_sdd_v02-main/src/runtime/computerUseReceiptValidator.ts",
+    "plugin_sdd_v02-main/src/runtime/executionScheduler.ts",
+    "plugin_sdd_v02-main/src/runtime/isolatedCheckBroker.ts",
+    "plugin_sdd_v02-main/src/runtime/preparedTestRunner.ts",
+    "plugin_sdd_v02-main/src/runtime/recoveryInvestigationController.ts",
+    "plugin_sdd_v02-main/src/runtime/recoveryInvestigator.ts",
+    "plugin_sdd_v02-main/src/runtime/recoveryPolicy.ts",
+    "plugin_sdd_v02-main/src/runtime/recoveryRetryOrchestrator.ts",
+    "plugin_sdd_v02-main/src/runtime/recoveryRevisionService.ts",
+    "plugin_sdd_v02-main/src/runtime/recoveryTypes.ts",
+    "plugin_sdd_v02-main/src/runtime/sddSessionController.ts",
+    "plugin_sdd_v02-main/src/runtime/testPreparationScheduler.ts",
+    "plugin_sdd_v02-main/src/ui/executionCommands.ts",
+    "plugin_sdd_v02-main/src/ui/hostApprovals.ts",
+    "plugin_sdd_v02-main/src/ui/requirementsCanvas.ts",
+    "plugin_sdd_v02-main/src/ui/sddRequirementsView.ts",
+    "tests/sdd/55f8a8e3-95ee-41bb-9cc9-d31a9e059c96/4",
+    "tests/sdd/89a1f4ab-a396-454c-b468-5d2f687711d3/5"
+  ],
+  "results": [
+    {
+      "task": "RECOVERY-INVESTIGATION-GUARDS",
+      "generation": 4,
+      "revision": "47befdf1-5a20-4692-9065-c263294790ec",
+      "artifact_sha256": "bab8e500fe93b0fe1f22bb42deda08e45ac838dbe6d0197854c87491f50300ef",
+      "run": "822d0059-3149-454d-a200-4ca1a4bb1e91",
+      "snapshot": "e7d89207e8a98ea0d858b2c10de35b16fe4dbd0b475c5f589e9c56d6ca764024",
+      "outcome": "passed"
+    },
+    {
+      "task": "RECOVERY-INVESTIGATION-GUARDS",
+      "generation": 4,
+      "revision": "b8f24bf5-f123-4e7b-91bb-7a56218e1627",
+      "artifact_sha256": "c4f76e4d9b2b57beffe81c155e6883f99546a2d3843c71b2b3d27150155ba88e",
+      "run": "a96558b3-b209-40f5-a422-c72c3784f7c1",
+      "snapshot": "e7d89207e8a98ea0d858b2c10de35b16fe4dbd0b475c5f589e9c56d6ca764024",
+      "outcome": "passed"
+    },
+    {
+      "task": "RECOVERY-INVESTIGATION-GUARDS",
+      "generation": 4,
+      "revision": "e8220bfc-d029-4cb0-b32d-242e40e6c3e4",
+      "artifact_sha256": "0bf98c4038bec7b8f7e68161f234d615d7e31598ea3fb12ca41b582839178803",
+      "run": "8a6b614c-f288-4e32-a2e1-e8e1e75d397a",
+      "snapshot": "e7d89207e8a98ea0d858b2c10de35b16fe4dbd0b475c5f589e9c56d6ca764024",
+      "outcome": "passed"
+    },
+    {
+      "task": "RECOVERY-INVESTIGATION-GUARDS",
+      "generation": 4,
+      "revision": "ccb239cf-75d4-4836-b4cd-e38809c6f58e",
+      "artifact_sha256": "23e155a289c59720ef5ec67741e73f5bfcfec1eea4b4a0d7e117730ae6201ce0",
+      "run": "f6fd5f73-687c-4254-a4ce-d731b38c5c1d",
+      "snapshot": "e7d89207e8a98ea0d858b2c10de35b16fe4dbd0b475c5f589e9c56d6ca764024",
+      "outcome": "passed"
+    },
+    {
+      "task": "RECOVERY-INVESTIGATION-GUARDS",
+      "generation": 4,
+      "revision": "aba62781-edbf-448f-b330-a57c37833035",
+      "artifact_sha256": "41feed987aacb2b441154b1138848299a845e8aee14ec684b300f96604c2803e",
+      "run": "53b4a9c4-b319-49ab-ad9a-bf2500fecebb",
+      "snapshot": "e7d89207e8a98ea0d858b2c10de35b16fe4dbd0b475c5f589e9c56d6ca764024",
+      "outcome": "passed"
+    },
+    {
+      "task": "RECOVERY-INVESTIGATION-GUARDS",
+      "generation": 4,
+      "revision": "1701e2bc-29bc-4ba6-806d-d1beaa47aad9",
+      "artifact_sha256": "48e6e584fcbd084c3d86fecef0a2c0247dc0a63ac98ba99e07400d797abe25fb",
+      "run": "34c169c9-bd31-415e-8f88-d9ff5a414522",
+      "snapshot": "e7d89207e8a98ea0d858b2c10de35b16fe4dbd0b475c5f589e9c56d6ca764024",
+      "outcome": "passed"
+    },
+    {
+      "task": "RECOVERY-REVISION-RETRY-CLOSURE",
+      "generation": 5,
+      "revision": "6203fb94-bf9b-406c-a32c-4df4bff832b5",
+      "artifact_sha256": "af48d90f748d60a42335a4f70b8d012edfda3f579fed5489c25a66abec733437",
+      "run": "4531fe1d-4071-43b7-99e3-3ca25ab70733",
+      "snapshot": "e7d89207e8a98ea0d858b2c10de35b16fe4dbd0b475c5f589e9c56d6ca764024",
+      "outcome": "passed"
+    },
+    {
+      "task": "RECOVERY-REVISION-RETRY-CLOSURE",
+      "generation": 5,
+      "revision": "eb3188af-007b-4d1f-beeb-db0b61fc13fe",
+      "artifact_sha256": "0a79a20cbdd611951b65fc44ac40542c918ecf506b957689e09872b726bdf99d",
+      "run": "d1a49941-72a7-4070-bca0-964bb521d1a3",
+      "snapshot": "e7d89207e8a98ea0d858b2c10de35b16fe4dbd0b475c5f589e9c56d6ca764024",
+      "outcome": "passed"
+    },
+    {
+      "task": "RECOVERY-REVISION-RETRY-CLOSURE",
+      "generation": 5,
+      "revision": "a282970f-0ef0-4013-8ff0-4bd88d53afc8",
+      "artifact_sha256": "cde083dad486a3039b63dd9ab54e097b9c5bf664412e0b4d5b6824807c276a00",
+      "run": "dc6854da-133e-43e5-8ad0-a2e37ea366ca",
+      "snapshot": "e7d89207e8a98ea0d858b2c10de35b16fe4dbd0b475c5f589e9c56d6ca764024",
+      "outcome": "passed"
+    },
+    {
+      "task": "RECOVERY-REVISION-RETRY-CLOSURE",
+      "generation": 5,
+      "revision": "e116e804-d0c1-4017-a796-855cc3c298cb",
+      "artifact_sha256": "28469b009a1ba679156ae864555f5d277366c50ca4649297da4ea0b107f4eb8f",
+      "run": "c22c6eb6-f28d-4874-997a-1d7e22a8a56d",
+      "snapshot": "e7d89207e8a98ea0d858b2c10de35b16fe4dbd0b475c5f589e9c56d6ca764024",
+      "outcome": "passed"
+    },
+    {
+      "task": "RECOVERY-REVISION-RETRY-CLOSURE",
+      "generation": 5,
+      "revision": "5b8f1383-a7d8-415c-aa46-b06936470b7d",
+      "artifact_sha256": "8c1832f253006b198dd6b3487ca78ee015a014043336794cdf5d9e47946a3099",
+      "run": "058e7e51-06ad-4d77-b7e4-546a5fdd9716",
+      "snapshot": "e7d89207e8a98ea0d858b2c10de35b16fe4dbd0b475c5f589e9c56d6ca764024",
+      "outcome": "passed"
+    },
+    {
+      "task": "RECOVERY-REVISION-RETRY-CLOSURE",
+      "generation": 5,
+      "revision": "31371f8c-a9ef-48a6-8468-d7a0b3486b53",
+      "artifact_sha256": "07ebfa9e652fbe3c220574c4fa74631cdd999682ca2f90a4dd79f1b74d019812",
+      "run": "25d2e264-9c8a-4015-a15b-2de7e42f9fa8",
+      "snapshot": "e7d89207e8a98ea0d858b2c10de35b16fe4dbd0b475c5f589e9c56d6ca764024",
+      "outcome": "passed"
+    },
+    {
+      "task": "RECOVERY-REVISION-RETRY-CLOSURE",
+      "generation": 5,
+      "revision": "fd885eec-7769-4d98-a7ac-94fc59590d2b",
+      "artifact_sha256": "5b35d00052f1694d1a8b774b2622d1dc02c83c4df0e8dce6656cfebb8e6053da",
+      "run": "a1547211-a26f-4396-aa8d-a7d59ea42a1e",
+      "snapshot": "e7d89207e8a98ea0d858b2c10de35b16fe4dbd0b475c5f589e9c56d6ca764024",
+      "outcome": "passed"
+    },
+    {
+      "task": "RECOVERY-REVISION-RETRY-CLOSURE",
+      "generation": 5,
+      "revision": "6a12d99e-0a76-46cf-81fe-6857fc5ae7ea",
+      "artifact_sha256": "29f8bf20e58b13c1f50739d3cf0a4598823d4607d9e2c127b7d466494bf86d8b",
+      "run": "ff0b4adb-ceaf-45a5-9862-945a15e350ed",
+      "snapshot": "e7d89207e8a98ea0d858b2c10de35b16fe4dbd0b475c5f589e9c56d6ca764024",
+      "outcome": "passed"
+    },
+    {
+      "task": "RECOVERY-REVISION-RETRY-CLOSURE",
+      "generation": 5,
+      "revision": "b1897742-b96b-4a3a-9020-988203fb431d",
+      "artifact_sha256": "7f59879338ccea7faddc6f05acc5cee9fea93486aad6918fcc27e828a37980af",
+      "run": "18b11024-54b8-43cb-8325-0096921685e9",
+      "snapshot": "e7d89207e8a98ea0d858b2c10de35b16fe4dbd0b475c5f589e9c56d6ca764024",
+      "outcome": "passed"
+    },
+    {
+      "task": "RECOVERY-REVISION-RETRY-CLOSURE",
+      "generation": 5,
+      "revision": "f64a40b1-2a26-480c-9323-e9c72677dcc6",
+      "artifact_sha256": "76b919ad147f2cbf27b87453c3dc78f4a15e0b8957447a6ef832aee2c757c16a",
+      "run": "3bd084be-47db-43d0-ac3a-0c1e235b1086",
+      "snapshot": "e7d89207e8a98ea0d858b2c10de35b16fe4dbd0b475c5f589e9c56d6ca764024",
+      "outcome": "passed"
+    },
+    {
+      "task": "RECOVERY-REVISION-RETRY-CLOSURE",
+      "generation": 5,
+      "revision": "67d0d550-94a4-4b87-b1d5-c706d0b360e7",
+      "artifact_sha256": "d192bc507a9c85edff19c3fb8529a1cb53c4701d36eed7dcf65a14d93394a515",
+      "run": "0bcd712f-d762-4aa1-88bf-5ad48f7a6f6c",
+      "snapshot": "e7d89207e8a98ea0d858b2c10de35b16fe4dbd0b475c5f589e9c56d6ca764024",
+      "outcome": "passed"
+    },
+    {
+      "task": "RECOVERY-REVISION-RETRY-CLOSURE",
+      "generation": 5,
+      "revision": "86c557e4-41a8-4981-93d4-2eeb79f7145e",
+      "artifact_sha256": "900cd5206dd2936cccad7962169fb71ce4e675e6db903f8bbbaf166c945cb2a2",
+      "run": "25c0aa03-1592-4bc5-bae5-457ead320a80",
+      "snapshot": "e7d89207e8a98ea0d858b2c10de35b16fe4dbd0b475c5f589e9c56d6ca764024",
+      "outcome": "passed"
+    },
+    {
+      "task": "RECOVERY-REVISION-RETRY-CLOSURE",
+      "generation": 5,
+      "revision": "5fefc793-a522-49cb-a700-8af47e80f597",
+      "artifact_sha256": "17d77c707f9354f163b5f0e6698d78ce3dc66369b970a149bd99e9897b7920b4",
+      "run": "91e47d7c-8547-4cf9-b9e8-d1e922b8f2aa",
+      "snapshot": "e7d89207e8a98ea0d858b2c10de35b16fe4dbd0b475c5f589e9c56d6ca764024",
+      "outcome": "passed"
+    }
+  ]
+}

@@ -1,0 +1,237 @@
+{
+  "scope": "Isolated PostgreSQL + installed controller 0.0.73 + host CLI + broker, simulated worker, investigator and test author",
+  "project": "scheduler-0a358f4a27fa4089bd453404bac66e43",
+  "change": "85824dbe-9c8f-46ea-8af8-747485d65dfa",
+  "workspace": "/tmp/sdd-e2e-bngwwo4a",
+  "task": "46da50cb-ce8d-47e6-ab0d-96ca2da72e97",
+  "log": [
+    {
+      "action": "execution_preflight",
+      "receipts": []
+    },
+    {
+      "action": "verify_test_catalog",
+      "receipts": []
+    },
+    {
+      "action": "execution_preflight",
+      "receipts": []
+    },
+    {
+      "action": "test_preparation_acquire",
+      "status": "prepared",
+      "receipts": []
+    },
+    {
+      "action": "test_preparation_acquire",
+      "status": "prepared",
+      "receipts": []
+    },
+    {
+      "action": "execution_start",
+      "status": "running",
+      "receipts": []
+    },
+    {
+      "action": "execution_acquire",
+      "status": "running",
+      "task": "46da50cb-ce8d-47e6-ab0d-96ca2da72e97",
+      "receipts": []
+    },
+    {
+      "action": "execution_submitted",
+      "status": "running",
+      "task": "46da50cb-ce8d-47e6-ab0d-96ca2da72e97",
+      "receipts": []
+    },
+    {
+      "action": "execution_stop",
+      "status": "blocked",
+      "receipts": [
+        [
+          "d1b1d1e9-86ed-47b2-9ab9-82a3499ccb96",
+          "failed"
+        ],
+        [
+          "5ee6dc69-969f-43e0-a508-e08891a8f3e7",
+          "failed"
+        ]
+      ]
+    },
+    {
+      "action": "execution_recovery_begin",
+      "status": "investigate",
+      "task": "46da50cb-ce8d-47e6-ab0d-96ca2da72e97",
+      "receipts": []
+    },
+    {
+      "action": "execution_recovery_decide",
+      "status": "regenerate",
+      "receipts": []
+    },
+    {
+      "action": "execution_preflight",
+      "receipts": []
+    },
+    {
+      "action": "verify_test_catalog",
+      "receipts": []
+    },
+    {
+      "action": "execution_preflight",
+      "receipts": []
+    },
+    {
+      "action": "test_preparation_acquire",
+      "status": "generating",
+      "receipts": []
+    },
+    {
+      "action": "test_preparation_block",
+      "status": "blocked",
+      "receipts": []
+    },
+    {
+      "action": "test_preparation_acquire",
+      "status": "prepared",
+      "receipts": []
+    },
+    {
+      "action": "test_preparation_acquire",
+      "status": "generating",
+      "receipts": []
+    },
+    {
+      "action": "test_preparation_seal",
+      "status": "prepared",
+      "receipts": []
+    },
+    {
+      "action": "execution_recovery_refresh",
+      "status": "revalidate",
+      "receipts": [
+        [
+          "f896c331-4b81-418c-a2f6-e4f04b5b773d",
+          "passed"
+        ],
+        [
+          "377607ab-1430-4f75-8cde-760471d43f41",
+          "passed"
+        ],
+        [
+          "ab6fc339-e43f-48da-b593-abb783098d2c",
+          "passed"
+        ],
+        [
+          "266cb8dc-b41b-4dc0-ace8-7e8396ea2ed9",
+          "passed"
+        ]
+      ]
+    },
+    {
+      "action": "execution_start",
+      "status": "running",
+      "receipts": []
+    },
+    {
+      "action": "execution_acquire",
+      "status": "running",
+      "task": "46da50cb-ce8d-47e6-ab0d-96ca2da72e97",
+      "receipts": []
+    },
+    {
+      "action": "execution_submitted",
+      "status": "running",
+      "task": "46da50cb-ce8d-47e6-ab0d-96ca2da72e97",
+      "receipts": []
+    },
+    {
+      "action": "execution_finish",
+      "status": "running",
+      "receipts": [
+        [
+          "467a2a03-ebfc-4a64-a2cb-123187cc558d",
+          "passed"
+        ],
+        [
+          "739e1b5e-547f-4c48-b677-6e9e5cc9b708",
+          "passed"
+        ],
+        [
+          "49db17b5-3c38-4727-a65a-6f76e2ada2c8",
+          "passed"
+        ],
+        [
+          "39a6a9ce-17a9-4f19-9d3b-06761ab1ecd1",
+          "passed"
+        ]
+      ]
+    },
+    {
+      "action": "execution_acquire",
+      "status": "running",
+      "task": "f33e2b18-cf36-45ed-8cad-ea751156875a",
+      "receipts": []
+    },
+    {
+      "action": "execution_submitted",
+      "status": "running",
+      "task": "f33e2b18-cf36-45ed-8cad-ea751156875a",
+      "receipts": []
+    },
+    {
+      "action": "execution_finish",
+      "status": "running",
+      "receipts": [
+        [
+          "1808d358-1f79-436f-b848-920863297e87",
+          "passed"
+        ],
+        [
+          "018a0d4a-31ad-4d1d-aedc-1618423601f7",
+          "passed"
+        ]
+      ]
+    },
+    {
+      "action": "execution_acquire",
+      "status": "completed",
+      "receipts": []
+    },
+    {
+      "action": "execution_begin_final_checks",
+      "status": "completed",
+      "receipts": []
+    },
+    {
+      "action": "execution_final_checks",
+      "status": "completed",
+      "receipts": [
+        [
+          "8d7478ea-ba37-493e-8037-0bf892669e65",
+          "passed"
+        ],
+        [
+          "ce8c6cf3-5047-4a63-9f04-70433c342897",
+          "passed"
+        ],
+        [
+          "c7b41b78-bd10-42ab-a880-565f54227a63",
+          "passed"
+        ],
+        [
+          "7fbb4b0b-5250-45ad-9bce-caf28dee7f99",
+          "passed"
+        ],
+        [
+          "46a37563-df70-4cab-893e-fd525d89f2ce",
+          "passed"
+        ],
+        [
+          "2bf48714-a62f-42ca-8407-1f673f76c739",
+          "passed"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "fecha": "2026-12-24",
+  "entorno": "PostgreSQL temporal, MCP-SDD, Git y formulario SQLite reales. Agentes simulados e identidad de prueba.",
+  "reproducir": "bash scripts/test-task-closure.sh --refinement",
+  "vistas": [
+    "Flujo SDD",
+    "Canvas Req → Test",
+    "LangGraph Studio"
+  ],
+  "historial_tras_recargar": [
+    {
+      "taskKey": "T-01-c34b0873",
+      "taskTitle": "API Python y base SQLite [app.py]",
+      "status": "passed",
+      "reason": "review_passed",
+      "steps": [
+        {
+          "attempt": 1,
+          "iteration": 1,
+          "session": "8f1a6ff2-efe1-4053-a949-d7def9a8f9c8",
+          "turns": 2,
+          "duration": 9,
+          "parsed": true,
+          "gate": true,
+          "summary": "Implementación completada",
+          "version": 2,
+          "revision": 1,
+          "findings": [
+            "F-7 · No hay política de duplicados"
+          ],
+          "decision": "approve",
+          "question": "b240058d-ec96-455c-b1cc-fd5eb3841171",
+          "addition": "Dos altas iguales reciben identificadores distintos."
+        },
+        {
+          "attempt": 1,
+          "iteration": 2,
+          "session": "4d6a8672-90e4-43ea-b372-a189f7bc4b54",
+          "turns": 2,
+          "duration": 10,
+          "parsed": true,
+          "gate": true,
+          "summary": "Implementación completada",
+          "version": 4,
+          "revision": 2,
+          "findings": [],
+          "decision": "",
+          "question": "",
+          "addition": ""
+        }
+      ]
+    },
+    {
+      "taskKey": "T-02-c34b0873",
+      "taskTitle": "Formulario de altas [index.html]",
+      "status": "passed",
+      "reason": "review_passed",
+      "steps": [
+        {
+          "attempt": 1,
+          "iteration": 1,
+          "session": "58b0780e-51be-4cd0-ac0f-decff1bd1863",
+          "turns": 2,
+          "duration": 10,
+          "parsed": true,
+          "gate": true,
+          "summary": "Implementación completada",
+          "version": 4,
+          "revision": 1,
+          "findings": [],
+          "decision": "",
+          "question": "",
+          "addition": ""
+        }
+      ]
+    }
+  ],
+  "capturas": [
+    "RF-20-refinement-canvas.png",
+    "RF-20-refinement-langgraph.png"
+  ]
+}

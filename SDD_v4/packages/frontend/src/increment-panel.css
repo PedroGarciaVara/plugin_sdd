@@ -1,0 +1,188 @@
+.increment-panel {
+  margin-top: 18px;
+  border: 1px solid #293443;
+  border-radius: 14px;
+  background: #0d131edc;
+  overflow: hidden;
+}
+
+.increment-panel > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  cursor: pointer;
+  color: #dce5f2;
+  font-weight: 700;
+  list-style-position: inside;
+}
+
+.increment-counters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+  color: #91a0b6;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.increment-counters > span {
+  border: 1px solid #354054;
+  border-radius: 999px;
+  padding: 5px 8px;
+  background: #111722;
+}
+
+.increment-panel-body {
+  border-top: 1px solid #293443;
+  padding: 14px;
+}
+
+.increment-error {
+  margin-bottom: 10px;
+  border: 1px solid #8f3d4a;
+  border-radius: 9px;
+  padding: 9px 11px;
+  color: #ffb2b2;
+  background: #30151a;
+  font-size: 12px;
+}
+
+.increment-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.increment-actions button {
+  padding: 8px 10px;
+  font-size: 12px;
+}
+
+.increment-form {
+  display: grid;
+  gap: 9px;
+  margin: 10px 0;
+  border: 1px solid #303b4c;
+  border-radius: 10px;
+  padding: 12px;
+  background: #101722;
+}
+
+.increment-form label {
+  display: grid;
+  gap: 5px;
+  color: #aeb9ca;
+  font-size: 11px;
+}
+
+.increment-form textarea {
+  min-height: 72px;
+}
+
+.increment-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.increment-item {
+  border: 1px solid #303b4c;
+  border-radius: 10px;
+  padding: 12px;
+  background: #101722;
+}
+
+.increment-item-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.increment-item-header > button {
+  padding: 7px 9px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.increment-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+  color: #8794a8;
+  font-size: 10px;
+}
+
+.increment-status {
+  border: 1px solid #354054;
+  border-radius: 999px;
+  padding: 2px 7px;
+  color: #b9c5d7;
+  background: #151b27;
+}
+
+.increment-status.published {
+  color: #72e2b7;
+  border-color: #2c7e67;
+}
+
+.increment-status.dismissed {
+  color: #ff9e9e;
+  border-color: #8f3d4a;
+}
+
+.increment-text,
+.increment-criteria {
+  margin: 9px 0 0;
+  color: #aebbd0;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.increment-criteria {
+  color: #98a8bf;
+}
+
+.increment-history {
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+  border-top: 1px solid #293443;
+  padding-top: 10px;
+}
+
+.increment-history > div {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 10px;
+  border-radius: 8px;
+  padding: 8px;
+  background: #0b111a;
+  font-size: 11px;
+}
+
+.increment-history > div span {
+  color: #8794a8;
+  text-align: right;
+}
+
+.increment-history > div p {
+  grid-column: 1 / -1;
+  margin: 2px 0 0;
+  color: #b0bdd1;
+}
+
+.increment-muted {
+  color: #8794a8;
+  font-size: 12px;
+}

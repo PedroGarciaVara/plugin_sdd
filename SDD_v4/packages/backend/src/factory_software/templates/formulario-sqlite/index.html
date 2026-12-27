@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registros</title>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Registros</h1>
+    <form id="registro-form">
+      <label for="nombre">Nombre</label>
+      <input id="nombre" name="nombre" required>
+      <label for="email">Correo electronico</label>
+      <input id="email" name="email" type="email" required>
+      <button type="submit">Guardar</button>
+    </form>
+    <p id="error" role="alert"></p>
+    <h2>Lista de registros</h2>
+    <ul id="registros"></ul>
+  </main>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "executor": "computer_use",
+  "run_id": "509c28fd-c25d-442e-8151-eb20209e9c2d",
+  "timestamp": "2026-12-15T17:42:49.151Z",
+  "result": "passed",
+  "scope": "Canvas HTML, isolated X11 native mouse, simulated VS Code bridge",
+  "messages": [
+    {
+      "type": "recover_task",
+      "task_id": "task-1",
+      "expected_version": 7
+    }
+  ],
+  "artifacts": [
+    {
+      "artifact_path": "/home/pedro/proyectos visual studio code/plugin_sdd/evidencia-recovery/0.0.72/canvas-native.png",
+      "artifact_sha256": "7a202da5627f3a3e161071f283a5b14ef47612048e703fa6508235980272cd7c"
+    }
+  ]
+}

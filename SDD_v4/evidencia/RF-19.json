@@ -1,0 +1,67 @@
+{
+  "fecha": "2026-12-24",
+  "entorno": "PostgreSQL temporal, MCP-SDD, Git y formulario SQLite reales. Agentes simulados e identidad de prueba.",
+  "reproducir": "bash scripts/test-task-closure.sh --refinement",
+  "api": [
+    {
+      "name": "RF19 escalate",
+      "decision": "escalate",
+      "counts": [
+        0,
+        0
+      ],
+      "sessions": 2,
+      "reason": "gate_failed"
+    },
+    {
+      "name": "RF16 reject",
+      "decision": "reject",
+      "counts": [
+        1,
+        0,
+        0
+      ],
+      "sessions": 1
+    },
+    {
+      "versions": [
+        2,
+        4
+      ],
+      "revisions": [
+        1,
+        2
+      ]
+    },
+    {
+      "name": "RF16 retry",
+      "decision": "approve",
+      "counts": [
+        1,
+        0,
+        0
+      ],
+      "sessions": 3
+    },
+    {
+      "guards": [
+        "pending",
+        "tree",
+        "finding",
+        "staleTest"
+      ],
+      "receipts": [
+        6,
+        3,
+        3
+      ],
+      "archived": true
+    }
+  ],
+  "controles": [
+    "Reintento tras pérdida de respuesta sin repetir ejecución",
+    "Rechazo de alcance",
+    "Dos intentos fallidos y escalado sin cierre",
+    "Archivo idempotente y seis recibos verificados"
+  ]
+}

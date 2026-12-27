@@ -1,0 +1,653 @@
+{
+  "scope": "Isolated PostgreSQL + installed controller 0.0.70 + host CLI + broker, simulated worker and investigator",
+  "project": "scheduler-60f9c02e22324b4387df772977a9db83",
+  "change": "038d9efc-066e-421d-97bf-fa6a3af95fb9",
+  "workspace": "/tmp/sdd-e2e-60_gmzr1",
+  "task": "aa332681-c0cf-4f18-ad3c-627a78d52618",
+  "log": [
+    {
+      "action": "execution_preflight",
+      "receipts": []
+    },
+    {
+      "action": "verify_test_catalog",
+      "receipts": []
+    },
+    {
+      "action": "execution_preflight",
+      "receipts": []
+    },
+    {
+      "action": "test_preparation_acquire",
+      "status": "prepared",
+      "receipts": []
+    },
+    {
+      "action": "test_preparation_acquire",
+      "status": "prepared",
+      "receipts": []
+    },
+    {
+      "action": "execution_start",
+      "status": "running",
+      "receipts": []
+    },
+    {
+      "action": "execution_acquire",
+      "status": "running",
+      "task": "aa332681-c0cf-4f18-ad3c-627a78d52618",
+      "receipts": []
+    },
+    {
+      "action": "execution_submitted",
+      "status": "running",
+      "task": "aa332681-c0cf-4f18-ad3c-627a78d52618",
+      "receipts": []
+    },
+    {
+      "action": "execution_stop",
+      "status": "blocked",
+      "receipts": [
+        [
+          "f8f9d525-8f35-413f-9329-7eb5da7efbb2",
+          "failed"
+        ]
+      ]
+    },
+    {
+      "action": "execution_recovery_begin",
+      "status": "investigate",
+      "task": "aa332681-c0cf-4f18-ad3c-627a78d52618",
+      "receipts": []
+    },
+    {
+      "action": "execution_recovery_decide",
+      "status": "approved",
+      "revision": 5,
+      "receipts": []
+    },
+    {
+      "action": "execution_acquire",
+      "status": "running",
+      "task": "aa332681-c0cf-4f18-ad3c-627a78d52618",
+      "attempt": 1,
+      "receipts": []
+    },
+    {
+      "action": "execution_submitted",
+      "status": "running",
+      "task": "aa332681-c0cf-4f18-ad3c-627a78d52618",
+      "receipts": []
+    },
+    {
+      "action": "execution_stop",
+      "status": "blocked",
+      "receipts": [
+        [
+          "12ab47cc-cedf-4744-bb0f-11c84ad802ec",
+          "failed"
+        ]
+      ]
+    },
+    {
+      "action": "execution_recovery_begin",
+      "status": "investigate",
+      "task": "aa332681-c0cf-4f18-ad3c-627a78d52618",
+      "receipts": []
+    },
+    {
+      "action": "execution_recovery_decide",
+      "status": "approved",
+      "revision": 9,
+      "receipts": []
+    },
+    {
+      "action": "execution_acquire",
+      "status": "running",
+      "task": "aa332681-c0cf-4f18-ad3c-627a78d52618",
+      "attempt": 2,
+      "receipts": []
+    },
+    {
+      "action": "execution_submitted",
+      "status": "running",
+      "task": "aa332681-c0cf-4f18-ad3c-627a78d52618",
+      "receipts": []
+    },
+    {
+      "action": "execution_stop",
+      "status": "blocked",
+      "receipts": [
+        [
+          "5e806153-59f2-47b3-9d78-25a4ece2ec26",
+          "failed"
+        ]
+      ]
+    },
+    {
+      "action": "execution_recovery_begin",
+      "status": "investigate",
+      "task": "aa332681-c0cf-4f18-ad3c-627a78d52618",
+      "receipts": []
+    },
+    {
+      "action": "execution_recovery_decide",
+      "status": "approved",
+      "revision": 13,
+      "receipts": []
+    },
+    {
+      "action": "execution_acquire",
+      "status": "running",
+      "task": "aa332681-c0cf-4f18-ad3c-627a78d52618",
+      "attempt": 3,
+      "receipts": []
+    },
+    {
+      "action": "execution_submitted",
+      "status": "running",
+      "task": "aa332681-c0cf-4f18-ad3c-627a78d52618",
+      "receipts": []
+    },
+    {
+      "action": "execution_stop",
+      "status": "blocked",
+      "receipts": [
+        [
+          "74174dcd-858c-458f-88e7-a9f5d4bc78d1",
+          "failed"
+        ]
+      ]
+    },
+    {
+      "action": "execution_recovery_begin",
+      "status": "investigate",
+      "task": "aa332681-c0cf-4f18-ad3c-627a78d52618",
+      "receipts": []
+    },
+    {
+      "action": "execution_recovery_decide",
+      "status": "approved",
+      "revision": 17,
+      "receipts": []
+    },
+    {
+      "action": "execution_acquire",
+      "status": "running",
+      "task": "aa332681-c0cf-4f18-ad3c-627a78d52618",
+      "attempt": 4,
+      "receipts": []
+    },
+    {
+      "action": "execution_submitted",
+      "status": "running",
+      "task": "aa332681-c0cf-4f18-ad3c-627a78d52618",
+      "receipts": []
+    },
+    {
+      "action": "execution_stop",
+      "status": "blocked",
+      "receipts": [
+        [
+          "702a00e1-88a2-4c1c-be46-3486fe86c2a8",
+          "failed"
+        ]
+      ]
+    },
+    {
+      "action": "execution_recovery_begin",
+      "status": "investigate",
+      "task": "aa332681-c0cf-4f18-ad3c-627a78d52618",
+      "receipts": []
+    },
+    {
+      "action": "execution_recovery_decide",
+      "status": "approved",
+      "revision": 21,
+      "receipts": []
+    },
+    {
+      "action": "execution_acquire",
+      "status": "running",
+      "task": "aa332681-c0cf-4f18-ad3c-627a78d52618",
+      "attempt": 5,
+      "receipts": []
+    },
+    {
+      "action": "execution_submitted",
+      "status": "running",
+      "task": "aa332681-c0cf-4f18-ad3c-627a78d52618",
+      "receipts": []
+    },
+    {
+      "action": "execution_finish",
+      "status": "running",
+      "receipts": [
+        [
+          "49b78542-a1e5-466d-a45b-245caa534639",
+          "passed"
+        ],
+        [
+          "8c044946-0193-4905-89db-73a62160afe7",
+          "passed"
+        ]
+      ]
+    },
+    {
+      "action": "execution_acquire",
+      "status": "running",
+      "task": "833200dc-62a4-4cdf-8dfb-9616ec1a479d",
+      "receipts": []
+    },
+    {
+      "action": "execution_submitted",
+      "status": "running",
+      "task": "833200dc-62a4-4cdf-8dfb-9616ec1a479d",
+      "receipts": []
+    },
+    {
+      "action": "execution_finish",
+      "status": "running",
+      "receipts": [
+        [
+          "f2f5e645-e0d4-4ec2-af7b-dde8ec47edb4",
+          "passed"
+        ],
+        [
+          "7c65135c-ec7b-4170-8d22-e080dffb78e0",
+          "passed"
+        ]
+      ]
+    },
+    {
+      "action": "execution_acquire",
+      "status": "completed",
+      "receipts": []
+    },
+    {
+      "action": "execution_begin_final_checks",
+      "status": "completed",
+      "receipts": []
+    },
+    {
+      "action": "execution_final_checks",
+      "status": "completed",
+      "receipts": [
+        [
+          "426704d4-7851-4bf4-a62b-ecd6e9207551",
+          "passed"
+        ],
+        [
+          "e6846a9e-e9e6-41f9-b859-da3bde4b4966",
+          "passed"
+        ],
+        [
+          "49e11599-7c78-4e95-8193-fa20f44cb709",
+          "passed"
+        ],
+        [
+          "fa156cdb-2231-4cf5-a8bb-7fe1ef3c0de2",
+          "passed"
+        ]
+      ]
+    }
+  ],
+  "run_id": "9b09e6dc-9a61-4a51-b1d6-3058d1986a29",
+  "verified_host_receipts": [
+    {
+      "id": "f8f9d525-8f35-413f-9329-7eb5da7efbb2",
+      "digest": "c25acc4ae07d0dbee3514e1bae13be598f5cc4302ff0e22f607fdd4e93ecab2d",
+      "outcome": "failed",
+      "check": "acceptance"
+    },
+    {
+      "id": "12ab47cc-cedf-4744-bb0f-11c84ad802ec",
+      "digest": "821e76e089fa0a1889a515a90c9a4b11cfdd7d867c924a8a0246bf59fcb440c9",
+      "outcome": "failed",
+      "check": "acceptance"
+    },
+    {
+      "id": "5e806153-59f2-47b3-9d78-25a4ece2ec26",
+      "digest": "14fed092e08e59972cf6afb844941ecfb77dcf8084ba33170caf180be9a8ad0f",
+      "outcome": "failed",
+      "check": "acceptance"
+    },
+    {
+      "id": "74174dcd-858c-458f-88e7-a9f5d4bc78d1",
+      "digest": "b808fc990a14602c0b980ff60b01e72762ef26816d9210bf91ac26b05cba6cda",
+      "outcome": "failed",
+      "check": "acceptance"
+    },
+    {
+      "id": "702a00e1-88a2-4c1c-be46-3486fe86c2a8",
+      "digest": "53692e57a92cedf5b4fe0fc06a1f292bf702382aeb62d098ed5542f682d0e7ce",
+      "outcome": "failed",
+      "check": "acceptance"
+    },
+    {
+      "id": "49b78542-a1e5-466d-a45b-245caa534639",
+      "digest": "044402cc98d55c0eb5b11cc9250bcb93a2190bf06a2712a3a389071f4db3a016",
+      "outcome": "passed",
+      "check": "acceptance"
+    },
+    {
+      "id": "8c044946-0193-4905-89db-73a62160afe7",
+      "digest": "31a81104a3f7fe1cb10c1592eab9cc0c411ef7e8059211fa771901dbb42e8d9a",
+      "outcome": "passed",
+      "check": "test_93616dd1eaaf4d5da737241e9dea3e96"
+    },
+    {
+      "id": "f2f5e645-e0d4-4ec2-af7b-dde8ec47edb4",
+      "digest": "cec4089f900ad36e324592bb5021f137b7218bc1c45fa831d1cd30665ebbe8c2",
+      "outcome": "passed",
+      "check": "acceptance"
+    },
+    {
+      "id": "7c65135c-ec7b-4170-8d22-e080dffb78e0",
+      "digest": "d220b3908a977bb16457e9e358650cdebab9a08af1be9d7755aa861df844c19c",
+      "outcome": "passed",
+      "check": "test_43ef34fc05ee4645ba9ad390a10321fb"
+    },
+    {
+      "id": "426704d4-7851-4bf4-a62b-ecd6e9207551",
+      "digest": "ab62348b9c880c13168fd477dd6a4002cf94454afb29ba70d2da6623b34caba7",
+      "outcome": "passed",
+      "check": "acceptance"
+    },
+    {
+      "id": "e6846a9e-e9e6-41f9-b859-da3bde4b4966",
+      "digest": "3565da4f0ef3ef1968cd2f3b12b7fa4a8fa474f4a1c49df2248c5d83e9206e4b",
+      "outcome": "passed",
+      "check": "test_93616dd1eaaf4d5da737241e9dea3e96"
+    },
+    {
+      "id": "49e11599-7c78-4e95-8193-fa20f44cb709",
+      "digest": "552c5b71fd67d983bd2aaa9d5be63eeea112527eef29173d2c26604283d9e919",
+      "outcome": "passed",
+      "check": "acceptance"
+    },
+    {
+      "id": "fa156cdb-2231-4cf5-a8bb-7fe1ef3c0de2",
+      "digest": "17eda92ae315d3915a04b2d4c15a83a19f59bb3fd7744c14b0581e33c1a2dc99",
+      "outcome": "passed",
+      "check": "test_43ef34fc05ee4645ba9ad390a10321fb"
+    }
+  ],
+  "recovery": [
+    {
+      "at": "2026-12-15T07:29:21.230160+01:00",
+      "phase": "execution",
+      "action": "recovery_started",
+      "manual": false,
+      "run_id": "9b09e6dc-9a61-4a51-b1d6-3058d1986a29",
+      "attempt": 1,
+      "task_id": "aa332681-c0cf-4f18-ad3c-627a78d52618",
+      "check_id": "acceptance",
+      "receipt_id": "f8f9d525-8f35-413f-9329-7eb5da7efbb2",
+      "task_version": 4,
+      "correlation_id": "253ccb46-9520-4276-946a-f0cb3963f122",
+      "host_session_id": null
+    },
+    {
+      "at": "2026-12-15T07:29:22.446975+01:00",
+      "diff": {
+        "output": "result.txt",
+        "criterion": "probe",
+        "failed_check": "acceptance"
+      },
+      "phase": "execution",
+      "action": "recovery_approved",
+      "manual": false,
+      "policy": "host-recovery-v1",
+      "run_id": "9b09e6dc-9a61-4a51-b1d6-3058d1986a29",
+      "attempt": 1,
+      "task_id": "aa332681-c0cf-4f18-ad3c-627a78d52618",
+      "check_id": "acceptance",
+      "revision": 5,
+      "diagnosis": {
+        "cause": "incorrect value 1",
+        "scope": "in_scope",
+        "evidence": [
+          "f8f9d525-8f35-413f-9329-7eb5da7efbb2"
+        ],
+        "proposal": {
+          "task_field": "implementation_notes",
+          "replacement": "result.txt",
+          "acceptance_reference": "probe"
+        },
+        "confidence": 0.93,
+        "cause_category": "implementation",
+        "revalidation_checks": [
+          "acceptance"
+        ]
+      },
+      "receipt_id": "f8f9d525-8f35-413f-9329-7eb5da7efbb2",
+      "task_version": 4,
+      "correlation_id": "253ccb46-9520-4276-946a-f0cb3963f122",
+      "host_session_id": null,
+      "investigator_session_id": "37165ab6-3869-4a87-b5d6-152f9a145037"
+    },
+    {
+      "at": "2026-12-15T07:29:27.596321+01:00",
+      "phase": "execution",
+      "action": "recovery_started",
+      "manual": false,
+      "run_id": "9b09e6dc-9a61-4a51-b1d6-3058d1986a29",
+      "attempt": 2,
+      "task_id": "aa332681-c0cf-4f18-ad3c-627a78d52618",
+      "check_id": "acceptance",
+      "receipt_id": "12ab47cc-cedf-4744-bb0f-11c84ad802ec",
+      "task_version": 8,
+      "correlation_id": "525a2ece-b601-44c1-9ab6-4f9c66fffe43",
+      "host_session_id": null
+    },
+    {
+      "at": "2026-12-15T07:29:28.856608+01:00",
+      "diff": {
+        "output": "result.txt",
+        "criterion": "probe",
+        "failed_check": "acceptance"
+      },
+      "phase": "execution",
+      "action": "recovery_approved",
+      "manual": false,
+      "policy": "host-recovery-v1",
+      "run_id": "9b09e6dc-9a61-4a51-b1d6-3058d1986a29",
+      "attempt": 2,
+      "task_id": "aa332681-c0cf-4f18-ad3c-627a78d52618",
+      "check_id": "acceptance",
+      "revision": 9,
+      "diagnosis": {
+        "cause": "incorrect value 2",
+        "scope": "in_scope",
+        "evidence": [
+          "12ab47cc-cedf-4744-bb0f-11c84ad802ec"
+        ],
+        "proposal": {
+          "task_field": "implementation_notes",
+          "replacement": "result.txt",
+          "acceptance_reference": "probe"
+        },
+        "confidence": 0.93,
+        "cause_category": "implementation",
+        "revalidation_checks": [
+          "acceptance"
+        ]
+      },
+      "receipt_id": "12ab47cc-cedf-4744-bb0f-11c84ad802ec",
+      "task_version": 8,
+      "correlation_id": "525a2ece-b601-44c1-9ab6-4f9c66fffe43",
+      "host_session_id": null,
+      "investigator_session_id": "449a1e08-c942-44f1-8ae3-50c3290433b1"
+    },
+    {
+      "at": "2026-12-15T07:29:34.738090+01:00",
+      "phase": "execution",
+      "action": "recovery_started",
+      "manual": false,
+      "run_id": "9b09e6dc-9a61-4a51-b1d6-3058d1986a29",
+      "attempt": 3,
+      "task_id": "aa332681-c0cf-4f18-ad3c-627a78d52618",
+      "check_id": "acceptance",
+      "receipt_id": "5e806153-59f2-47b3-9d78-25a4ece2ec26",
+      "task_version": 12,
+      "correlation_id": "0a60b584-e36e-43f2-89fe-05c353717679",
+      "host_session_id": null
+    },
+    {
+      "at": "2026-12-15T07:29:36.091616+01:00",
+      "diff": {
+        "output": "result.txt",
+        "criterion": "probe",
+        "failed_check": "acceptance"
+      },
+      "phase": "execution",
+      "action": "recovery_approved",
+      "manual": false,
+      "policy": "host-recovery-v1",
+      "run_id": "9b09e6dc-9a61-4a51-b1d6-3058d1986a29",
+      "attempt": 3,
+      "task_id": "aa332681-c0cf-4f18-ad3c-627a78d52618",
+      "check_id": "acceptance",
+      "revision": 13,
+      "diagnosis": {
+        "cause": "incorrect value 3",
+        "scope": "in_scope",
+        "evidence": [
+          "5e806153-59f2-47b3-9d78-25a4ece2ec26"
+        ],
+        "proposal": {
+          "task_field": "implementation_notes",
+          "replacement": "result.txt",
+          "acceptance_reference": "probe"
+        },
+        "confidence": 0.93,
+        "cause_category": "implementation",
+        "revalidation_checks": [
+          "acceptance"
+        ]
+      },
+      "receipt_id": "5e806153-59f2-47b3-9d78-25a4ece2ec26",
+      "task_version": 12,
+      "correlation_id": "0a60b584-e36e-43f2-89fe-05c353717679",
+      "host_session_id": null,
+      "investigator_session_id": "45054eb9-8952-42d8-80ff-db54907743de"
+    },
+    {
+      "at": "2026-12-15T07:29:41.928861+01:00",
+      "phase": "execution",
+      "action": "recovery_started",
+      "manual": false,
+      "run_id": "9b09e6dc-9a61-4a51-b1d6-3058d1986a29",
+      "attempt": 4,
+      "task_id": "aa332681-c0cf-4f18-ad3c-627a78d52618",
+      "check_id": "acceptance",
+      "receipt_id": "74174dcd-858c-458f-88e7-a9f5d4bc78d1",
+      "task_version": 16,
+      "correlation_id": "5f00d55d-9c48-42cd-bb75-5d22882b7ea2",
+      "host_session_id": null
+    },
+    {
+      "at": "2026-12-15T07:29:43.218816+01:00",
+      "diff": {
+        "output": "result.txt",
+        "criterion": "probe",
+        "failed_check": "acceptance"
+      },
+      "phase": "execution",
+      "action": "recovery_approved",
+      "manual": false,
+      "policy": "host-recovery-v1",
+      "run_id": "9b09e6dc-9a61-4a51-b1d6-3058d1986a29",
+      "attempt": 4,
+      "task_id": "aa332681-c0cf-4f18-ad3c-627a78d52618",
+      "check_id": "acceptance",
+      "revision": 17,
+      "diagnosis": {
+        "cause": "incorrect value 4",
+        "scope": "in_scope",
+        "evidence": [
+          "74174dcd-858c-458f-88e7-a9f5d4bc78d1"
+        ],
+        "proposal": {
+          "task_field": "implementation_notes",
+          "replacement": "result.txt",
+          "acceptance_reference": "probe"
+        },
+        "confidence": 0.93,
+        "cause_category": "implementation",
+        "revalidation_checks": [
+          "acceptance"
+        ]
+      },
+      "receipt_id": "74174dcd-858c-458f-88e7-a9f5d4bc78d1",
+      "task_version": 16,
+      "correlation_id": "5f00d55d-9c48-42cd-bb75-5d22882b7ea2",
+      "host_session_id": null,
+      "investigator_session_id": "bbe33e32-e04f-49ab-bbed-33d6f041eaaa"
+    },
+    {
+      "at": "2026-12-15T07:29:48.161217+01:00",
+      "phase": "execution",
+      "action": "recovery_started",
+      "manual": false,
+      "run_id": "9b09e6dc-9a61-4a51-b1d6-3058d1986a29",
+      "attempt": 5,
+      "task_id": "aa332681-c0cf-4f18-ad3c-627a78d52618",
+      "check_id": "acceptance",
+      "receipt_id": "702a00e1-88a2-4c1c-be46-3486fe86c2a8",
+      "task_version": 20,
+      "correlation_id": "9ddc482c-3821-4f65-98be-6273f211ebdd",
+      "host_session_id": null
+    },
+    {
+      "at": "2026-12-15T07:29:49.245161+01:00",
+      "diff": {
+        "output": "result.txt",
+        "criterion": "probe",
+        "failed_check": "acceptance"
+      },
+      "phase": "execution",
+      "action": "recovery_approved",
+      "manual": false,
+      "policy": "host-recovery-v1",
+      "run_id": "9b09e6dc-9a61-4a51-b1d6-3058d1986a29",
+      "attempt": 5,
+      "task_id": "aa332681-c0cf-4f18-ad3c-627a78d52618",
+      "check_id": "acceptance",
+      "revision": 21,
+      "diagnosis": {
+        "cause": "incorrect value 5",
+        "scope": "in_scope",
+        "evidence": [
+          "702a00e1-88a2-4c1c-be46-3486fe86c2a8"
+        ],
+        "proposal": {
+          "task_field": "implementation_notes",
+          "replacement": "result.txt",
+          "acceptance_reference": "probe"
+        },
+        "confidence": 0.93,
+        "cause_category": "implementation",
+        "revalidation_checks": [
+          "acceptance"
+        ]
+      },
+      "receipt_id": "702a00e1-88a2-4c1c-be46-3486fe86c2a8",
+      "task_version": 20,
+      "correlation_id": "9ddc482c-3821-4f65-98be-6273f211ebdd",
+      "host_session_id": null,
+      "investigator_session_id": "4a39afb8-37fb-469b-9bee-012e26c37c96"
+    }
+  ],
+  "test_results": {
+    "93616dd1-eaaf-4d5d-a737-241e9dea3e96": {
+      "phase": "final",
+      "outcome": "passed"
+    },
+    "43ef34fc-05ee-4645-ba9a-d390a10321fb": {
+      "phase": "final",
+      "outcome": "passed"
+    }
+  }
+}

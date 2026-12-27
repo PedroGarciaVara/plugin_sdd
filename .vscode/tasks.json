@@ -1,0 +1,41 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "SDD v4 - probar rol host PostgreSQL",
+			"type": "shell",
+			"command": "psql",
+			"args": [
+				"-h",
+				"127.0.0.1",
+				"-p",
+				"5432",
+				"-U",
+				"mcp_sdd_host",
+				"-d",
+				"mcp_sdd"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "SDD v4 - probar rol host PostgreSQL (reabrir)",
+			"type": "shell",
+			"command": "psql",
+			"args": [
+				"-h",
+				"127.0.0.1",
+				"-p",
+				"5432",
+				"-U",
+				"mcp_sdd_host",
+				"-d",
+				"mcp_sdd"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		}
+	]
+}

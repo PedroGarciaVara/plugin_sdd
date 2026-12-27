@@ -1,6 +1,0 @@
-{
-  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "plugin-sdd-v02",
-  "version": "0.0.50",
-  "description": "MVP de integración con VS Code Agent Plugins para flujo SDD con agentes especializados."
-}

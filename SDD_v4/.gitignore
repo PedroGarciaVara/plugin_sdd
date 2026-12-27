@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.data/
+.playwright-artifacts/
+test-results/
+playwright-report/
+*.sqlite*
+
+# LangGraph API
+.langgraph_api

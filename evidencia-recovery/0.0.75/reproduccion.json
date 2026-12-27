@@ -1,0 +1,157 @@
+{
+  "scope": "Copia temporal con 18 pruebas selladas y una propuesta de AC-01, entrega simulada y ejecutor instalado. Sin registro en MCP-SDD.",
+  "results": [
+    {
+      "task": "RECOVERY-INVESTIGATION-GUARDS",
+      "copyGeneration": 11,
+      "check": "test_47befdf15a2046929065c263294790ec",
+      "outcome": "passed",
+      "receipt": "c3c0db79-dd3c-4874-8cfb-f71dd809ec56",
+      "snapshot": "7aa129b467ce3173e302d2897f7f9970f15af4de813f2c47c1b6e4681ea130c5"
+    },
+    {
+      "task": "RECOVERY-INVESTIGATION-GUARDS",
+      "copyGeneration": 11,
+      "check": "test_b8f24bf5f1234e7b91bb7a56218e1627",
+      "outcome": "passed",
+      "receipt": "fca8095f-e1ae-4f18-9067-af9a5a216d44",
+      "snapshot": "7aa129b467ce3173e302d2897f7f9970f15af4de813f2c47c1b6e4681ea130c5"
+    },
+    {
+      "task": "RECOVERY-INVESTIGATION-GUARDS",
+      "copyGeneration": 11,
+      "check": "test_e8220bfcd0294cb0b32d242e40e6c3e4",
+      "outcome": "passed",
+      "receipt": "dd98406f-c494-42bf-aa9f-be7651f68de7",
+      "snapshot": "7aa129b467ce3173e302d2897f7f9970f15af4de813f2c47c1b6e4681ea130c5"
+    },
+    {
+      "task": "RECOVERY-INVESTIGATION-GUARDS",
+      "copyGeneration": 11,
+      "check": "test_ccb239cf75d44836b4cde38809c6f58e",
+      "outcome": "passed",
+      "receipt": "5530827f-cafd-47e5-9802-5b6e3938ccd4",
+      "snapshot": "7aa129b467ce3173e302d2897f7f9970f15af4de813f2c47c1b6e4681ea130c5"
+    },
+    {
+      "task": "RECOVERY-INVESTIGATION-GUARDS",
+      "copyGeneration": 11,
+      "check": "test_aba62781edbf448fb330a57c37833035",
+      "outcome": "passed",
+      "receipt": "3cfca319-cf8e-4d2f-9907-581e9a0a1058",
+      "snapshot": "7aa129b467ce3173e302d2897f7f9970f15af4de813f2c47c1b6e4681ea130c5"
+    },
+    {
+      "task": "RECOVERY-INVESTIGATION-GUARDS",
+      "copyGeneration": 11,
+      "check": "test_1701e2bc29bc4ba6806dd1beaa47aad9",
+      "outcome": "passed",
+      "receipt": "ebeefd6c-703b-4a38-87c7-1a5bc591a629",
+      "snapshot": "7aa129b467ce3173e302d2897f7f9970f15af4de813f2c47c1b6e4681ea130c5"
+    },
+    {
+      "task": "RECOVERY-REVISION-RETRY-CLOSURE",
+      "copyGeneration": 10,
+      "check": "test_6203fb94bf9b406ca32c4df4bff832b5",
+      "outcome": "passed",
+      "receipt": "4e3595c5-a925-4b59-a8e6-935cb690212e",
+      "snapshot": "7aa129b467ce3173e302d2897f7f9970f15af4de813f2c47c1b6e4681ea130c5"
+    },
+    {
+      "task": "RECOVERY-REVISION-RETRY-CLOSURE",
+      "copyGeneration": 10,
+      "check": "test_eb3188af007b4d1fbeebdb0b61fc13fe",
+      "outcome": "passed",
+      "receipt": "0849afc6-321d-42ae-9c0b-1f95e8b2570c",
+      "snapshot": "7aa129b467ce3173e302d2897f7f9970f15af4de813f2c47c1b6e4681ea130c5"
+    },
+    {
+      "task": "RECOVERY-REVISION-RETRY-CLOSURE",
+      "copyGeneration": 10,
+      "check": "test_a282970f0ef040138ff04bd88d53afc8",
+      "outcome": "passed",
+      "receipt": "3e30ea70-6125-4ae7-8766-6d3725597f09",
+      "snapshot": "7aa129b467ce3173e302d2897f7f9970f15af4de813f2c47c1b6e4681ea130c5"
+    },
+    {
+      "task": "RECOVERY-REVISION-RETRY-CLOSURE",
+      "copyGeneration": 10,
+      "check": "test_e116e804d0c14017a796855cc3c298cb",
+      "outcome": "passed",
+      "receipt": "0aed1dd0-8b9d-433e-bc60-58a51fa42238",
+      "snapshot": "7aa129b467ce3173e302d2897f7f9970f15af4de813f2c47c1b6e4681ea130c5"
+    },
+    {
+      "task": "RECOVERY-REVISION-RETRY-CLOSURE",
+      "copyGeneration": 10,
+      "check": "test_5b8f1383a7d8415caa46b06936470b7d",
+      "outcome": "passed",
+      "receipt": "b719f50b-c4db-48d3-b448-852ccfea72d3",
+      "snapshot": "7aa129b467ce3173e302d2897f7f9970f15af4de813f2c47c1b6e4681ea130c5"
+    },
+    {
+      "task": "RECOVERY-REVISION-RETRY-CLOSURE",
+      "copyGeneration": 10,
+      "check": "test_31371f8ca9ef48a68468d7a0b3486b53",
+      "outcome": "passed",
+      "receipt": "460a95c4-ed0f-44cf-8157-68cb187845a4",
+      "snapshot": "7aa129b467ce3173e302d2897f7f9970f15af4de813f2c47c1b6e4681ea130c5"
+    },
+    {
+      "task": "RECOVERY-REVISION-RETRY-CLOSURE",
+      "copyGeneration": 10,
+      "check": "test_fd885eec77694d98a7ac94fc59590d2b",
+      "outcome": "passed",
+      "receipt": "67933989-fae6-4584-81ff-b71d4f2c4d01",
+      "snapshot": "7aa129b467ce3173e302d2897f7f9970f15af4de813f2c47c1b6e4681ea130c5"
+    },
+    {
+      "task": "RECOVERY-REVISION-RETRY-CLOSURE",
+      "copyGeneration": 10,
+      "check": "test_6a12d99e0a7646cf81fe6857fc5ae7ea",
+      "outcome": "passed",
+      "receipt": "d651f9b7-d259-4973-94ed-01518fa57af4",
+      "snapshot": "7aa129b467ce3173e302d2897f7f9970f15af4de813f2c47c1b6e4681ea130c5"
+    },
+    {
+      "task": "RECOVERY-REVISION-RETRY-CLOSURE",
+      "copyGeneration": 10,
+      "check": "test_b1897742b96b4a3a9020988203fb431d",
+      "outcome": "passed",
+      "receipt": "ee9055ec-c6b7-4e15-9885-fc6c07d6b266",
+      "snapshot": "7aa129b467ce3173e302d2897f7f9970f15af4de813f2c47c1b6e4681ea130c5"
+    },
+    {
+      "task": "RECOVERY-REVISION-RETRY-CLOSURE",
+      "copyGeneration": 10,
+      "check": "test_f64a40b12a26480c9323e9c72677dcc6",
+      "outcome": "passed",
+      "receipt": "f6217d61-3711-445f-b930-a43575fb4e35",
+      "snapshot": "7aa129b467ce3173e302d2897f7f9970f15af4de813f2c47c1b6e4681ea130c5"
+    },
+    {
+      "task": "RECOVERY-REVISION-RETRY-CLOSURE",
+      "copyGeneration": 10,
+      "check": "test_67d0d55094a44b87b1d5c706d0b360e7",
+      "outcome": "passed",
+      "receipt": "c0d89505-1f8c-4d80-afbd-363d0ad3d520",
+      "snapshot": "7aa129b467ce3173e302d2897f7f9970f15af4de813f2c47c1b6e4681ea130c5"
+    },
+    {
+      "task": "RECOVERY-REVISION-RETRY-CLOSURE",
+      "copyGeneration": 10,
+      "check": "test_86c557e441a8498193d42eeb79f7145e",
+      "outcome": "passed",
+      "receipt": "d4473760-fb3e-4069-bd09-2c2c7dd897d2",
+      "snapshot": "7aa129b467ce3173e302d2897f7f9970f15af4de813f2c47c1b6e4681ea130c5"
+    },
+    {
+      "task": "RECOVERY-REVISION-RETRY-CLOSURE",
+      "copyGeneration": 10,
+      "check": "test_5fefc793a52249cba7008af47e80f597",
+      "outcome": "passed",
+      "receipt": "69d72aaa-4712-4216-bcaa-10e9102b76a9",
+      "snapshot": "7aa129b467ce3173e302d2897f7f9970f15af4de813f2c47c1b6e4681ea130c5"
+    }
+  ]
+}

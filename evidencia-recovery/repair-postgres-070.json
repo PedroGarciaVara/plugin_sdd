@@ -1,0 +1,473 @@
+{
+  "scope": "Isolated PostgreSQL + installed controller 0.0.70 + host CLI + broker, simulated worker, investigator and test author",
+  "project": "scheduler-64686f22d4d6448ca35ccbc2df0daed4",
+  "change": "7c090136-2baa-498d-a418-27bb356404ab",
+  "workspace": "/tmp/sdd-e2e-vf7m60e9",
+  "task": "e89026a8-fe2e-4eed-88f9-f8606d706547",
+  "log": [
+    {
+      "action": "execution_preflight",
+      "receipts": []
+    },
+    {
+      "action": "verify_test_catalog",
+      "receipts": []
+    },
+    {
+      "action": "execution_preflight",
+      "receipts": []
+    },
+    {
+      "action": "test_preparation_acquire",
+      "status": "prepared",
+      "receipts": []
+    },
+    {
+      "action": "test_preparation_acquire",
+      "status": "prepared",
+      "receipts": []
+    },
+    {
+      "action": "execution_start",
+      "status": "running",
+      "receipts": []
+    },
+    {
+      "action": "execution_acquire",
+      "status": "running",
+      "task": "e89026a8-fe2e-4eed-88f9-f8606d706547",
+      "receipts": []
+    },
+    {
+      "action": "execution_submitted",
+      "status": "running",
+      "task": "e89026a8-fe2e-4eed-88f9-f8606d706547",
+      "receipts": []
+    },
+    {
+      "action": "execution_stop",
+      "status": "blocked",
+      "receipts": [
+        [
+          "eba2067b-6480-4eb3-b765-49967ac36beb",
+          "failed"
+        ],
+        [
+          "f89fb002-c9eb-47b2-85ba-72c7c5df428c",
+          "failed"
+        ]
+      ]
+    },
+    {
+      "action": "execution_recovery_begin",
+      "status": "investigate",
+      "task": "e89026a8-fe2e-4eed-88f9-f8606d706547",
+      "receipts": []
+    },
+    {
+      "action": "execution_recovery_decide",
+      "status": "regenerate",
+      "receipts": []
+    },
+    {
+      "action": "execution_preflight",
+      "receipts": []
+    },
+    {
+      "action": "verify_test_catalog",
+      "receipts": []
+    },
+    {
+      "action": "execution_preflight",
+      "receipts": []
+    },
+    {
+      "action": "test_preparation_acquire",
+      "status": "prepared",
+      "receipts": []
+    },
+    {
+      "action": "test_preparation_acquire",
+      "status": "generating",
+      "receipts": []
+    },
+    {
+      "action": "test_preparation_seal",
+      "status": "prepared",
+      "receipts": []
+    },
+    {
+      "action": "execution_recovery_refresh",
+      "status": "revalidate",
+      "receipts": [
+        [
+          "33635422-8058-4c58-b852-d69985ee849c",
+          "passed"
+        ],
+        [
+          "4d281a92-56f1-42fc-aa0f-ea12794ae403",
+          "passed"
+        ],
+        [
+          "694385da-c018-4a90-a739-ea6944779c30",
+          "passed"
+        ],
+        [
+          "aef5ebf9-29b6-4dd4-9953-739ae6c8a266",
+          "passed"
+        ]
+      ]
+    },
+    {
+      "action": "execution_start",
+      "status": "running",
+      "receipts": []
+    },
+    {
+      "action": "execution_acquire",
+      "status": "running",
+      "task": "e89026a8-fe2e-4eed-88f9-f8606d706547",
+      "receipts": []
+    },
+    {
+      "action": "execution_submitted",
+      "status": "running",
+      "task": "e89026a8-fe2e-4eed-88f9-f8606d706547",
+      "receipts": []
+    },
+    {
+      "action": "execution_finish",
+      "status": "running",
+      "receipts": [
+        [
+          "24e7e4d6-7e8c-48de-888d-2d436aee84ae",
+          "passed"
+        ],
+        [
+          "40296fdc-40e9-4c67-8bba-aef1264528ce",
+          "passed"
+        ],
+        [
+          "bb788076-c1ec-4c08-9c50-9cf81866d3dd",
+          "passed"
+        ],
+        [
+          "c5a8a285-a2dd-46e6-888b-d493f3996c5e",
+          "passed"
+        ]
+      ]
+    },
+    {
+      "action": "execution_acquire",
+      "status": "running",
+      "task": "0e629d60-4861-4728-8bf7-e5903ab771f4",
+      "receipts": []
+    },
+    {
+      "action": "execution_submitted",
+      "status": "running",
+      "task": "0e629d60-4861-4728-8bf7-e5903ab771f4",
+      "receipts": []
+    },
+    {
+      "action": "execution_finish",
+      "status": "running",
+      "receipts": [
+        [
+          "16ecb91b-4786-42d7-8ada-bd9033593ecc",
+          "passed"
+        ],
+        [
+          "3fde6bee-e152-4e04-8c5b-e2aad03ce8ac",
+          "passed"
+        ]
+      ]
+    },
+    {
+      "action": "execution_acquire",
+      "status": "completed",
+      "receipts": []
+    },
+    {
+      "action": "execution_begin_final_checks",
+      "status": "completed",
+      "receipts": []
+    },
+    {
+      "action": "execution_final_checks",
+      "status": "completed",
+      "receipts": [
+        [
+          "54f68ddc-5c1b-49da-ae61-0f9437cab285",
+          "passed"
+        ],
+        [
+          "31877ad3-b03f-40f3-9059-da21d2c8ef5c",
+          "passed"
+        ],
+        [
+          "8972a87c-78f7-470f-920a-0dbe0ae803f9",
+          "passed"
+        ],
+        [
+          "2e8c0124-f6eb-4011-9472-e377f640261c",
+          "passed"
+        ],
+        [
+          "60117230-4eb3-4783-ad4d-084aeb6ad590",
+          "passed"
+        ],
+        [
+          "84c0795d-3c49-4ee6-bd4c-47ec69003be3",
+          "passed"
+        ]
+      ]
+    }
+  ],
+  "generation_hashes": [
+    {
+      "9bd3056c-5bad-4489-90fb-2606cdeb8f68": "4458d18dd35f56801e6845c87277915acca3aae58f1d83dbcbc2254d63c27cb9",
+      "ceec5138-cc84-4587-ae24-0bcecd906ede": "4458d18dd35f56801e6845c87277915acca3aae58f1d83dbcbc2254d63c27cb9",
+      "a94f9f07-bb03-450a-b64c-c58e6d7f4cd9": "16c6cde25751b6c51f99481b670028638eb0df774e17e9154312d8f694cf5f92"
+    },
+    {
+      "9bd3056c-5bad-4489-90fb-2606cdeb8f68": "45689d3775b3c0d16c232575b2c0f7a6a19d20e5fb380a1cf8e3c210c2c98fdc",
+      "ceec5138-cc84-4587-ae24-0bcecd906ede": "45689d3775b3c0d16c232575b2c0f7a6a19d20e5fb380a1cf8e3c210c2c98fdc",
+      "a94f9f07-bb03-450a-b64c-c58e6d7f4cd9": "16c6cde25751b6c51f99481b670028638eb0df774e17e9154312d8f694cf5f92"
+    }
+  ],
+  "run_id": "afea677e-9060-4cf8-a0d5-7dfd752396cd",
+  "verified_host_receipts": [
+    {
+      "id": "eba2067b-6480-4eb3-b765-49967ac36beb",
+      "digest": "9a6c5bd8273a46d242f67f57a1a7fe4f0e1171b3f4a49b63931a9c7187a17ac6",
+      "outcome": "failed",
+      "check": "test_9bd3056c5bad448990fb2606cdeb8f68"
+    },
+    {
+      "id": "f89fb002-c9eb-47b2-85ba-72c7c5df428c",
+      "digest": "6295ee3beb3e799fd15fa61d3c73257b27d9820759ebeaa1a8a3d3bb2ce8dcd0",
+      "outcome": "failed",
+      "check": "test_ceec5138cc844587ae240bcecd906ede"
+    },
+    {
+      "id": "33635422-8058-4c58-b852-d69985ee849c",
+      "digest": "204eee033840bc20c37c02666e26e115739c6c099d78802eade2bf259cb8ec14",
+      "outcome": "passed",
+      "check": "acceptance"
+    },
+    {
+      "id": "4d281a92-56f1-42fc-aa0f-ea12794ae403",
+      "digest": "645e4095abba499280c7f73e442dad987a189204b1a9c83c600868ea806e4f67",
+      "outcome": "passed",
+      "check": "test_9bd3056c5bad448990fb2606cdeb8f68"
+    },
+    {
+      "id": "694385da-c018-4a90-a739-ea6944779c30",
+      "digest": "6ffca631bf1793798a57632d54e8f04fe80e874d5ece3a4983e0602be136f26a",
+      "outcome": "passed",
+      "check": "test_ceec5138cc844587ae240bcecd906ede"
+    },
+    {
+      "id": "aef5ebf9-29b6-4dd4-9953-739ae6c8a266",
+      "digest": "dfb3871dd38cf6cb5c04a301425464023a209fe1bf490d54adc5c99c70f13987",
+      "outcome": "passed",
+      "check": "test_a94f9f07bb03450ab64cc58e6d7f4cd9"
+    },
+    {
+      "id": "24e7e4d6-7e8c-48de-888d-2d436aee84ae",
+      "digest": "012066634aaa7a163d067f7e1009e63c241c36efafe3b48a2fb1eb75c7a5f40c",
+      "outcome": "passed",
+      "check": "acceptance"
+    },
+    {
+      "id": "40296fdc-40e9-4c67-8bba-aef1264528ce",
+      "digest": "803adef66f8255ce5729afbb5d2ff4f6ef650ec5a900019fc272f91c76144bee",
+      "outcome": "passed",
+      "check": "test_9bd3056c5bad448990fb2606cdeb8f68"
+    },
+    {
+      "id": "bb788076-c1ec-4c08-9c50-9cf81866d3dd",
+      "digest": "ab55c3dc19270fff85b76edf291ce130b9a32a4cd3ebfe74c4c505384fcc6f6b",
+      "outcome": "passed",
+      "check": "test_ceec5138cc844587ae240bcecd906ede"
+    },
+    {
+      "id": "c5a8a285-a2dd-46e6-888b-d493f3996c5e",
+      "digest": "f38b69344d26108ec8dad46e8e4a45821cf01cd50d2288381d5de4215168ca93",
+      "outcome": "passed",
+      "check": "test_a94f9f07bb03450ab64cc58e6d7f4cd9"
+    },
+    {
+      "id": "16ecb91b-4786-42d7-8ada-bd9033593ecc",
+      "digest": "04632a68b1c9f438f025a954c4b9f8762e26295e2b1bb2ac2265d72ae0057db2",
+      "outcome": "passed",
+      "check": "acceptance"
+    },
+    {
+      "id": "3fde6bee-e152-4e04-8c5b-e2aad03ce8ac",
+      "digest": "9f3ef8d597370062053800f56b87f6b139c33b34941ff860fb2d4b3f12afceb4",
+      "outcome": "passed",
+      "check": "test_dc97614f917c42acb5c14fe5857d9cfb"
+    },
+    {
+      "id": "54f68ddc-5c1b-49da-ae61-0f9437cab285",
+      "digest": "566930a1d480c60a63bfdf6be94ae66c5bef38918b140af04972e9edc383c5fb",
+      "outcome": "passed",
+      "check": "acceptance"
+    },
+    {
+      "id": "31877ad3-b03f-40f3-9059-da21d2c8ef5c",
+      "digest": "999ac3c7c8a285ae7ddf79ea6f3419124d11da025085f56fe7cad71079e37034",
+      "outcome": "passed",
+      "check": "test_dc97614f917c42acb5c14fe5857d9cfb"
+    },
+    {
+      "id": "8972a87c-78f7-470f-920a-0dbe0ae803f9",
+      "digest": "495890fc14f35b51d21574f627d5daf22669e59edbf99a0f8338eb77dc5bed29",
+      "outcome": "passed",
+      "check": "acceptance"
+    },
+    {
+      "id": "2e8c0124-f6eb-4011-9472-e377f640261c",
+      "digest": "938314d564e918f14950026e22e33805f01f8831abc35fd262bb1e7b99c0a630",
+      "outcome": "passed",
+      "check": "test_9bd3056c5bad448990fb2606cdeb8f68"
+    },
+    {
+      "id": "60117230-4eb3-4783-ad4d-084aeb6ad590",
+      "digest": "86f8ff8ea59ab351688a5507ec3a3467cf1830fe610934b25265d1c8d428892b",
+      "outcome": "passed",
+      "check": "test_ceec5138cc844587ae240bcecd906ede"
+    },
+    {
+      "id": "84c0795d-3c49-4ee6-bd4c-47ec69003be3",
+      "digest": "6029cef4375a5f1676a48611186f522cd7b224aaa848081da6c244c3beabdc38",
+      "outcome": "passed",
+      "check": "test_a94f9f07bb03450ab64cc58e6d7f4cd9"
+    }
+  ],
+  "recovery": [
+    {
+      "at": "2026-12-15T07:29:21.542674+01:00",
+      "phase": "execution",
+      "action": "recovery_started",
+      "manual": false,
+      "run_id": "afea677e-9060-4cf8-a0d5-7dfd752396cd",
+      "attempt": 1,
+      "task_id": "e89026a8-fe2e-4eed-88f9-f8606d706547",
+      "check_id": "test_9bd3056c5bad448990fb2606cdeb8f68",
+      "receipt_id": "eba2067b-6480-4eb3-b765-49967ac36beb",
+      "task_version": 4,
+      "correlation_id": "6e32ff88-97f8-4e29-9e28-95b44ff5ecd4",
+      "host_session_id": null
+    },
+    {
+      "at": "2026-12-15T07:29:22.862396+01:00",
+      "diff": {
+        "output": "9bd3056c-5bad-4489-90fb-2606cdeb8f68",
+        "criterion": "probe",
+        "failed_check": "test_9bd3056c5bad448990fb2606cdeb8f68"
+      },
+      "phase": "execution",
+      "action": "recovery_test_approved",
+      "manual": false,
+      "policy": "host-recovery-v1",
+      "run_id": "afea677e-9060-4cf8-a0d5-7dfd752396cd",
+      "attempt": 1,
+      "repairs": {
+        "9bd3056c-5bad-4489-90fb-2606cdeb8f68": "Incorrect literal expectation contradicts approved result",
+        "ceec5138-cc84-4587-ae24-0bcecd906ede": "Same incorrect literal"
+      },
+      "task_id": "e89026a8-fe2e-4eed-88f9-f8606d706547",
+      "check_id": "test_9bd3056c5bad448990fb2606cdeb8f68",
+      "diagnosis": {
+        "cause": "Incorrect literal expectation contradicts approved result",
+        "scope": "in_scope",
+        "evidence": [
+          "eba2067b-6480-4eb3-b765-49967ac36beb",
+          "f89fb002-c9eb-47b2-85ba-72c7c5df428c"
+        ],
+        "proposal": {
+          "task_field": "test_artifact",
+          "replacement": "9bd3056c-5bad-4489-90fb-2606cdeb8f68",
+          "acceptance_reference": "probe"
+        },
+        "confidence": 0.93,
+        "cause_category": "test",
+        "additional_repairs": [
+          {
+            "cause": "Same incorrect literal",
+            "receipt_id": "f89fb002-c9eb-47b2-85ba-72c7c5df428c",
+            "acceptance_reference": "probe"
+          }
+        ],
+        "revalidation_checks": [
+          "test_9bd3056c5bad448990fb2606cdeb8f68",
+          "test_ceec5138cc844587ae240bcecd906ede"
+        ]
+      },
+      "generation": 1,
+      "receipt_id": "eba2067b-6480-4eb3-b765-49967ac36beb",
+      "task_version": 4,
+      "correlation_id": "6e32ff88-97f8-4e29-9e28-95b44ff5ecd4",
+      "preparation_id": "b7d25544-5502-473b-9e8f-c6a4ff35209b",
+      "host_session_id": null,
+      "test_revision_id": "9bd3056c-5bad-4489-90fb-2606cdeb8f68",
+      "investigator_session_id": "f38b11fb-121f-448a-9da3-672c478ec8f2"
+    },
+    {
+      "at": "2026-12-15T07:29:30.945468+01:00",
+      "action": "recovery_test_sealed",
+      "task_id": "e89026a8-fe2e-4eed-88f9-f8606d706547",
+      "generation": 2,
+      "correlation_id": "6e32ff88-97f8-4e29-9e28-95b44ff5ecd4",
+      "preparation_id": "2a6ee723-7be0-4680-ac84-0e8b51103f1d",
+      "author_session_id": "0cdc10d2-37ea-42b7-9574-30963fa65556",
+      "test_revision_ids": [
+        "9bd3056c-5bad-4489-90fb-2606cdeb8f68",
+        "ceec5138-cc84-4587-ae24-0bcecd906ede"
+      ]
+    },
+    {
+      "at": "2026-12-15T07:29:32.910103+01:00",
+      "fence": 2,
+      "action": "recovery_rechecked",
+      "task_id": "e89026a8-fe2e-4eed-88f9-f8606d706547",
+      "receipt_ids": [
+        "33635422-8058-4c58-b852-d69985ee849c",
+        "4d281a92-56f1-42fc-aa0f-ea12794ae403",
+        "694385da-c018-4a90-a739-ea6944779c30",
+        "aef5ebf9-29b6-4dd4-9953-739ae6c8a266"
+      ],
+      "task_version": 4,
+      "correlation_id": "97e34c06-3aef-43ea-bd3e-f7a55624db12",
+      "preparation_id": "2a6ee723-7be0-4680-ac84-0e8b51103f1d",
+      "failed_check_ids": []
+    },
+    {
+      "at": "2026-12-15T07:29:32.920612+01:00",
+      "action": "recovery_revalidate",
+      "task_id": "e89026a8-fe2e-4eed-88f9-f8606d706547",
+      "revision": 5
+    }
+  ],
+  "test_results": {
+    "dc97614f-917c-42ac-b5c1-4fe5857d9cfb": {
+      "phase": "final",
+      "outcome": "passed"
+    },
+    "9bd3056c-5bad-4489-90fb-2606cdeb8f68": {
+      "phase": "final",
+      "outcome": "passed"
+    },
+    "ceec5138-cc84-4587-ae24-0bcecd906ede": {
+      "phase": "final",
+      "outcome": "passed"
+    },
+    "a94f9f07-bb03-450a-b64c-c58e6d7f4cd9": {
+      "phase": "final",
+      "outcome": "passed"
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "fecha": "2026-12-23",
+  "entorno": "Git real y PostgreSQL desechable. Sesiones de agentes simuladas y decisiones sintéticas.",
+  "experimental": {
+    "bloqueos": [
+      "pending",
+      "tree",
+      "finding",
+      "staleTest"
+    ],
+    "recibos": 6,
+    "revisiones": 3,
+    "recibos_finales": 3,
+    "archivo_idempotente": true,
+    "navegador": [
+      {
+        "name": "Formulario navegador",
+        "mode": "refinement",
+        "waiting": true
+      }
+    ]
+  },
+  "habitual": {
+    "navegador": [
+      {
+        "name": "Formulario navegador",
+        "browser": "161.0.8219.4",
+        "done": 2,
+        "staleCommitRejected": true,
+        "archivedAfterReload": true,
+        "errors": []
+      },
+      {
+        "required": true,
+        "emailValidity": true,
+        "visibleError": true,
+        "formReset": true,
+        "errors": [],
+        "chromium": "161.0.8219.4",
+        "invalid": [
+          400,
+          400
+        ],
+        "created": 201,
+        "sqliteRows": 1,
+        "restart": true,
+        "literalText": true,
+        "dbHttp": 404
+      }
+    ],
+    "api": [
+      {
+        "name": "Formulario fallo",
+        "task": "test_failed",
+        "run": "blocked",
+        "archives": 0
+      },
+      {
+        "name": "Formulario API",
+        "counts": [
+          2,
+          4,
+          1,
+          9
+        ],
+        "duplicateAcceptance": "idempotent"
+      }
+    ]
+  },
+  "pruebas": {
+    "host": 14,
+    "python": 31,
+    "postgresql": 21,
+    "backend": 40,
+    "dominio": 2,
+    "playwright": 11
+  },
+  "reproduccion": "tests/closure/RF-17.md"
+}

@@ -1,0 +1,16 @@
+[
+  {"id":"api-page","phase":"execution","domain":"backend","covers":["api.page"],"tokens":300},
+  {"id":"api-page-long","phase":"execution","domain":"backend","covers":["api.page"],"tokens":500},
+  {"id":"dax-ytd","phase":"execution","domain":"powerbi","covers":["dax.ytd"],"tokens":380},
+  {"id":"page-test","phase":"testing","domain":"backend","covers":["api.page.test"],"tokens":270},
+  {"id":"dialog-spec","phase":"requirements","domain":"frontend","covers":["dialog.criteria"],"tokens":300},
+  {"id":"delta-plan","phase":"planning","domain":"databricks","covers":["delta.plan"],"tokens":230},
+  {"id":"delta-keys","phase":"execution","domain":"databricks","covers":["delta.keys"],"tokens":200},
+  {"id":"delta-merge","phase":"execution","domain":"databricks","covers":["delta.merge"],"tokens":300,"requires":["delta-keys"]},
+  {"id":"ui-page","phase":"execution","domain":"frontend","covers":["ui.page"],"tokens":290},
+  {"id":"api-cursor","phase":"execution","domain":"backend","covers":["api.cursor"],"tokens":280,"conflicts":["api-offset"]},
+  {"id":"api-offset","phase":"execution","domain":"backend","covers":["api.offset"],"tokens":260,"conflicts":["api-cursor"]},
+  {"id":"api-input","phase":"execution","domain":"backend","covers":["api.validate","api.errors"],"tokens":410},
+  {"id":"api-validate","phase":"execution","domain":"backend","covers":["api.validate"],"tokens":200},
+  {"id":"api-errors","phase":"execution","domain":"backend","covers":["api.errors"],"tokens":200}
+]

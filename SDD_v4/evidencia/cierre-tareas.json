@@ -1,0 +1,411 @@
+{
+  "date": "2026-12-22",
+  "command": "npm run test:closure",
+  "agentMode": "Reproducción determinista de los archivos del ejemplo con tests/closure/replay.py. El adaptador de CLI registra runtime copilot. No se invocó al modelo en estas sesiones.",
+  "mcp": "PostgreSQL y MCP-SDD reales en entorno temporal",
+  "formAPI": {
+    "invalid": 22,
+    "created": [
+      201,
+      201
+    ],
+    "get": 200,
+    "sqliteRows": 2,
+    "persistedAfterRestart": true,
+    "dbHttp": 404
+  },
+  "failedDelivery": {
+    "name": "Formulario fallo",
+    "change": "6fa0f66d-ed2c-459e-b1e4-7aaf572ae0ad",
+    "task": "test_failed",
+    "run": "blocked",
+    "archives": 0
+  },
+  "success": {
+    "name": "Formulario API",
+    "change": "1292e4fc-4604-4bd7-bd6f-1d6599d1d35c",
+    "counts": {
+      "tasksDone": 2,
+      "receiptsPassed": 4,
+      "archiveRecords": 1,
+      "phasesCompleted": 9
+    },
+    "receipts": [
+      {
+        "task": "T-01-9e415a07",
+        "status": "done",
+        "phase": "task",
+        "check": "test_9c7c5281ae4b4c4289dd5cd2e23c4e72",
+        "outcome": "passed",
+        "commit": "f65eb6df94e91fffb05aeb04eecc6ca3182eb702",
+        "fence": 1
+      },
+      {
+        "task": "T-02-9e415a07",
+        "status": "done",
+        "phase": "task",
+        "check": "test_16261511b1404bf285b5b2ca8479d0cd",
+        "outcome": "passed",
+        "commit": "f65eb6df94e91fffb05aeb04eecc6ca3182eb702",
+        "fence": 2
+      },
+      {
+        "task": "T-01-9e415a07",
+        "status": "done",
+        "phase": "final",
+        "check": "test_9c7c5281ae4b4c4289dd5cd2e23c4e72",
+        "outcome": "passed",
+        "commit": "f65eb6df94e91fffb05aeb04eecc6ca3182eb702",
+        "fence": 3
+      },
+      {
+        "task": "T-02-9e415a07",
+        "status": "done",
+        "phase": "final",
+        "check": "test_16261511b1404bf285b5b2ca8479d0cd",
+        "outcome": "passed",
+        "commit": "f65eb6df94e91fffb05aeb04eecc6ca3182eb702",
+        "fence": 3
+      }
+    ],
+    "duplicateAcceptance": "idempotent",
+    "modifiedHtml": 409,
+    "audit": {
+      "langGraph": "pass",
+      "mcp": {
+        "status": "archived",
+        "phases": [
+          {
+            "phase": "init",
+            "status": "completed"
+          },
+          {
+            "phase": "explore",
+            "status": "completed"
+          },
+          {
+            "phase": "propose",
+            "status": "completed"
+          },
+          {
+            "phase": "spec",
+            "status": "completed"
+          },
+          {
+            "phase": "design",
+            "status": "completed"
+          },
+          {
+            "phase": "tasks",
+            "status": "completed"
+          },
+          {
+            "phase": "apply",
+            "status": "completed"
+          },
+          {
+            "phase": "verify",
+            "status": "completed"
+          },
+          {
+            "phase": "archive",
+            "status": "completed"
+          }
+        ],
+        "tasks": [
+          {
+            "id": "f74129c9-1371-400c-883d-e8eace291201",
+            "key": "T-01-9e415a07",
+            "status": "done"
+          },
+          {
+            "id": "d5ac9366-b04e-4f0f-a5d3-cc8dcaddf33c",
+            "key": "T-02-9e415a07",
+            "status": "done"
+          }
+        ],
+        "issues": []
+      },
+      "requirementId": "req-364bfd70-1b1f-4948-95de-f9d079202162",
+      "projectId": "project-c9c8023d-b16d-49d4-8a51-0ce91051cb0f",
+      "status": "completed",
+      "mcpTrace": {
+        "projectId": "0e79f88c-e060-4550-bb15-a56e7f102815",
+        "changeId": "1292e4fc-4604-4bd7-bd6f-1d6599d1d35c",
+        "requirementId": "9e415a07-2cca-43b7-b104-2546edb51ada",
+        "specificationId": "5e74e3a7-d59f-4741-b3a1-cfe35f711cb6",
+        "taskPlanId": "8d22ee53-e3d4-4bda-a170-59dbcbff1d8b",
+        "requirementStatus": "approved",
+        "requirementApprovalEventId": "350f9d48-3dea-4cfa-a7b5-04d631128d14",
+        "specificationStatus": "approved",
+        "taskPlanStatus": "approved",
+        "gitCommit": "f65eb6df94e91fffb05aeb04eecc6ca3182eb702",
+        "executionRunId": "cb34fb61-81d8-44ac-a1f8-ec4e2338a962",
+        "archiveId": "5cfc351f-d004-46d1-a2ff-cb0e4ade2c85"
+      },
+      "nodes": 20,
+      "declaredEdges": 26,
+      "traversedEdges": 19,
+      "otherEdges": [
+        "validate_runtime → terminal",
+        "validate_host → terminal",
+        "validate_requirement → terminal",
+        "verify → implement",
+        "verify → terminal",
+        "validate_release_integrity → terminal",
+        "human_approval → implement"
+      ],
+      "checkpointStats": {
+        "checkpoints": 20,
+        "writes": 116,
+        "latestCheckpointId": "1f1fe206-1a35-6a20-8012-5c739db7c632",
+        "latestParentCheckpointId": "1f1fe206-19b4-63d0-8011-0dd34de335a9"
+      },
+      "pendingNodes": [],
+      "events": [
+        {
+          "id": 2,
+          "stage": "bootstrap",
+          "at": "2026-12-22T15:56:48.303Z",
+          "kind": "node"
+        },
+        {
+          "id": 4,
+          "stage": "validate_runtime",
+          "at": "2026-12-22T15:56:48.577Z",
+          "kind": "node"
+        },
+        {
+          "id": 6,
+          "stage": "validate_host",
+          "at": "2026-12-22T15:56:48.760Z",
+          "kind": "node"
+        },
+        {
+          "id": 9,
+          "stage": "setup_worktree",
+          "at": "2026-12-22T15:56:49.041Z",
+          "kind": "node"
+        },
+        {
+          "id": 10,
+          "stage": "review_scope",
+          "at": "2026-12-22T15:56:49.114Z",
+          "kind": "node"
+        },
+        {
+          "id": 13,
+          "stage": "parse_spec",
+          "at": "2026-12-22T15:56:49.611Z",
+          "kind": "node"
+        },
+        {
+          "id": 14,
+          "stage": "validate_requirement",
+          "at": "2026-12-22T15:56:49.684Z",
+          "kind": "node"
+        },
+        {
+          "id": 17,
+          "stage": "create_task_plan",
+          "at": "2026-12-22T15:56:50.362Z",
+          "kind": "node"
+        },
+        {
+          "id": 18,
+          "stage": "prepare_validation_manifest",
+          "at": "2026-12-22T15:56:50.487Z",
+          "kind": "node"
+        },
+        {
+          "id": 23,
+          "stage": "implement",
+          "at": "2026-12-22T15:56:51.147Z",
+          "kind": "node"
+        },
+        {
+          "id": 24,
+          "stage": "capture_implementation",
+          "at": "2026-12-22T15:56:51.255Z",
+          "kind": "node"
+        },
+        {
+          "id": 25,
+          "stage": "testing",
+          "at": "2026-12-22T15:56:51.511Z",
+          "kind": "node"
+        },
+        {
+          "id": 26,
+          "stage": "capture_testing",
+          "at": "2026-12-22T15:56:51.580Z",
+          "kind": "node"
+        },
+        {
+          "id": 30,
+          "stage": "verify",
+          "at": "2026-12-22T15:56:55.987Z",
+          "kind": "node"
+        },
+        {
+          "id": 31,
+          "stage": "validate_release_integrity",
+          "at": "2026-12-22T15:56:56.130Z",
+          "kind": "node"
+        },
+        {
+          "id": 32,
+          "stage": "human_approval",
+          "at": "2026-12-22T15:56:56.240Z",
+          "kind": "approval"
+        },
+        {
+          "id": 34,
+          "stage": "commit",
+          "at": "2026-12-22T15:57:25.433Z",
+          "kind": "node"
+        },
+        {
+          "id": 35,
+          "stage": "terminal",
+          "at": "2026-12-22T15:57:25.519Z",
+          "kind": "node"
+        }
+      ],
+      "sessions": [
+        {
+          "id": "9a01aefd-701d-41a9-b3a3-dfd05c1c0686",
+          "agentName": "requirements-agent",
+          "runtime": "copilot",
+          "phase": "requirements",
+          "status": "completed",
+          "taskKey": null,
+          "startedAt": "2026-12-22T15:56:49.208Z",
+          "finishedAt": "2026-12-22T15:56:49.348Z"
+        },
+        {
+          "id": "00f9bd53-ade0-40d0-b612-1f1eafc054d0",
+          "agentName": "plan-task-agent",
+          "runtime": "copilot",
+          "phase": "planning",
+          "status": "completed",
+          "taskKey": null,
+          "startedAt": "2026-12-22T15:56:49.839Z",
+          "finishedAt": "2026-12-22T15:56:49.957Z"
+        },
+        {
+          "id": "5041c01d-1bce-445a-9b75-b89ddb29d36f",
+          "agentName": "execute-agent",
+          "runtime": "copilot",
+          "phase": "execution",
+          "status": "completed",
+          "taskKey": "T-01-9e415a07",
+          "startedAt": "2026-12-22T15:56:50.568Z",
+          "finishedAt": "2026-12-22T15:56:50.835Z"
+        },
+        {
+          "id": "6b16fb3e-6bdf-4bfd-b0c5-bccf4eedd196",
+          "agentName": "execute-agent",
+          "runtime": "copilot",
+          "phase": "execution",
+          "status": "completed",
+          "taskKey": "T-02-9e415a07",
+          "startedAt": "2026-12-22T15:56:50.864Z",
+          "finishedAt": "2026-12-22T15:56:51.131Z"
+        },
+        {
+          "id": "b6ccbe79-78ae-443d-9f84-7daf53181038",
+          "agentName": "test-agent",
+          "runtime": "copilot",
+          "phase": "testing",
+          "status": "completed",
+          "taskKey": "T-01-9e415a07",
+          "startedAt": "2026-12-22T15:56:51.330Z",
+          "finishedAt": "2026-12-22T15:56:51.402Z"
+        },
+        {
+          "id": "e9d8bf91-0416-4fd7-b0f2-a78b97ba4fed",
+          "agentName": "test-agent",
+          "runtime": "copilot",
+          "phase": "testing",
+          "status": "completed",
+          "taskKey": "T-02-9e415a07",
+          "startedAt": "2026-12-22T15:56:51.420Z",
+          "finishedAt": "2026-12-22T15:56:51.494Z"
+        }
+      ],
+      "checks": [
+        {
+          "node": "validate_runtime",
+          "code": "VALIDATE_RUNTIME_PASS",
+          "conclusion": "pass",
+          "at": "2026-12-22T15:56:48.577Z"
+        },
+        {
+          "node": "validate_host",
+          "code": "VALIDATE_HOST_PASS",
+          "conclusion": "pass",
+          "at": "2026-12-22T15:56:48.760Z"
+        },
+        {
+          "node": "validate_requirement",
+          "code": "VALIDATE_REQUIREMENT_PASS",
+          "conclusion": "pass",
+          "at": "2026-12-22T15:56:49.684Z"
+        },
+        {
+          "node": "prepare_validation_manifest",
+          "code": "PREPARE_VALIDATION_MANIFEST_PASS",
+          "conclusion": "pass",
+          "at": "2026-12-22T15:56:50.487Z"
+        },
+        {
+          "node": "verify_deterministic",
+          "code": "VERIFY_DETERMINISTIC_PASS",
+          "conclusion": "pass",
+          "at": "2026-12-22T15:56:55.987Z"
+        },
+        {
+          "node": "validate_release_integrity",
+          "code": "VALIDATE_RELEASE_INTEGRITY_PASS",
+          "conclusion": "pass",
+          "at": "2026-12-22T15:56:56.130Z"
+        },
+        {
+          "node": "commit_and_finish",
+          "code": "COMMIT_PASS",
+          "conclusion": "pass",
+          "at": "2026-12-22T15:57:25.433Z"
+        }
+      ],
+      "verification": [
+        "Python tests: ran=7, passed=7, failures=0, errors=0, skipped=0"
+      ]
+    }
+  },
+  "playwrightSDD": {
+    "name": "Formulario navegador",
+    "browser": "161.0.8219.4",
+    "done": 2,
+    "staleCommitRejected": true,
+    "archivedAfterReload": true,
+    "errors": []
+  },
+  "playwrightForm": {
+    "required": true,
+    "emailValidity": true,
+    "visibleError": true,
+    "formReset": true,
+    "errors": [],
+    "chromium": "161.0.8219.4",
+    "invalid": [
+      400,
+      400
+    ],
+    "created": 201,
+    "sqliteRows": 1,
+    "restart": true,
+    "literalText": true,
+    "dbHttp": 404
+  }
+}

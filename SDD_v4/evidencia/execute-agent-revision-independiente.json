@@ -1,0 +1,197 @@
+{
+  "task_id": "T-1e97f8aa",
+  "review_mode": "copilot",
+  "advisors": [
+    {
+      "role": "review-agent",
+      "session_id": "43eb3faf-c1bd-44ac-b785-4725e50e2a36",
+      "iteration": 1,
+      "response": {
+        "findings": [
+          {
+            "id": "F-1",
+            "category": "missing_test",
+            "description": "Falta cobertura para verificar que dos espacios interiores se conservan.",
+            "evidence": "test_nombre.py solo contiene test_exteriores y no incluye test_interiores."
+          }
+        ]
+      }
+    },
+    {
+      "role": "refinement-agent",
+      "session_id": "b5036c3f-454c-466e-8346-5af3245370c4",
+      "iteration": 1,
+      "response": {
+        "finding_ids": [
+          "F-1"
+        ],
+        "objective": "Añadir una prueba mínima llamada test_interiores en test_nombre.py que confirme que normalizar conserva dos espacios interiores y las mayúsculas, sin modificar nombre.py ni test_exteriores.",
+        "acceptance_criteria": [
+          "test_nombre.py contiene test_interiores además de conservar test_exteriores.",
+          "test_interiores verifica que \"Ana  López\" se conserva exactamente al llamar normalizar.",
+          "La ejecución python3 -B -m unittest test_nombre pasa todas las pruebas.",
+          "nombre.py no se modifica durante esta corrección."
+        ]
+      }
+    },
+    {
+      "role": "review-agent",
+      "session_id": "a1635b81-e3cc-4e7a-a62c-de40b6e54a83",
+      "iteration": 2,
+      "response": {
+        "findings": []
+      }
+    }
+  ],
+  "deleted": true,
+  "reason": "review_passed",
+  "telemetry": [
+    {
+      "node": "agent",
+      "attempt": 1,
+      "duration_ms": 18298,
+      "has_diff": true,
+      "closeout_parse_ok": true,
+      "parse_error": false,
+      "turns": 2,
+      "iteration": 1,
+      "execution_tools": [
+        "view",
+        "view",
+        "view",
+        "view",
+        "view",
+        "apply_patch",
+        "bash"
+      ],
+      "error": null,
+      "session_id": "5242125a-55c4-48b4-b43a-c897753874b2"
+    },
+    {
+      "node": "agent",
+      "attempt": 1,
+      "duration_ms": 11823,
+      "has_diff": true,
+      "closeout_parse_ok": true,
+      "parse_error": false,
+      "turns": 2,
+      "iteration": 2,
+      "execution_tools": [
+        "apply_patch",
+        "bash"
+      ],
+      "error": null,
+      "session_id": "5242125a-55c4-48b4-b43a-c897753874b2"
+    }
+  ],
+  "history": [
+    {
+      "attempt": 1,
+      "iteration": 1,
+      "closeout": {
+        "summary": "Sesión T-1e97f8aa: se implementó únicamente normalizar(nombre) en nombre.py para eliminar espacios exteriores.",
+        "completed_ok": [
+          "Se modificó nombre.py usando nombre.strip(), conservando mayúsculas y espacios interiores.",
+          "Se ejecutó python3 -B -m unittest test_nombre y pasó 1 prueba.",
+          "El diff confirmó 1 archivo modificado: nombre.py."
+        ],
+        "weaknesses": [
+          "La cobertura de dos espacios interiores aún no existe en esta iteración."
+        ],
+        "inconsistencies": [],
+        "files_touched": [
+          "nombre.py"
+        ],
+        "tool_calls_est": 6,
+        "risks_or_unknowns": [
+          "No se recibió aprobación explícita del host para añadir cobertura ni modificar test_nombre.py."
+        ],
+        "optimization_note": null,
+        "pending_points": [
+          {
+            "id": "F-1",
+            "category": "missing_test",
+            "description": "Falta cobertura para verificar que dos espacios interiores se conservan.",
+            "evidence": "test_nombre.py conserva únicamente test_exteriores y no contiene test_interiores."
+          }
+        ],
+        "pending_points_identified": true
+      },
+      "evidence": "git diff --stat\nnombre.py | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)\ngit status --short\nM nombre.py",
+      "gate_ok": true,
+      "amendment": null
+    },
+    {
+      "attempt": 1,
+      "iteration": 2,
+      "closeout": {
+        "summary": "Iteración 2 de la tarea T-1e97f8aa: se resolvió F-1 añadiendo la cobertura autorizada para espacios interiores.",
+        "completed_ok": [
+          "Se añadió test_interiores en test_nombre.py sin modificar nombre.py ni test_exteriores.",
+          "test_interiores verifica que normalizar conserva exactamente \"Ana  López\".",
+          "python3 -B -m unittest test_nombre pasó las 2 pruebas.",
+          "El cambio corresponde a test_nombre.py como única modificación de esta iteración."
+        ],
+        "weaknesses": [],
+        "inconsistencies": [],
+        "files_touched": [
+          "test_nombre.py"
+        ],
+        "tool_calls_est": 2,
+        "risks_or_unknowns": [],
+        "optimization_note": null,
+        "pending_points": [],
+        "pending_points_identified": false
+      },
+      "evidence": "git diff --stat\nnombre.py      | 2 +-\n test_nombre.py | 2 ++\n 2 files changed, 3 insertions(+), 1 deletion(-)\ngit status --short\nM nombre.py\n M test_nombre.py",
+      "gate_ok": true,
+      "amendment": {
+        "finding_ids": [
+          "F-1"
+        ],
+        "objective": "Añadir una prueba mínima llamada test_interiores en test_nombre.py que confirme que normalizar conserva dos espacios interiores y las mayúsculas, sin modificar nombre.py ni test_exteriores.",
+        "acceptance_criteria": [
+          "test_nombre.py contiene test_interiores además de conservar test_exteriores.",
+          "test_interiores verifica que \"Ana  López\" se conserva exactamente al llamar normalizar.",
+          "La ejecución python3 -B -m unittest test_nombre pasa todas las pruebas.",
+          "nombre.py no se modifica durante esta corrección."
+        ]
+      }
+    }
+  ],
+  "usage": {
+    "duration_ms": 45144,
+    "sdk_cost": 12.0,
+    "context_peak": 0.011478308026030368,
+    "roles": {
+      "execute-agent": {
+        "context_peak": 0.011478308026030368,
+        "cost": 9.0,
+        "samples": 9
+      },
+      "review-agent": {
+        "context_peak": 0.004859002169197397,
+        "cost": 2.0,
+        "samples": 2
+      },
+      "refinement-agent": {
+        "context_peak": 0.004785249457700651,
+        "cost": 1.0,
+        "samples": 1
+      }
+    }
+  },
+  "finding_history": [
+    {
+      "attempt": 1,
+      "iteration": 1,
+      "canonical_id": "F-1",
+      "observed_id": "F-1",
+      "category": "missing_test",
+      "description": "Falta cobertura para verificar que dos espacios interiores se conservan.",
+      "evidence": "test_nombre.py solo contiene test_exteriores y no incluye test_interiores."
+    }
+  ],
+  "gate_ok": true,
+  "needs_human": false
+}

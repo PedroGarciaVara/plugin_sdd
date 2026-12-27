@@ -1,0 +1,95 @@
+{
+  "promptSamples": 4,
+  "meanPromptTokens": 44355.25,
+  "maxPromptTokens": 50523,
+  "sessions": [
+    {
+      "phase": "requirements",
+      "requestedModel": "auto",
+      "status": "completed",
+      "durationMs": 66824,
+      "source": "retained-output",
+      "truncated": true,
+      "models": [
+        "gpt-6.1-terra"
+      ],
+      "promptSamples": 1,
+      "meanPromptTokens": 39782,
+      "maxPromptTokens": 39782,
+      "freshInputTokens": 1531,
+      "cachedInputTokens": 38251,
+      "outputTokens": 1905,
+      "costNanoAiu": 4952185000
+    },
+    {
+      "phase": "planning",
+      "requestedModel": "auto",
+      "status": "blocked",
+      "durationMs": 47,
+      "source": "retained-output",
+      "truncated": false,
+      "models": [],
+      "promptSamples": 0,
+      "meanPromptTokens": null,
+      "maxPromptTokens": null,
+      "freshInputTokens": null,
+      "cachedInputTokens": null,
+      "outputTokens": null,
+      "costNanoAiu": null
+    },
+    {
+      "phase": "planning",
+      "requestedModel": "auto",
+      "status": "completed",
+      "durationMs": 46092,
+      "source": "retained-output",
+      "truncated": true,
+      "models": [
+        "gpt-6.1-terra"
+      ],
+      "promptSamples": 1,
+      "meanPromptTokens": 38821,
+      "maxPromptTokens": 38821,
+      "freshInputTokens": 1314,
+      "cachedInputTokens": 37507,
+      "outputTokens": 933,
+      "costNanoAiu": 4287706500
+    },
+    {
+      "phase": "execution",
+      "requestedModel": "auto",
+      "status": "completed",
+      "durationMs": 146189,
+      "source": "retained-output",
+      "truncated": true,
+      "models": [
+        "gpt-6.1-terra"
+      ],
+      "promptSamples": 1,
+      "meanPromptTokens": 48295,
+      "maxPromptTokens": 48295,
+      "freshInputTokens": 910,
+      "cachedInputTokens": 47385,
+      "outputTokens": 897,
+      "costNanoAiu": 8612786000
+    },
+    {
+      "phase": "testing",
+      "requestedModel": "auto",
+      "status": "completed",
+      "durationMs": 131896,
+      "source": "retained-output",
+      "truncated": true,
+      "models": [
+        "mai-code-2-flash"
+      ],
+      "promptSamples": 1,
+      "meanPromptTokens": 50523,
+      "maxPromptTokens": 50523,
+      "freshInputTokens": 859,
+      "cachedInputTokens": 49664,
+      "outputTokens": 311,
+      "costNanoAiu": 683771200
+    }
+  ]
+}

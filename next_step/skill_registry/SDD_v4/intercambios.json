@@ -1,0 +1,111 @@
+[
+  {
+    "path": "/v1/candidates",
+    "request": {
+      "projectId": "p1",
+      "node": "implement",
+      "phase": "execution",
+      "domains": [
+        "powerbi"
+      ],
+      "requestId": "q1",
+      "tokenizer": "fixture-v1",
+      "needs": [
+        {
+          "domain": "powerbi",
+          "capability": "dax.ytd",
+          "terms": [
+            "acumulado anual"
+          ]
+        }
+      ]
+    },
+    "http": 200,
+    "response": {
+      "requestId": "q1",
+      "revision": 42,
+      "items": [
+        {
+          "versionId": "dax-ytd@1.1.0",
+          "slug": "dax-ytd",
+          "title": "Acumulado anual",
+          "description": "Calcular ventas acumuladas en DAX",
+          "domain": "powerbi",
+          "covers": [
+            "dax.ytd"
+          ],
+          "tags": [
+            "DAX"
+          ],
+          "when": [
+            "acumulado anual"
+          ],
+          "avoid": [
+            "solo presentación"
+          ],
+          "requires": [],
+          "conflicts": [],
+          "equivalent": [],
+          "tokens": 20,
+          "match": "exact",
+          "score": 1,
+          "digest": "8886046f47aba3a9df2e37dacedbe0a8039fc44c6c4c671c90b57e90572e5777"
+        }
+      ]
+    }
+  },
+  {
+    "path": "/v1/documents",
+    "request": {
+      "projectId": "p1",
+      "node": "implement",
+      "phase": "execution",
+      "domains": [
+        "powerbi"
+      ],
+      "requestId": "q2",
+      "revision": 42,
+      "versionIds": [
+        "dax-ytd@1.1.0"
+      ]
+    },
+    "http": 200,
+    "response": {
+      "requestId": "q2",
+      "revision": 42,
+      "items": [
+        {
+          "versionId": "dax-ytd@1.1.0",
+          "body": "Calcula el acumulado desde el inicio del año de la fecha filtrada.",
+          "digest": "8886046f47aba3a9df2e37dacedbe0a8039fc44c6c4c671c90b57e90572e5777"
+        }
+      ]
+    }
+  },
+  {
+    "path": "/v1/outcomes",
+    "request": {
+      "projectId": "p1",
+      "requestId": "q3",
+      "eventId": "e1",
+      "decisionId": "d1",
+      "sessionId": "s1",
+      "revision": 42,
+      "versionIds": [
+        "dax-ytd@1.1.0"
+      ],
+      "status": "selected",
+      "delivery": "confirmed",
+      "result": "PASS",
+      "evidenceRefs": [
+        "test-1"
+      ]
+    },
+    "http": 201,
+    "response": {
+      "requestId": "q3",
+      "eventId": "e1",
+      "receipt": "receipt-1"
+    }
+  }
+]

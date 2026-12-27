@@ -1,0 +1,21 @@
+﻿ID,Fase,Prioridad,Tarea,Depende_de,Criterio_de_aceptación,Evidencia,Estado
+RF-01,Contrato,P0,Definir pendientes estructurados en AgentCloseout,,El indicador coincide con la lista y cada punto incluye categoría y evidencia,tests/copilot-turns/factory.py,HECHO
+RF-02,Contrato,P0,Probar contradicciones y JSON malformado,RF-01,Los datos contradictorios no autorizan la entrega,tests/copilot-turns/test_policy.py,HECHO
+RF-03,Sesiones,P0,Conservar la sesión durante el refinamiento,RF-01,Los turnos 1 a 4 usan el mismo ejecutor y la sesión se libera al terminar,tests/copilot-turns/refinement.py,HECHO
+RF-04,Revisión,P0,Revisar de forma independiente incluso sin pendientes declarados,RF-01|RF-03,El revisor puede descubrir una omisión aunque el ejecutor no la detecte,tests/copilot-turns/test_refinement.py,HECHO
+RF-05,Política,P0,Clasificar hallazgos y separar decisiones de negocio,RF-04,Un defecto técnico se puede corregir y una ambigüedad se escala. Las mejoras opcionales quedan en backlog,tests/copilot-turns/refinement.py,HECHO
+RF-06,Refinamiento,P0,Validar propuestas y reenviar la tarea al mismo ejecutor,RF-05,Cada propuesta identifica los hallazgos y los criterios verificables. Se rechazan referencias ajenas,tests/copilot-turns/refinement.py,HECHO
+RF-07,Control,P0,Ejecutar pruebas externas en cada iteración y limitar bucles,RF-03|RF-06,Un fallo no se aprueba por el modelo. Cada reintento técnico usa sesión nueva y los límites llevan a revisión humana,tests/copilot-turns/test_policy.py,HECHO
+RF-08,Prueba,P0,Ejecutar cuatro turnos con Copilot SDK real,RF-02|RF-07,Se registra el mismo identificador de sesión en dos iteraciones y se comprueba la corrección con una prueba externa,evidencia/execute-agent-cuatro-turnos.json,HECHO
+RF-09,Agentes,P1,Implementar revisión y refinamiento con agentes Copilot aislados,RF-04|RF-06,Cada rol lee evidencias sin modificar el repositorio y emite una respuesta tipada verificable,evidencia/execute-agent-revision-independiente.json,HECHO
+RF-10,Control,P1,Consolidar hallazgos por evidencia y detectar ausencia de progreso,RF-05|RF-09,Un hallazgo repetido con otro identificador conserva el historial sin consumir iteraciones indefinidas,tests/copilot-turns/test_progress.py,HECHO
+RF-11,Enriquecimiento,P1,Proponer enmienda versionada de SPEC y tarea,RF-06|RF-09,"Se muestran diferencias, criterios, pruebas afectadas y referencias a las versiones originales",tests/copilot-turns/test_scope.py,HECHO
+RF-12,Enriquecimiento,P1,Aprobar o rechazar ampliaciones de alcance,RF-11,Sin aprobación registrada no cambia el alcance ni se asigna la ampliación al ejecutor,tests/copilot-turns/test_scope.py,HECHO
+RF-13,MCP-SDD,P1,Persistir enmiendas y pendientes en MCP-SDD,RF-12,Una enmienda aprobada genera versiones trazables e invalida las evidencias afectadas sin reabrir tareas cerradas,tests/copilot-turns/integration_scope.py,HECHO
+RF-14,Recuperación,P1,Restaurar el ciclo tras interrupción y pérdida de sesión,RF-07|RF-13,El flujo reanuda con artefactos persistidos sin repetir una aprobación ni un cierre,tests/copilot-turns/recovery.py,HECHO
+RF-15,Control,P1,"Limitar tiempo total, coste y consumo de contexto",RF-07|RF-09,Cada presupuesto agotado produce un motivo de parada auditable y libera las sesiones,tests/copilot-turns/test_budget.py,HECHO
+RF-16,Integración,P1,Integrar subgrafo experimental en el backend de SDD_v4,RF-08|RF-10|RF-13|RF-14|RF-15,El flujo existente admite el nuevo modo con activación explícita y conserva las validaciones del host,evidencia/RF-16.json,HECHO
+RF-17,Integración,P0,Condicionar cierre MCP-SDD a evidencias y revisiones vigentes,RF-16,"No hay archivo con hallazgos bloqueantes, enmiendas pendientes o recibos obsoletos",evidencia/RF-17.json,HECHO
+RF-18,Interfaz,P2,"Mostrar turnos, hallazgos, versiones y decisiones en la aplicación",RF-16,Canvas y LangGraph muestran la secuencia completa y conservan los datos al recargar,evidencia/RF-18.json,HECHO
+RF-19,Validación,P1,Verificar integración por API contra PostgreSQL aislado,RF-17,"Se prueban cierre, rechazo, reintento, escalado e idempotencia con el formulario SQLite",evidencia/RF-19.json,HECHO
+RF-20,Validación,P1,Recorrer interfaz en localhost mediante Playwright,RF-18|RF-19,"Tras pasar la API se comprueban visualmente los turnos, el refinamiento y el cierre en navegador",evidencia/RF-20.json,HECHO

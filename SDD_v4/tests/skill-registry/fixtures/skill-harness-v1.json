@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "fixture": "skill-harness",
+  "project": "test_harness_4",
+  "title": "Calculadora científica web",
+  "requirement": "Crear una calculadora científica web accesible desde teclado con operaciones aritméticas y científicas, validación de errores, diseño adaptable y pruebas automatizadas. Mantener el código separado de la interfaz y documentar cómo ejecutar la aplicación y sus pruebas.",
+  "skills": [
+    {"phase":"requirements","node":"parse_spec","capability":"web.calculator.requirement","when_to_use":"Siempre en el skill registry"},
+    {"phase":"planning","node":"create_task_plan","capability":"web.calculator.plan","when_to_use":"Siempre en el skill registry"},
+    {"phase":"execution","node":"implement","capability":"web.calculator.implementation","when_to_use":"Siempre en el skill registry"},
+    {"phase":"testing","node":"testing","capability":"web.calculator.testing","when_to_use":"Siempre en el skill registry"},
+    {"phase":"documentation","node":"create_documentation","capability":"web.calculator.documentation","when_to_use":"Siempre en el skill registry"}
+  ]
+}

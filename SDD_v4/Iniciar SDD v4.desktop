@@ -1,0 +1,8 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Iniciar SDD v4
+Comment=Inicia SDD v4 y abre la interfaz en Google Chrome
+Exec=bash -lc 'cd "/home/pedro/proyectos visual studio code/plugin_sdd/SDD_v4" && ./iniciar-sdd-v4.sh'
+Terminal=true
+Categories=Development;

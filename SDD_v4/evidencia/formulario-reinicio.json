@@ -1,0 +1,38 @@
+{
+  "requirement": "Crear una webapp local de formulario para registrar nombre y correo electrónico y listar los registros por id. Backend app.py con Python 3 estándar (http.server y sqlite3), frontend index.html y app.js con JavaScript nativo, sin dependencias externas ni Node. Servir en 127.0.0.1, puerto configurable por PORT, ruta SQLite por DB_PATH. GET /api/registros devuelve un array JSON, POST /api/registros con nombre y email devuelve HTTP 201. CUANDO se guarde un registro válido, EL SISTEMA DEBERÁ mostrarlo en la lista y conservarlo tras reiniciar. Datos vacíos o email inválido deben dar 400 y no persistirse. Usar consultas parametrizadas, renderizar como texto. Una entrega vertical pequeña. Pruebas reales HTTP y persistencia en tests/test_app.py con python3 -B -m unittest discover -s tests, base temporal, sin tocar datos reales. Incluir .gitignore para sqlite, cachés y README de arranque. No ejecutar servicios persistentes ni instalar nada.",
+  "interruption": {
+    "action": "SIGTERM plan-task-agent",
+    "status": "blocked",
+    "requirementStage": "bootstrap",
+    "checkpointStage": "create_task_plan",
+    "pending": [
+      "create_task_plan"
+    ]
+  },
+  "restart": {
+    "identicalRun": true,
+    "pending": [
+      "human_approval"
+    ],
+    "stats": {
+      "checkpoints": 17,
+      "writes": 98,
+      "latestCheckpointId": "1f1fe1c9-cab2-6fc0-800f-fc670f6b2173",
+      "latestParentCheckpointId": "1f1fe1c9-c9a6-66e0-800e-d33ab1ca5b29"
+    }
+  },
+  "gitHead": "657b262b9dc7e9c226efd332cbe845a3e8615202",
+  "archiveGitCommit": "657b262b9dc7e9c226efd332cbe845a3e8615202",
+  "browser": {
+    "chromium": "161.0.8219.4",
+    "invalid": [
+      400,
+      400
+    ],
+    "created": 201,
+    "sqliteRows": 1,
+    "restart": true,
+    "literalText": true,
+    "dbHttp": 404
+  }
+}

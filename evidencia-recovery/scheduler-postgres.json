@@ -1,0 +1,361 @@
+{
+  "scope": "Isolated PostgreSQL + installed controller + host CLI + broker, simulated worker and investigator",
+  "project": "scheduler-456418ccf5d54610a63cd5453f36a4da",
+  "change": "348659d6-496d-4c65-9040-4fead6b5b44f",
+  "workspace": "/tmp/sdd-e2e-vdcn8s5k",
+  "task": "55512112-5126-4a07-a57a-55ae474b5b0a",
+  "log": [
+    {
+      "action": "execution_preflight",
+      "receipts": []
+    },
+    {
+      "action": "verify_test_catalog",
+      "receipts": []
+    },
+    {
+      "action": "execution_preflight",
+      "receipts": []
+    },
+    {
+      "action": "test_preparation_acquire",
+      "status": "prepared",
+      "receipts": []
+    },
+    {
+      "action": "test_preparation_acquire",
+      "status": "prepared",
+      "receipts": []
+    },
+    {
+      "action": "execution_start",
+      "status": "running",
+      "receipts": []
+    },
+    {
+      "action": "execution_acquire",
+      "status": "running",
+      "task": "55512112-5126-4a07-a57a-55ae474b5b0a",
+      "receipts": []
+    },
+    {
+      "action": "execution_submitted",
+      "status": "running",
+      "task": "55512112-5126-4a07-a57a-55ae474b5b0a",
+      "receipts": []
+    },
+    {
+      "action": "execution_stop",
+      "status": "blocked",
+      "receipts": [
+        [
+          "c5081b21-ae93-4ec4-80df-bb14a7c48f26",
+          "failed"
+        ]
+      ]
+    },
+    {
+      "action": "execution_recovery_begin",
+      "status": "investigate",
+      "task": "55512112-5126-4a07-a57a-55ae474b5b0a",
+      "receipts": []
+    },
+    {
+      "action": "execution_recovery_decide",
+      "status": "approved",
+      "revision": 5,
+      "receipts": []
+    },
+    {
+      "action": "execution_acquire",
+      "status": "running",
+      "task": "55512112-5126-4a07-a57a-55ae474b5b0a",
+      "attempt": 1,
+      "receipts": []
+    },
+    {
+      "action": "execution_submitted",
+      "status": "running",
+      "task": "55512112-5126-4a07-a57a-55ae474b5b0a",
+      "receipts": []
+    },
+    {
+      "action": "execution_stop",
+      "status": "blocked",
+      "receipts": [
+        [
+          "b8937aed-3cab-4e79-b4f7-c574c7857007",
+          "failed"
+        ]
+      ]
+    },
+    {
+      "action": "execution_recovery_begin",
+      "status": "investigate",
+      "task": "55512112-5126-4a07-a57a-55ae474b5b0a",
+      "receipts": []
+    },
+    {
+      "action": "execution_recovery_decide",
+      "status": "approved",
+      "revision": 9,
+      "receipts": []
+    },
+    {
+      "action": "execution_acquire",
+      "status": "running",
+      "task": "55512112-5126-4a07-a57a-55ae474b5b0a",
+      "attempt": 2,
+      "receipts": []
+    },
+    {
+      "action": "execution_submitted",
+      "status": "running",
+      "task": "55512112-5126-4a07-a57a-55ae474b5b0a",
+      "receipts": []
+    },
+    {
+      "action": "execution_finish",
+      "status": "running",
+      "receipts": [
+        [
+          "73bcc1d9-2b28-4cb1-9089-d88451e434d3",
+          "passed"
+        ],
+        [
+          "3b7d4ec1-e438-4c4c-b100-420d22caa6f0",
+          "passed"
+        ]
+      ]
+    },
+    {
+      "action": "execution_acquire",
+      "status": "running",
+      "task": "36dbebbb-4e29-421e-a9e9-48abd8ce1ee3",
+      "receipts": []
+    },
+    {
+      "action": "execution_submitted",
+      "status": "running",
+      "task": "36dbebbb-4e29-421e-a9e9-48abd8ce1ee3",
+      "receipts": []
+    },
+    {
+      "action": "execution_finish",
+      "status": "running",
+      "receipts": [
+        [
+          "61040733-91a6-42f4-9584-0bd5c9962d3c",
+          "passed"
+        ],
+        [
+          "44ac4529-89f3-44a0-8e33-e946a01951d0",
+          "passed"
+        ]
+      ]
+    },
+    {
+      "action": "execution_acquire",
+      "status": "completed",
+      "receipts": []
+    },
+    {
+      "action": "execution_begin_final_checks",
+      "status": "completed",
+      "receipts": []
+    },
+    {
+      "action": "execution_final_checks",
+      "status": "completed",
+      "receipts": [
+        [
+          "59b5fd43-5a20-4080-93c4-5230d1d0e7e4",
+          "passed"
+        ],
+        [
+          "b9b2cb56-c2bc-49c6-8328-6544c166996e",
+          "passed"
+        ],
+        [
+          "52b351ad-aa4b-4e4c-88c0-61101da168b6",
+          "passed"
+        ],
+        [
+          "90f5b0e6-5843-4eaf-89e8-611f547a1c76",
+          "passed"
+        ]
+      ]
+    }
+  ],
+  "run_id": "4c2af609-a7ff-48f6-bd1c-d425ce36dc36",
+  "verified_host_receipts": [
+    {
+      "id": "c5081b21-ae93-4ec4-80df-bb14a7c48f26",
+      "digest": "220ed604fcd7e51682f1378ce63d9afd7047afbc1d83caad62e58c2a4b445f38",
+      "outcome": "failed",
+      "check": "acceptance"
+    },
+    {
+      "id": "b8937aed-3cab-4e79-b4f7-c574c7857007",
+      "digest": "0b08261a7da298eec4d098d2fe20c07c0cd33559a4ca042b8c1a8290e521c726",
+      "outcome": "failed",
+      "check": "acceptance"
+    },
+    {
+      "id": "73bcc1d9-2b28-4cb1-9089-d88451e434d3",
+      "digest": "6115e264cf43e93e34a5764f2ff786025136fbada205f83d154b802cf466ff81",
+      "outcome": "passed",
+      "check": "acceptance"
+    },
+    {
+      "id": "3b7d4ec1-e438-4c4c-b100-420d22caa6f0",
+      "digest": "69e289fc1f29663920a4a3ca71aefb9e3fd3773a57321e3fdfedc294ceae4cf3",
+      "outcome": "passed",
+      "check": "test_b79298790e0343c8a8daae97f624de59"
+    },
+    {
+      "id": "61040733-91a6-42f4-9584-0bd5c9962d3c",
+      "digest": "8bc6c9cee83fb87d423a0f4e8a68f7902eeda012ad059bd1809f89a69459d60c",
+      "outcome": "passed",
+      "check": "acceptance"
+    },
+    {
+      "id": "44ac4529-89f3-44a0-8e33-e946a01951d0",
+      "digest": "7e55d80190ad9336ef6478ea7a845c407321cd737c9293389f55f3081312a130",
+      "outcome": "passed",
+      "check": "test_b47c98cd0ef844c09abd38d852094c44"
+    },
+    {
+      "id": "59b5fd43-5a20-4080-93c4-5230d1d0e7e4",
+      "digest": "f9b0c714d6b752a244b4a32a6c156ad8064644ba157b6e88d1e728da9eb3ce4f",
+      "outcome": "passed",
+      "check": "acceptance"
+    },
+    {
+      "id": "b9b2cb56-c2bc-49c6-8328-6544c166996e",
+      "digest": "590cfeb4bed3ae7f26662ea9462dd8841659c0cf56767069904ba099be2ae41c",
+      "outcome": "passed",
+      "check": "test_b79298790e0343c8a8daae97f624de59"
+    },
+    {
+      "id": "52b351ad-aa4b-4e4c-88c0-61101da168b6",
+      "digest": "e49bdbed781bdbcac683a1609a0ba4ec92e3c9545f8cee205ccda2077a7e3a13",
+      "outcome": "passed",
+      "check": "acceptance"
+    },
+    {
+      "id": "90f5b0e6-5843-4eaf-89e8-611f547a1c76",
+      "digest": "6f11bf1ce26cf9374da8f513e0ff804ced7d82f91b6604f9e62b88d009eb8296",
+      "outcome": "passed",
+      "check": "test_b47c98cd0ef844c09abd38d852094c44"
+    }
+  ],
+  "recovery": [
+    {
+      "at": "2026-12-15T00:11:44.992033+01:00",
+      "phase": "execution",
+      "action": "recovery_started",
+      "manual": false,
+      "run_id": "4c2af609-a7ff-48f6-bd1c-d425ce36dc36",
+      "attempt": 1,
+      "task_id": "55512112-5126-4a07-a57a-55ae474b5b0a",
+      "check_id": "acceptance",
+      "receipt_id": "c5081b21-ae93-4ec4-80df-bb14a7c48f26",
+      "task_version": 4,
+      "correlation_id": "bb54d149-d5aa-4ed7-96d9-4a2e23f7a192",
+      "host_session_id": null
+    },
+    {
+      "at": "2026-12-15T00:11:45.850638+01:00",
+      "diff": {
+        "output": "result.txt",
+        "criterion": "probe",
+        "failed_check": "acceptance"
+      },
+      "phase": "execution",
+      "action": "recovery_approved",
+      "manual": false,
+      "policy": "host-recovery-v1",
+      "run_id": "4c2af609-a7ff-48f6-bd1c-d425ce36dc36",
+      "attempt": 1,
+      "task_id": "55512112-5126-4a07-a57a-55ae474b5b0a",
+      "check_id": "acceptance",
+      "revision": 5,
+      "diagnosis": {
+        "cause": "incorrect value 1",
+        "scope": "in_scope",
+        "evidence": [
+          "c5081b21-ae93-4ec4-80df-bb14a7c48f26"
+        ],
+        "proposal": {
+          "task_field": "implementation_notes",
+          "replacement": "result.txt",
+          "acceptance_reference": "probe"
+        },
+        "confidence": 0.93,
+        "cause_category": "implementation",
+        "revalidation_checks": [
+          "acceptance"
+        ]
+      },
+      "receipt_id": "c5081b21-ae93-4ec4-80df-bb14a7c48f26",
+      "task_version": 4,
+      "correlation_id": "bb54d149-d5aa-4ed7-96d9-4a2e23f7a192",
+      "host_session_id": null,
+      "investigator_session_id": "9e1a3a6f-dfc9-4d79-949f-64bfe00f85ad"
+    },
+    {
+      "at": "2026-12-15T00:11:49.511244+01:00",
+      "phase": "execution",
+      "action": "recovery_started",
+      "manual": false,
+      "run_id": "4c2af609-a7ff-48f6-bd1c-d425ce36dc36",
+      "attempt": 2,
+      "task_id": "55512112-5126-4a07-a57a-55ae474b5b0a",
+      "check_id": "acceptance",
+      "receipt_id": "b8937aed-3cab-4e79-b4f7-c574c7857007",
+      "task_version": 8,
+      "correlation_id": "5dd3a493-11f7-4124-b044-50bf33fa07a1",
+      "host_session_id": null
+    },
+    {
+      "at": "2026-12-15T00:11:50.392256+01:00",
+      "diff": {
+        "output": "result.txt",
+        "criterion": "probe",
+        "failed_check": "acceptance"
+      },
+      "phase": "execution",
+      "action": "recovery_approved",
+      "manual": false,
+      "policy": "host-recovery-v1",
+      "run_id": "4c2af609-a7ff-48f6-bd1c-d425ce36dc36",
+      "attempt": 2,
+      "task_id": "55512112-5126-4a07-a57a-55ae474b5b0a",
+      "check_id": "acceptance",
+      "revision": 9,
+      "diagnosis": {
+        "cause": "incorrect value 2",
+        "scope": "in_scope",
+        "evidence": [
+          "b8937aed-3cab-4e79-b4f7-c574c7857007"
+        ],
+        "proposal": {
+          "task_field": "implementation_notes",
+          "replacement": "result.txt",
+          "acceptance_reference": "probe"
+        },
+        "confidence": 0.93,
+        "cause_category": "implementation",
+        "revalidation_checks": [
+          "acceptance"
+        ]
+      },
+      "receipt_id": "b8937aed-3cab-4e79-b4f7-c574c7857007",
+      "task_version": 8,
+      "correlation_id": "5dd3a493-11f7-4124-b044-50bf33fa07a1",
+      "host_session_id": null,
+      "investigator_session_id": "5b85a8b2-296d-48e4-ac5f-287481356310"
+    }
+  ]
+}
