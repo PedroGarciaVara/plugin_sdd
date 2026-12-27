@@ -169,9 +169,9 @@ export function FlowView(props: FlowViewProps) {
               onChange={(event) => setProjectName(event.target.value)} placeholder="Mi proyecto local" />
           </label>
           <label>
-            Ruta local absoluta
+            {projectMode === "new" ? "Carpeta padre local absoluta" : "Ruta local absoluta del proyecto"}
             <input aria-label="Ruta del proyecto" value={projectPath}
-              onChange={(event) => setProjectPath(event.target.value)} placeholder="/tmp/mi-proyecto-sdd" />
+              onChange={(event) => setProjectPath(event.target.value)} placeholder={projectMode === "new" ? "/home/usuario/proyectos" : "/home/usuario/mi-proyecto"} />
           </label>
           <label>
             Modo
@@ -185,7 +185,7 @@ export function FlowView(props: FlowViewProps) {
             </select>
           </label>
           {projectMode === "new" ? (
-            <p className="hint">Indica una carpeta vacía o nueva. SDD iniciará Git y creará el primer commit.</p>
+            <p className="hint">SDD creará <code>{projectPath.trim().replace(/\/+$/, "")}/{projectName.trim() || "nombre"}</code>, iniciará Git y creará el primer commit.</p>
           ) : (
             <p className="hint">
               Conserva historial y ficheros existentes. El repositorio debe ser Git y tener al menos un commit.

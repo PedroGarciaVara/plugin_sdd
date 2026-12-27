@@ -1,9 +1,8 @@
 import assert from "node:assert/strict";
-import { mkdtemp, mkdir, rm, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import test from "node:test";
-import { analyzeRequirementScope } from "../../SDD_v4/flujo_SDD/etapas/review_scope/analyze-requirement-scope.js";
+import { analyzeRequirementScope, ScopeAnalysisError } from "../../SDD_v4/flujo_SDD/etapas/review_scope/analyze-requirement-scope.js";
 import type { Increment } from "../../SDD_v4/flujo_SDD/adapters/increment-store.js";
 import type { Requirement } from "@sdd-v4/domain";
 
@@ -21,15 +20,25 @@ const requirement: Requirement = {
 };
 
 async function analyzeWith(response: unknown) {
-  const directory = await mkdtemp(join(tmpdir(), "sdd-scope-test-"));
   const agents = { launch: async (input: { workingDirectory: string }) => {
-    await mkdir(input.workingDirectory, { recursive: true });
     await writeFile(join(input.workingDirectory, "scope-analysis.json"), JSON.stringify(response));
     return {} as never;
   } };
-  try { return await analyzeRequirementScope(agents, draft, [requirement]); }
-  finally { await rm(directory, { recursive: true, force: true }); }
+  return analyzeRequirementScope(agents, draft, [requirement]);
 }
+
+test("clasifica como requisito nuevo sin consultar al agente cuando el proyecto está vacío", async () => {
+  let launched = false;
+  const agents = { launch: async () => {
+    launched = true;
+    return {} as never;
+  } };
+  const result = await analyzeRequirementScope(agents, draft, []);
+  assert.equal(launched, false);
+  assert.equal(result.classification, "new_requirement");
+  assert.equal(result.compatibility, "compatible");
+  assert.equal(result.targetRequirementId, null);
+});
 
 test("valida una relación de ampliación compatible con un requisito existente", async () => {
   const result = await analyzeWith({
@@ -53,4 +62,37 @@ test("rechaza referencias a requisitos ajenos al proyecto analizado", async () =
     classification: "new_requirement", compatibility: "compatible", targetRequirementId: "req-other",
     summary: "Nueva capacidad.", relations: [], questions: [],
   }), /fuera del contrato/);
+});
+
+test("falla con un error de dominio claro si el agente no crea el archivo de resultado", async () => {
+  const agents = { launch: async () => ({} as never) };
+  await assert.rejects(
+    () => analyzeRequirementScope(agents, draft, [requirement]),
+    (error: unknown) => error instanceof ScopeAnalysisError
+      && error.code === "SCOPE_ANALYSIS_OUTPUT_MISSING"
+      && error.message.includes("no produjo scope-analysis.json")
+      && !error.message.includes("ENOENT"),
+  );
+});
+
+test("falla con un error de dominio claro si scope-analysis.json no contiene JSON válido", async () => {
+  const agents = { launch: async (input: { workingDirectory: string }) => {
+    await writeFile(join(input.workingDirectory, "scope-analysis.json"), "{not-json");
+    return {} as never;
+  } };
+  await assert.rejects(
+    () => analyzeRequirementScope(agents, draft, [requirement]),
+    (error: unknown) => error instanceof ScopeAnalysisError
+      && error.code === "SCOPE_ANALYSIS_OUTPUT_INVALID"
+      && error.message.includes("no contiene JSON válido"),
+  );
+});
+
+test("falla con un error de dominio claro si el JSON no cumple el contrato de análisis", async () => {
+  await assert.rejects(
+    () => analyzeWith({ classification: "new_requirement", compatibility: "compatible" }),
+    (error: unknown) => error instanceof ScopeAnalysisError
+      && error.code === "SCOPE_ANALYSIS_OUTPUT_INVALID"
+      && error.message.includes("no cumple el contrato"),
+  );
 });

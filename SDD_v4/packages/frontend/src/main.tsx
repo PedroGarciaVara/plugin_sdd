@@ -141,9 +141,12 @@ function App() {
     setBusy(true);
     setMessage("");
     try {
+      const workspaceRoot = projectMode === "new"
+        ? `${trimmedProjectPath.replace(/\/+$/, "")}/${trimmedProjectName}`
+        : trimmedProjectPath;
       const result = await api<{ project: Project }>("/api/projects", {
         method: "POST",
-        body: JSON.stringify({ name: trimmedProjectName, workspaceRoot: trimmedProjectPath, mode: projectMode }),
+        body: JSON.stringify({ name: trimmedProjectName, workspaceRoot, mode: projectMode }),
       });
       selectedProjectRef.current = result.project.id;
       setSelectedProject(result.project.id);

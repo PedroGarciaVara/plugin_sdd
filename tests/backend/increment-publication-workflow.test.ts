@@ -132,3 +132,43 @@ test("increment publication validates and starts the linked requirement workflow
     await rm(root, { recursive: true, force: true });
   }
 });
+
+test("increment publication keeps the scope gate error when the agent produces no analysis file", async () => {
+  const increment: Increment = {
+    id: "increment-missing-scope", projectId: "project-1", parentId: null, source: "manual",
+    title: "Exportar informes", text: "Permitir exportación de los informes en formato CSV.",
+    criteria: "El usuario puede descargar un archivo CSV.", revision: 1, status: "draft",
+    requirementId: null, updatedAt: "",
+  };
+  const app = Fastify();
+  let published = false;
+  await app.register(registerIncrementRoutes, {
+    agents: { ...agents(), launch: async () => ({} as AgentSession) },
+    requireDraftReview: false,
+    increments: { get: () => increment } as never,
+    store: {
+      getProject: () => project("unused"),
+      listRequirements: () => [requirement("req-existing")],
+      latestDraftReview: () => undefined,
+      addAudit: () => undefined,
+    } as never,
+    registerRequirement: async () => {
+      published = true;
+      return requirement("unexpected");
+    },
+  });
+  try {
+    const response = await app.inject({
+      method: "POST",
+      url: `/api/projects/${increment.projectId}/increments/${increment.id}/publish`,
+      payload: { revision: increment.revision },
+    });
+    assert.equal(response.statusCode, 409);
+    const error = (response.json() as { error: string }).error;
+    assert.match(error, /^No se puede publicar sin un análisis válido: El agente no produjo scope-analysis\.json/);
+    assert.doesNotMatch(error, /ENOENT|node:fs/);
+    assert.equal(published, false);
+  } finally {
+    await app.close();
+  }
+});

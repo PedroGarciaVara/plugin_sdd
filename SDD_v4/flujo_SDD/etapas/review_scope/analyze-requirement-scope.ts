@@ -1,4 +1,5 @@
-import { lstat, mkdir, mkdtemp, readFile, rm } from "node:fs/promises";
+import { constants } from "node:fs";
+import { mkdir, mkdtemp, open, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { Requirement } from "@sdd-v4/domain";
@@ -16,11 +17,32 @@ export type ScopeAnalysis = {
 
 const MAX_REPLY_BYTES = 16_000;
 
+export class ScopeAnalysisError extends Error {
+  constructor(
+    readonly code: "SCOPE_ANALYSIS_OUTPUT_MISSING" | "SCOPE_ANALYSIS_OUTPUT_INVALID",
+    message: string,
+    options?: ErrorOptions,
+  ) {
+    super(message, options);
+    this.name = "ScopeAnalysisError";
+  }
+}
+
 export async function analyzeRequirementScope(
   agents: Pick<SddAgentRuntimePort, "launch">,
   draft: Increment,
   requirements: Requirement[],
 ): Promise<ScopeAnalysis> {
+  if (requirements.length === 0) {
+    return {
+      classification: "new_requirement",
+      compatibility: "compatible",
+      targetRequirementId: null,
+      summary: "El proyecto no tiene requisitos existentes; la aportación se registra como requisito nuevo.",
+      relations: [],
+      questions: [],
+    };
+  }
   const root = await mkdtemp(join(tmpdir(), "sdd-v4-scope-"));
   const worktree = join(root, ".sdd-worktrees", "analysis");
   try {
@@ -47,9 +69,54 @@ export async function analyzeRequirementScope(
       ].join("\n\n"),
     });
     const path = join(worktree, "scope-analysis.json");
-    const stat = await lstat(path);
-    if (!stat.isFile() || stat.isSymbolicLink() || stat.size > MAX_REPLY_BYTES) throw new Error("El análisis de alcance no produjo un archivo JSON válido.");
-    return validateAnalysis(JSON.parse(await readFile(path, "utf8")) as unknown, requirements);
+    let file;
+    try {
+      file = await open(path, constants.O_RDONLY | constants.O_NOFOLLOW);
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code === "ENOENT") {
+        throw new ScopeAnalysisError(
+          "SCOPE_ANALYSIS_OUTPUT_MISSING",
+          "El agente no produjo scope-analysis.json; el análisis de alcance no es válido.",
+          { cause: error },
+        );
+      }
+      throw new ScopeAnalysisError(
+        "SCOPE_ANALYSIS_OUTPUT_INVALID",
+        "No se pudo leer scope-analysis.json como un archivo regular.",
+        { cause: error },
+      );
+    }
+    try {
+      const stat = await file.stat();
+      if (!stat.isFile() || stat.size > MAX_REPLY_BYTES) {
+        throw new ScopeAnalysisError(
+          "SCOPE_ANALYSIS_OUTPUT_INVALID",
+          "scope-analysis.json no es un archivo regular válido o excede el tamaño permitido.",
+        );
+      }
+      let parsed: unknown;
+      try {
+        parsed = JSON.parse(await file.readFile("utf8")) as unknown;
+      } catch (error) {
+        throw new ScopeAnalysisError(
+          "SCOPE_ANALYSIS_OUTPUT_INVALID",
+          "scope-analysis.json no contiene JSON válido.",
+          { cause: error },
+        );
+      }
+      try {
+        return validateAnalysis(parsed, requirements);
+      } catch (error) {
+        if (error instanceof ScopeAnalysisError) throw error;
+        throw new ScopeAnalysisError(
+          "SCOPE_ANALYSIS_OUTPUT_INVALID",
+          `La respuesta de análisis de alcance no cumple el contrato: ${error instanceof Error ? error.message : "respuesta inválida."}`,
+          { cause: error },
+        );
+      }
+    } finally {
+      await file.close();
+    }
   } finally {
     await rm(root, { recursive: true, force: true });
   }

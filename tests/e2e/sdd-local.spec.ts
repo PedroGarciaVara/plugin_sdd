@@ -1,16 +1,19 @@
 import { expect, test } from "@playwright/test";
 import { execFile } from "node:child_process";
-import { access, rm, appendFile, readFile, writeFile } from "node:fs/promises";
+import { access, mkdir, rm, appendFile, readFile, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { promisify } from "node:util";
 
-const projectPath = `/tmp/sdd-v4-e2e-project-${process.pid}`;
+const projectPath = `/tmp/sdd-v4-e2e-project-parent-${process.pid}`;
 const projectName = "Proyecto E2E V4";
+const projectRoot = join(projectPath, projectName);
 const exec = promisify(execFile);
 
 test.describe.serial("SDD V4 local", () => {
   test.beforeAll(async () => {
     await rm(projectPath, { recursive: true, force: true });
+    await mkdir(projectPath, { recursive: true });
+    await writeFile(join(projectPath, "archivo-del-padre.txt"), "preservar\n", "utf8");
   });
 
   test("E2E-01: la aplicación renderiza y conecta SSE", async ({ page }) => {
@@ -45,9 +48,11 @@ test.describe.serial("SDD V4 local", () => {
       const body = await response.json() as { projects: Array<{ name: string }> };
       return body.projects.filter((project) => project.name === projectName).length;
     }).toBe(1);
-    await access(join(projectPath, ".git"));
+    await access(join(projectRoot, ".git"));
+    await expect.poll(async () => (await readFile(join(projectPath, "archivo-del-padre.txt"), "utf8")).trim())
+      .toBe("preservar");
     const duplicate = await page.request.post("/api/projects", {
-      data: { name: projectName, workspaceRoot: projectPath, initializeGit: true },
+      data: { name: projectName, workspaceRoot: projectRoot, initializeGit: true },
     });
     expect(duplicate.status()).toBe(200);
   });
