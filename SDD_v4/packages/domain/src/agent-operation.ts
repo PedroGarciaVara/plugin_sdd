@@ -1,5 +1,6 @@
 export type SkillNode =
   | "enrichDraft"
+  | "analyzeRequirementScope"
   | "parse_spec"
   | "create_task_plan"
   | "implement"

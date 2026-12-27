@@ -2,8 +2,24 @@
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     "outDir": "dist",
-    "rootDir": "src",
-    "types": ["node"]
+    "rootDir": "../..",
+    "types": [
+      "node"
+    ]
   },
-  "include": ["src/**/*.ts"]
+  "include": [
+    "src/**/*.ts",
+    "../../flujo_SDD/**/*.ts",
+    "../../SDK_copilot/**/*.ts",
+    "../../agent_session/**/*.ts",
+    "../../skill_registry/**/*.ts",
+    "../../skill_optimization/**/*.ts",
+    "../../mcp_sdd/**/*.ts",
+    "../../credentials/**/*.ts",
+    "../../project_configuration/**/*.ts"
+  ],
+  "exclude": [
+    "../../skill_optimization/third_party",
+    "dist"
+  ]
 }

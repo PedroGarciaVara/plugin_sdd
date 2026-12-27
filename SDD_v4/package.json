@@ -14,15 +14,17 @@
     "typecheck": "npm run typecheck -w @sdd-v4/domain && npm run typecheck -w @sdd-v4/backend && npm run typecheck -w @sdd-v4/frontend",
     "test": "npm run test -w @sdd-v4/backend && npm run test -w @sdd-v4/domain",
     "test:e2e": "playwright test",
-    "test:e2e:real-skills": "bash scripts/test-real-skill-e2e.sh",
-    "test:closure": "bash scripts/test-task-closure.sh",
+    "test:e2e:real-skills": "bash ../tests/scripts/test-real-skill-e2e.sh",
+    "test:closure": "bash ../tests/scripts/test-task-closure.sh",
     "preflight": "node scripts/runtime-preflight.mjs",
     "studio": "langgraphjs dev --no-browser --port 2024",
     "studio:check": "langgraphjs dev --help",
     "baseline": "tsx scripts/usage-baseline.ts",
-    "test:registry": "bash scripts/test-skill-registry.sh",
-    "registry:review": "tsx packages/backend/scripts/registry-review.ts",
-    "registry:author": "tsx packages/backend/scripts/registry-author.ts"
+    "test:registry": "bash ../tests/scripts/test-skill-registry.sh",
+    "registry:review": "tsx skill_registry/cli/registry-review.ts",
+    "registry:author": "tsx skill_registry/cli/registry-author.ts",
+    "postinstall": "node scripts/link-test-dependencies.mjs",
+    "project:scaffold": "bash project_configuration/scaffold/create-project-structure.sh"
   },
   "devDependencies": {
     "@langchain/langgraph-cli": "^1.10.2",

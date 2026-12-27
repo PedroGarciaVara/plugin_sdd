@@ -12,9 +12,9 @@ console.log(JSON.stringify({
   platform: process.platform,
   loopbackOnly: true,
   validationSources: [
-    "scripts/check-node-version.mjs",
-    "scripts/check-host-capabilities.mjs",
-    "scripts/validation-manifest.mjs",
-    "scripts/release-integrity.mjs",
+    "flujo_SDD/etapas/validate_runtime/check-node-version.mjs",
+    "flujo_SDD/etapas/validate_host/check-host-capabilities.mjs",
+    "flujo_SDD/etapas/prepare_validation_manifest/validation-manifest.mjs",
+    "flujo_SDD/etapas/validate_release_integrity/release-integrity.mjs",
   ],
 }));

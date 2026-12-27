@@ -2,6 +2,7 @@ import type {
   Increment,
   ReviewAction,
   ReviewResponse,
+  ScopeAnalysis,
 } from "./types.js";
 
 type IncrementError = { error: string };
@@ -45,6 +46,11 @@ export function incrementService(projectId: string) {
     enrich: (id: string, revision: number) =>
       request<{ proposal: { text: string; criteria: string } }>(
         `${baseUrl}/${encodeURIComponent(id)}/enrich`,
+        json({ revision }),
+      ),
+    analyzeScope: (id: string, revision: number) =>
+      request<{ analysis: ScopeAnalysis; revision: number }>(
+        `${baseUrl}/${encodeURIComponent(id)}/analyze-scope`,
         json({ revision }),
       ),
     history: (id: string) =>

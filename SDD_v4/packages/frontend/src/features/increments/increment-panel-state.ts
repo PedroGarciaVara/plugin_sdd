@@ -1,4 +1,4 @@
-import type { CreateState, EditState, Increment } from "./types.js";
+import type { CreateState, EditState, Increment, ScopeAnalysis } from "./types.js";
 
 export type IncrementPanelState = {
   increments: Increment[];
@@ -13,6 +13,8 @@ export type IncrementPanelState = {
   historyId: string | null;
   history: Increment[];
   confirmDismissId: string | null;
+  scopeAnalysis: { id: string; revision: number; analysis: ScopeAnalysis } | null;
+  analyzing: string | null;
 };
 
 export const initialIncrementPanelState: IncrementPanelState = {
@@ -28,6 +30,8 @@ export const initialIncrementPanelState: IncrementPanelState = {
   historyId: null,
   history: [],
   confirmDismissId: null,
+  scopeAnalysis: null,
+  analyzing: null,
 };
 
 export type IncrementPanelAction =

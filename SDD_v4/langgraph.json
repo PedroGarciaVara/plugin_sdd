@@ -2,7 +2,7 @@
   "node_version": "22",
   "dependencies": ["."],
   "graphs": {
-    "sdd_v4": "./packages/backend/src/studio-graph.ts:graph"
+    "sdd_v4": "./flujo_SDD/grafo/studio-graph.ts:graph"
   },
   "env": {
     "LANGSMITH_TRACING": "false",

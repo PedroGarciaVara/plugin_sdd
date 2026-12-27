@@ -4,6 +4,29 @@ Aplicación independiente, local y mono-usuario para pilotar un flujo SDD desde
 el navegador. Usa contratos propios y LangGraph.js; no es una extensión de
 VS Code.
 
+## Mapa del proyecto
+
+| Dominio | Responsabilidad |
+| --- | --- |
+| [flujo_SDD](flujo_SDD/) | El [grafo](flujo_SDD/grafo/) define las transiciones. Cada [etapa](flujo_SDD/etapas/) tiene el nombre del nodo, su punto de entrada y sus reglas o scripts locales. |
+| [agent_session](agent_session/) | Perfiles, instrucciones, permisos de herramientas, ejecución, refinamiento y trazas. |
+| [SDK_copilot](SDK_copilot/) | Selección de modelo y sesiones del SDK de Copilot para ejecutores y especialistas. |
+| [skill_registry](skill_registry/) | Catálogo, migraciones SQL, selección, entrega y edición de skills. |
+| [mcp_sdd](mcp_sdd/) | Repositorios PostgreSQL, migraciones Alembic y validaciones del host. |
+| [skill_optimization](skill_optimization/) | Evidencias, informes, entrega simulada y optimizador de terceros. |
+| [credentials](credentials/) | Rutas de credenciales, almacenamiento y acceso al llavero del sistema. |
+| [project_configuration](project_configuration/) | Configuración de ejecución, registro de proyectos, plantillas y creación de proyectos. |
+
+En [packages](packages/), el backend conecta los dominios con HTTP y SQLite, el frontend
+contiene la interfaz y domain define los contratos compartidos. La aplicación del flujo
+usa los contratos de `flujo_SDD/ports`. Los adaptadores implementan el acceso a recursos
+externos. El servidor ensambla las implementaciones concretas.
+
+Las [pruebas](../tests/) y los [artefactos de sesiones](../artifact_session_agent/)
+están al lado de `SDD_v4`. Ejecuta los comandos npm desde `SDD_v4`. La instalación
+enlaza las dependencias de las pruebas con las del proyecto. Los resultados locales de
+Playwright y de las pruebas de cierre se guardan en `../artifact_session_agent/`.
+
 ## Requisitos
 
 - Node.js 22
@@ -12,7 +35,7 @@ VS Code.
 
 ## Dominio interno skill_registry
 
-El [plan integrado](PLAN-skill_registry.md) y el [TODO](TODO_next_stpes.csv) definen el alcance y las dependencias. El backend incluye el catálogo y su selector. La observación está **desactivada por defecto**. No requiere instalar otro proyecto.
+El [plan integrado](../artifact_session_agent/PLAN-skill_registry.md) y el [TODO](../artifact_session_agent/TODO_next_stpes.csv) definen el alcance y las dependencias. El backend incluye el catálogo y su selector. La observación está **desactivada por defecto**. No requiere instalar otro proyecto.
 
 Para probar desde SDD_v4 con PostgreSQL 15 o posterior, sus binarios de servidor y pg_config disponibles, ejecutar como usuario sin privilegios de administrador del sistema.
 
@@ -21,7 +44,7 @@ npm test
 npm run test:registry
 ```
 
-La segunda prueba crea un clúster temporal en un directorio privado, escucha solo en su socket local y lo elimina al finalizar. Instala [001-registry.sql](packages/backend/src/skill-registry/001-registry.sql) una vez en ese clúster. Usa datos sintéticos de [los ejemplos originales](../next_step/skill_registry/SDD_v4/) conservados en tests/skill-registry/fixtures. El backend nunca ejecuta migraciones al arrancar.
+La segunda prueba crea un clúster temporal en un directorio privado, escucha solo en su socket local y lo elimina al finalizar. Instala [001-registry.sql](skill_registry/migrations/001-registry.sql) una vez en ese clúster. Usa datos sintéticos de [los ejemplos originales](../next_step/skill_registry/SDD_v4/) conservados en ../tests/skill-registry/fixtures. El backend nunca ejecuta migraciones al arrancar.
 
 ### Observación opcional
 
@@ -45,7 +68,7 @@ directorio el script con el rol administrador de PostgreSQL actual (por
 ejemplo, `postgres`):
 
 ```bash
-./scripts/create-local-postgres-db.sh mi_base mi_usuario
+./project_configuration/scaffold/create-local-postgres-db.sh mi_base mi_usuario
 ```
 
 El script pedirá la contraseña sin mostrarla, creará el rol de inicio de sesión
@@ -67,6 +90,21 @@ npm run dev
 Abre `http://127.0.0.1:5173`. El backend escucha únicamente en `127.0.0.1:4123`.
 
 ## Alta y baja de proyectos
+
+Para crear un proyecto en blanco con la estructura base, ejecuta desde este
+directorio:
+
+```bash
+npm run project:scaffold -- "/ruta/a/carpeta-padre" "nombre-proyecto"
+```
+
+El directorio padre debe ser nuevo o estar vacío. El script crea tres
+directorios: `nombre-proyecto/` para el código y repositorio Git, `tests/` para
+pruebas y `artifact_session_agent/` para documentos Markdown, listas TODO,
+planes e informes temporales generados por agentes. En **Flujo SDD → Crear
+proyecto**, registra como ruta absoluta la carpeta `nombre-proyecto/` y elige
+**Existente**; el script inicializa Git en esa carpeta. También puedes ejecutar
+`./project_configuration/scaffold/create-project-structure.sh --help` para ver el uso.
 
 En **Flujo SDD → Crear proyecto**, elige el modo e indica un nombre y una ruta absoluta.
 
@@ -90,18 +128,19 @@ La API usa `POST /api/projects` con `name`, `workspaceRoot` y `mode` (`new` o
 que incluya `confirmName`. El identificador es el local del selector.
 El puente privado del rol host actualiza `core.project` y registra el evento
 en `core.audit_log` en la misma transacción. Consulta los permisos probados
-en [la prueba de integración](scripts/test-project-mcp.sh). El archivo requiere
+en [la prueba de integración](../tests/scripts/test-project-mcp.sh). El archivo requiere
 configurar el rol host contra la misma base que el servidor MCP-SDD.
 
 ## Redacción incremental y hallazgos de IA
 
 1. Abre **Flujo SDD → Redacción incremental**. Elige **Añadir desde cero** o **Vincular al requisito activo**. Basta un título para guardar.
 2. Usa **Enriquecer con IA** para proponer texto y criterios. Revisa las ambigüedades. Puedes cerrar la propuesta sin aplicarla.
-3. Pulsa **Guardar revisión**. El historial conserva las versiones anteriores.
-4. Usa **Publicar como nuevo requisito** para iniciar otro cambio en MCP-SDD. Se pide una descripción de al menos diez caracteres y criterios de aceptación.
-5. Durante el desarrollo y las pruebas revisa las propuestas de los agentes en ese mismo panel. Puedes editar o descartar cada una. La publicación espera a que termine la operación en curso.
+3. Usa **Analizar alcance y conflictos** para comparar la propuesta con los requisitos del proyecto. El análisis recomienda ampliación, requisito nuevo, duplicado, aclaración o conflicto y muestra las relaciones encontradas.
+4. Pulsa **Guardar revisión**. El historial conserva las versiones anteriores.
+5. Usa **Publicar como nuevo requisito** para iniciar otro cambio en MCP-SDD. El backend repite el análisis contra el proyecto actual y bloquea duplicados, conflictos, dudas o referencias desalineadas. Se pide una descripción de al menos diez caracteres y criterios de aceptación.
+6. Durante el desarrollo y las pruebas revisa las propuestas de los agentes en ese mismo panel. Puedes editar o descartar cada una. La publicación espera a que termine la operación en curso.
 
-Consulta [el análisis de software factories y la hoja de ruta de LangGraph](SOFTWARE-FACTORY.md).
+Consulta [el análisis de software factories y la hoja de ruta de LangGraph](../artifact_session_agent/SOFTWARE-FACTORY.md).
 
 ## Credenciales de otros sistemas
 
@@ -161,18 +200,16 @@ Los datos locales se guardan en `.data/sdd-v4.sqlite`; el dominio interno
 requisitos, especificaciones, planes, tareas, pruebas y validación host. No hay
 API remota, autenticación cloud, tenancy ni despliegue.
 
-La evidencia de validación vigente está consolidada en
-[ARCHITECTURE.md](ARCHITECTURE.md) y en
-[AUDITORIA-PROYECTOS.md](AUDITORIA-PROYECTOS.md).
+Consulta la [auditoría de proyectos](../artifact_session_agent/AUDITORIA-PROYECTOS.md).
 
 ## Dominio PostgreSQL y runtime host
 
-El código Python del dominio vive en `packages/backend/python/mcp_sdd`; las
-migraciones están en `packages/backend/python/alembic`. Instala sus dependencias
+El código Python del dominio vive en `mcp_sdd/python/mcp_sdd`; las
+migraciones están en `mcp_sdd/python/alembic`. Instala sus dependencias
 en el entorno Python que ejecutará el host:
 
 ```bash
-python -m pip install -e packages/backend/python
+python -m pip install -e mcp_sdd/python
 ```
 
 La ruta del dominio se configura con `SDD_PYTHON_DOMAIN_PATH` y el intérprete
@@ -182,7 +219,7 @@ servidor MCP; el puente local Python se reserva para decisiones host de cierre
 y ejecución confiable.
 
 El procedimiento de actualización y rollback está en
-[docs/mcp-sdd-internal-migration.md](docs/mcp-sdd-internal-migration.md).
+[docs/mcp-sdd-internal-migration.md](../artifact_session_agent/docs/mcp-sdd-internal-migration.md).
 
 Las decisiones humanas requieren un rol PostgreSQL host separado. Puede
 configurarse antes del arranque con `MCP_SDD_HOST_DATABASE_URL`, o desde la
@@ -251,7 +288,7 @@ npm run test:e2e
 ```
 
 El comando `npm run test:e2e` usa agentes simulados. Las sesiones nuevas indican su origen.
-Para probar registro, catálogo y archivo ejecuta `bash scripts/test-project-mcp.sh`
+Para probar registro, catálogo y archivo ejecuta `bash ../tests/scripts/test-project-mcp.sh`
 con PostgreSQL local y el intérprete Python del dominio. El script levanta una
 base efímera en un socket privado y aplica las migraciones internas. No necesita
 el checkout hermano ni credenciales de producción.
@@ -261,7 +298,7 @@ El verificador detecta Python con `app.py` y `tests/test_*.py` y ejecuta
 `node --test`. Las suites deben informar de pruebas ejecutadas con éxito. El plazo de Copilot es de diez minutos por sesión
 y se configura con `SDD_AGENT_TIMEOUT_MS`.
 
-Consulta [la auditoría del ciclo de proyectos](AUDITORIA-PROYECTOS.md).
+Consulta [la auditoría del ciclo de proyectos](../artifact_session_agent/AUDITORIA-PROYECTOS.md).
 
 ## Seguridad
 
@@ -319,21 +356,12 @@ El comando incluye todas las sesiones marcadas como Copilot en esa base. Para co
 - La media y el máximo corresponden a muestras del prompt del modelo activo en `session.usage_checkpoint`. La entrada nueva se calcula restando la lectura de caché al tamaño del prompt cuando la CLI informa ambos valores. Estas muestras pueden omitir llamadas intermedias. Las cifras de salida suman los mensajes observados con `outputTokens`.
 - El coste es el último `totalNanoAiu` observado, sin conversión monetaria. La duración incluye toda la sesión en milisegundos. El informe omite contenido de mensajes, comandos y rutas de trabajo.
 
-[Medición histórica del formulario](evidencia/NS-01.json). Las cuatro sesiones completadas tienen la salida recortada. El intento bloqueado carece de datos de consumo. `packages/backend/tests/agent-usage.test.ts` valida la captura de eventos de uso; el runtime actual mantiene una única ruta SDK para sesiones agenticas.
-
-# Arquitectura
-
-La arquitectura canónica se define en [ARCHITECTURE.md](ARCHITECTURE.md) y el
-backlog de migración en
-[TODO_migracion_arquitectura.md](TODO_migracion_arquitectura.md). El backend se
-migra incrementalmente hacia `factory_software`, `flow_sdd`, `skill_registry` y
-`agents`; las rutas históricas se conservan mediante fachadas para no romper
-scripts ni tests.
+[Medición histórica del formulario](../artifact_session_agent/evidencia/NS-01.json). Las cuatro sesiones completadas tienen la salida recortada. El intento bloqueado carece de datos de consumo. `../tests/backend/agent-usage.test.ts` valida la captura de eventos de uso; el runtime actual mantiene una única ruta SDK para sesiones agenticas.
 
 ## Runtime Python de refinamiento
 
 El código productivo del refinamiento pertenece a
-`packages/backend/src/agents/adapters/refinement/`, no a `tests/` ni `.data/`.
+`agent_session/adapters/refinement/`, no a `tests/` ni `.data/`.
 Para preparar un runtime reproducible fuera del repositorio:
 
 ```bash

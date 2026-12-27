@@ -1,7 +1,7 @@
 import { DraftReview } from "./DraftReview.js";
 import { EditIncrementForm } from "./IncrementForms.js";
 import type { IncrementPanelController } from "./use-increment-panel.js";
-import { sourceLabels, statusLabels, type Increment } from "./types.js";
+import { scopeClassificationLabels, sourceLabels, statusLabels, type Increment } from "./types.js";
 
 export function IncrementItem({
   increment,
@@ -48,6 +48,23 @@ export function IncrementItem({
         </p>
       )}
 
+      {state.scopeAnalysis?.id === increment.id && state.scopeAnalysis.revision === increment.revision && (
+        <section className="increment-scope-analysis" aria-label="Análisis de alcance">
+          <strong>{scopeClassificationLabels[state.scopeAnalysis.analysis.classification]}</strong>
+          <span>Compatibilidad: {state.scopeAnalysis.analysis.compatibility}</span>
+          <p>{state.scopeAnalysis.analysis.summary}</p>
+          {state.scopeAnalysis.analysis.targetRequirementId && (
+            <p>Requisito relacionado: {state.scopeAnalysis.analysis.targetRequirementId}</p>
+          )}
+          {state.scopeAnalysis.analysis.relations.map((relation) => (
+            <p key={`${relation.requirementId}-${relation.relation}`}>
+              {relation.requirementId}: {relation.relation} · {relation.explanation}
+            </p>
+          ))}
+          {state.scopeAnalysis.analysis.questions.map((question) => <p key={question}>Pendiente: {question}</p>)}
+        </section>
+      )}
+
       {increment.status === "draft" && !editing && (
         <DraftReview
           key={`${projectId}:${increment.id}:${increment.revision}`}
@@ -61,6 +78,13 @@ export function IncrementItem({
         </button>
         {increment.status === "draft" && (
           <>
+            <button
+              type="button"
+              disabled={state.analyzing === increment.id || state.saving}
+              onClick={() => void controller.analyzeScope(increment)}
+            >
+              {state.analyzing === increment.id ? "Analizando compatibilidad…" : "Analizar alcance y conflictos"}
+            </button>
             <button
               type="button"
               disabled={!!state.enriching || !!state.edit || state.saving}

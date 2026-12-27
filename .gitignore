@@ -45,3 +45,6 @@ __pycache__/
 /.vscode/settings.json
 /# Aprobación*
 /tests/sdd/
+/artifact_session_agent/.data/
+/artifact_session_agent/.playwright-artifacts/
+/tests/node_modules

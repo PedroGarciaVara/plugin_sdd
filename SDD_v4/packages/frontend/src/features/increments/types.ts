@@ -53,6 +53,23 @@ export type ReviewAction =
   | "approve_functional"
   | "reject_functional";
 
+export type ScopeAnalysis = {
+  classification: "extend_existing" | "new_requirement" | "duplicate" | "needs_clarification" | "conflict";
+  compatibility: "compatible" | "conflict" | "uncertain";
+  targetRequirementId: string | null;
+  summary: string;
+  relations: Array<{ requirementId: string; relation: "compatible" | "extends" | "depends_on" | "overlaps" | "duplicate" | "conflicts" | "uncertain"; explanation: string }>;
+  questions: string[];
+};
+
+export const scopeClassificationLabels: Record<ScopeAnalysis["classification"], string> = {
+  extend_existing: "Ampliación de requisito",
+  new_requirement: "Requisito nuevo",
+  duplicate: "Ya cubierto",
+  needs_clarification: "Necesita aclaración",
+  conflict: "Conflicto",
+};
+
 export const sourceLabels: Record<Increment["source"], string> = {
   manual: "Manual",
   implementation: "IA · desarrollo",

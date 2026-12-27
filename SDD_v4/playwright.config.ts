@@ -1,7 +1,7 @@
 import { defineConfig } from "@playwright/test";
 import { resolve } from "node:path";
 
-const artifactRoot = resolve(".playwright-artifacts");
+const artifactRoot = resolve("../artifact_session_agent/.playwright-artifacts");
 const dataRoot = resolve(artifactRoot, `data-${process.pid}-${Date.now()}`);
 const uiPort = Number(process.env.SDD_E2E_UI_PORT ?? 5194);
 const backendPort = Number(process.env.SDD_E2E_BACKEND_PORT ?? 4294);
@@ -10,7 +10,7 @@ const serverLog = process.env.SDD_E2E_SERVER_LOG;
 process.env.SDD_E2E_DATA_DIR = dataRoot;
 
 export default defineConfig({
-  testDir: "./tests/e2e",
+  testDir: "../tests/e2e",
   timeout: 45_000,
   workers: 1,
   fullyParallel: false,

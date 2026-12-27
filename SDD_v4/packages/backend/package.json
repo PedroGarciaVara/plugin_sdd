@@ -23,7 +23,7 @@
     "dev": "tsx watch src/server.ts",
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "tsx --test tests/*.test.ts",
-    "refinement:setup": "node scripts/setup-refinement-runtime.mjs"
+    "test": "tsx --test ../../../tests/backend/*.test.ts",
+    "refinement:setup": "node ../../agent_session/adapters/refinement/setup-refinement-runtime.mjs"
   }
 }

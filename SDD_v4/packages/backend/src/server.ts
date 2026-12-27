@@ -2,45 +2,45 @@ import { mkdir } from "node:fs/promises";
 import { resolve } from "node:path";
 import cors from "@fastify/cors";
 import Fastify from "fastify";
-import { AgentRuntime } from "./agents/index.js";
-import { PythonRefinementRuntime } from "./agents/adapters/refinement/runtime.js";
-import { credentialRoutes } from "./credential-routes.js";
-import { CredentialStore } from "./credential-store.js";
-import { EventBus } from "./event-bus.js";
-import { McpSddTraceability } from "./mcp_sdd/index.js";
-import { LocalMcpTraceability } from "./flow_sdd/adapters/in-memory-traceability.js";
-import { registerIncrementRoutes } from "./flow_sdd/http/increment-routes.js";
+import { AgentRuntime } from "../../../agent_session/index.js";
+import { PythonRefinementRuntime } from "../../../agent_session/adapters/refinement/runtime.js";
+import { credentialRoutes } from "../../../credentials/credential-routes.js";
+import { CredentialStore } from "../../../credentials/credential-store.js";
+import { EventBus } from "./infrastructure/event-bus.js";
+import { McpSddTraceability } from "../../../mcp_sdd/index.js";
+import { LocalMcpTraceability } from "../../../flujo_SDD/adapters/in-memory-traceability.js";
+import { registerIncrementRoutes } from "../../../flujo_SDD/http/increment-routes.js";
 import {
   registerRequirementRoutes,
-} from "./flow_sdd/http/requirement-routes.js";
-import { registerRequirementReviewRoutes } from "./flow_sdd/http/requirement-review-routes.js";
-import { registerWorkflowEventRoutes } from "./flow_sdd/http/workflow-event-routes.js";
-import { registerCatalogRoutes } from "./factory_software/http/catalog-routes.js";
-import { registerMutationLocks } from "./factory_software/http/mutation-locks.js";
-import { registerObservabilityRoutes } from "./factory_software/http/observability-routes.js";
-import { registerProjectRoutes } from "./factory_software/http/project-routes.js";
-import { registerRuntimeRoutes } from "./factory_software/http/runtime-routes.js";
-import { startServerLifecycle } from "./factory_software/http/server-lifecycle.js";
+} from "../../../flujo_SDD/http/requirement-routes.js";
+import { registerRequirementReviewRoutes } from "../../../flujo_SDD/http/requirement-review-routes.js";
+import { registerWorkflowEventRoutes } from "../../../flujo_SDD/http/workflow-event-routes.js";
+import { registerCatalogRoutes } from "./http/catalog-routes.js";
+import { registerMutationLocks } from "./http/mutation-locks.js";
+import { registerObservabilityRoutes } from "./http/observability-routes.js";
+import { registerProjectRoutes } from "../../../project_configuration/http/project-routes.js";
+import { registerRuntimeRoutes } from "./http/runtime-routes.js";
+import { startServerLifecycle } from "./http/server-lifecycle.js";
 import {
   clearResumeEventToken,
   factoryConfiguration,
-} from "./factory_software/configuration/index.js";
-import { buildWorkflowGraph } from "./factory_software/index.js";
-import { checkClosure } from "./factory_software/orchestration/release-closure.js";
+} from "../../../project_configuration/runtime/index.js";
+import { buildWorkflowGraph } from "../../../flujo_SDD/grafo/workflow-graph.js";
+import { checkClosure } from "../../../flujo_SDD/etapas/verify/release-closure.js";
 import { Command } from "@langchain/langgraph";
 import type { GraphState } from "@sdd-v4/domain";
-import type { SddWorkflowGraphPort } from "./flow_sdd/ports/workflow-graph.js";
-import { IncrementStore } from "./increment-store.js";
-import { SqliteStore } from "./sqlite-store.js";
-import { ignoreWorktreeDirectory } from "./git-adapter.js";
+import type { SddWorkflowGraphPort } from "../../../flujo_SDD/ports/workflow-graph.js";
+import { IncrementStore } from "../../../flujo_SDD/adapters/increment-store.js";
+import { SqliteStore } from "./infrastructure/sqlite-store.js";
+import { ignoreWorktreeDirectory } from "../../../flujo_SDD/adapters/git-adapter.js";
 import {
   configureObservation,
   configureOutcomes,
-} from "./skill-registry/index.js";
+} from "../../../skill_registry/index.js";
 import {
   registerRequirement,
-} from "./flow_sdd/application/requirement-registration.js";
-import { SqliteResumeLease } from "./flow_sdd/adapters/sqlite-resume-lease.js";
+} from "../../../flujo_SDD/application/requirement-registration.js";
+import { SqliteResumeLease } from "../../../flujo_SDD/adapters/sqlite-resume-lease.js";
 
 const factory = factoryConfiguration();
 const observation = configureObservation({ ...factory.environment });

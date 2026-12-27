@@ -1,6 +1,6 @@
 import { DatabaseSync } from "node:sqlite";
 import type { AgentSession } from "@sdd-v4/domain";
-import { UsageMeter } from "../packages/backend/src/agents/index.js";
+import { UsageMeter } from "../agent_session/index.js";
 
 const path = process.argv[2];
 if (!path) throw new Error("Indica la base SQLite del escenario que quieres medir.");

@@ -213,7 +213,7 @@ export type AgentUsage = {
 
 export type SkillDecision = {
   inputFingerprint?: string;
-  node: "enrichDraft" | "parse_spec" | "create_task_plan" | "implement" | "testing" | "create_documentation";
+  node: "enrichDraft" | "analyzeRequirementScope" | "parse_spec" | "create_task_plan" | "implement" | "testing" | "create_documentation";
   policy: "observe-v1";
   delivery: "simulated" | "confirmed" | "unavailable";
   status: "none" | "selected" | "unresolved" | "unavailable";

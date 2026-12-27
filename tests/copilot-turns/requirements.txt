@@ -1,0 +1,2 @@
+-r ../../SDD_v4/agent_session/adapters/refinement/requirements.txt
+pytest>=8,<10

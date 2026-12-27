@@ -128,6 +128,19 @@ export function useIncrementPanel({
     }
   }
 
+  async function analyzeScope(item: typeof state.increments[number]) {
+    patch({ analyzing: item.id, scopeAnalysis: null, error: "" });
+    try {
+      const result = await api.analyzeScope(item.id, item.revision);
+      if (result.revision !== item.revision) throw new Error("El borrador cambió durante el análisis. Vuelve a analizarlo.");
+      patch({ scopeAnalysis: { id: item.id, revision: item.revision, analysis: result.analysis } });
+    } catch (caught) {
+      patch({ error: message(caught, "No se pudo analizar el alcance") });
+    } finally {
+      patch({ analyzing: null });
+    }
+  }
+
   return {
     state,
     projectId,
@@ -151,6 +164,7 @@ export function useIncrementPanel({
     showHistory,
     dismiss,
     publish,
+    analyzeScope,
   };
 }
 
